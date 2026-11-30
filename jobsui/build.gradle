@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.library'
+}
+
+dependencies {
+    implementation project(':jobsphotosource')
+    implementation 'androidx.media3:media3-exoplayer:1.9.1'
+    implementation 'androidx.media3:media3-ui:1.9.1'
+}
+
+android {
+    namespace = 'com.jobs.ui'
+    compileSdk {
+        version = release(rootProject.ext.androidCompileSdkMajor) {
+            minorApiLevel = rootProject.ext.androidCompileSdkMinor
+        }
+    }
+    buildToolsVersion = rootProject.ext.androidBuildToolsVersion
+
+    defaultConfig {
+        minSdk = 26
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}

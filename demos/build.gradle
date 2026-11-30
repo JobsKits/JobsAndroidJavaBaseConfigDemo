@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace = 'com.jobs.androidjava.demos'
+    compileSdk {
+        version = release(rootProject.ext.androidCompileSdkMajor) {
+            minorApiLevel = rootProject.ext.androidCompileSdkMinor
+        }
+    }
+    buildToolsVersion = rootProject.ext.androidBuildToolsVersion
+
+    defaultConfig {
+        minSdk = 26
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation project(':shell')
+    implementation project(':jobsui')
+    implementation project(':jobsmessages')
+    implementation 'com.google.zxing:core:3.5.4'
+}

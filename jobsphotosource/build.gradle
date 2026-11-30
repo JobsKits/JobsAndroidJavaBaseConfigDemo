@@ -1,0 +1,20 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace = 'com.jobs.photosource'
+    compileSdk {
+        version = release(rootProject.ext.androidCompileSdkMajor) {
+            minorApiLevel = rootProject.ext.androidCompileSdkMinor
+        }
+    }
+    buildToolsVersion = rootProject.ext.androidBuildToolsVersion
+    defaultConfig {
+        minSdk = 26
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}

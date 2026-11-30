@@ -1,0 +1,127 @@
+package com.jobs.androidjava.shell;
+
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+
+public final class CatalogFloatingClock extends TextView {
+    public static final class Position {
+        private boolean atEnd;
+        private float y;
+    }
+
+    private final FrameLayout host;
+    private final Position position;
+    private final int inset;
+    private final int touchSlop;
+    private final Runnable tick;
+    private float startX, startY, baseX, baseY;
+    private boolean dragging;
+
+    public CatalogFloatingClock(FrameLayout host, Position position, String label, Locale locale, Runnable open) {
+        super(host.getContext());
+        this.host = host;
+        this.position = position;
+        inset = dp(8);
+        touchSlop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
+        GradientDrawable plate = new GradientDrawable();
+        plate.setColor(0xff1565c0);
+        plate.setCornerRadius(dp(10));
+        setBackground(plate);
+        setTextColor(0xffffffff);
+        setTextSize(17);
+        setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        setGravity(Gravity.CENTER);
+        setPadding(dp(15), dp(7), dp(15), dp(7));
+        setMaxWidth(Math.round(getResources().getDisplayMetrics().widthPixels * .68f));
+        setFocusable(true);
+        setOnClickListener(view -> open.run());
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss", locale);
+        tick = new Runnable() {
+            @Override public void run() {
+                setText(label + "\n" + LocalTime.now().format(formatter));
+                if (isAttachedToWindow() && getWindowVisibility() == VISIBLE) postDelayed(this, 1000);
+            }
+        };
+        tick.run();
+        host.addView(this, new FrameLayout.LayoutParams(-2, -2));
+        addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (!dragging) place();
+        });
+        host.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (!dragging) place();
+        });
+    }
+
+    @Override protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        updateTicker(getWindowVisibility());
+    }
+
+    @Override protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        updateTicker(visibility);
+    }
+
+    @Override protected void onDetachedFromWindow() {
+        removeCallbacks(tick);
+        super.onDetachedFromWindow();
+    }
+
+    private void updateTicker(int visibility) {
+        if (tick == null) return;
+        removeCallbacks(tick);
+        if (visibility == VISIBLE && isAttachedToWindow()) tick.run();
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void place() {
+        setX(position.atEnd ? Math.max(inset, host.getWidth() - getWidth() - inset) : inset);
+        setY(Math.max(0, host.getHeight() - getHeight() - inset) * position.y);
+    }
+
+    @Override public boolean onTouchEvent(MotionEvent event) {
+        switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN -> {
+                dragging = false;
+                startX = event.getRawX();
+                startY = event.getRawY();
+                baseX = getX();
+                baseY = getY();
+            }
+            case MotionEvent.ACTION_MOVE -> {
+                float dx = event.getRawX() - startX;
+                float dy = event.getRawY() - startY;
+                if (Math.hypot(dx, dy) > touchSlop) dragging = true;
+                if (dragging) {
+                    setX(Math.max(0, Math.min(baseX + dx, host.getWidth() - getWidth())));
+                    setY(Math.max(0, Math.min(baseY + dy, host.getHeight() - getHeight() - inset)));
+                }
+            }
+            case MotionEvent.ACTION_UP -> {
+                if (!dragging) return performClick();
+                position.atEnd = getX() + getWidth() / 2f > host.getWidth() / 2f;
+                position.y = getY() / Math.max(1f, host.getHeight() - getHeight() - inset);
+                dragging = false;
+                place();
+            }
+            case MotionEvent.ACTION_CANCEL -> {
+                dragging = false;
+                place();
+            }
+            default -> { }
+        }
+        return true;
+    }
+}

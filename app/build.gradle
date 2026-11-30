@@ -1,0 +1,73 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'com.jobs.androidjava'
+    compileSdk {
+        version = release(rootProject.ext.androidCompileSdkMajor) {
+            minorApiLevel = rootProject.ext.androidCompileSdkMinor
+        }
+    }
+    buildToolsVersion = rootProject.ext.androidBuildToolsVersion
+
+    defaultConfig {
+        minSdk = 26
+        applicationId = 'com.jobs.androidjava'
+        targetSdk = rootProject.ext.androidCompileSdkMajor
+        versionCode = 1
+        versionName = '1.0.0'
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation project(':shell')
+    implementation project(':demos')
+}
+
+def catalogFile = project(':shell').file('src/main/assets/catalog.json')
+def translations = ['titles.json', 'ui-strings.json'].collect { name ->
+    project(':shell').file("src/main/assets/$name")
+}
+def launchImages = ['jobs_logo.png', 'jobs_splash.jpg'].collect { name ->
+    file("src/main/res/drawable-nodpi/$name")
+}
+
+def verifyDemoInputs = tasks.register('verifyDemoInputs') {
+    group = 'verification'
+    description = 'Validate the local Demo catalog, translations and startup resources.'
+    inputs.files([catalogFile] + translations + launchImages)
+    doLast {
+        def required = [catalogFile] + translations + launchImages
+        required.each { input ->
+            if (!input.isFile() || input.length() == 0) {
+                throw new GradleException("Missing Demo input: $input")
+            }
+        }
+        def parser = new groovy.json.JsonSlurper()
+        def groups = parser.parse(catalogFile, 'UTF-8')
+        if (!(groups instanceof List) || groups.isEmpty() || groups.any { !it.children }) {
+            throw new GradleException('Expected a non-empty Swift UIKit group snapshot.')
+        }
+        def firstLevel = groups.collectMany { it.children }
+        def all = groups + firstLevel + firstLevel.collectMany { it.children ?: [] }
+        def ids = all.collect { it.id }
+        if (ids.any { !it } || ids.toSet().size() != ids.size() || all.any { !it.title }) {
+            throw new GradleException('Demo routes require unique IDs and non-empty titles.')
+        }
+        translations.each { dictionary ->
+            if (!(parser.parse(dictionary, 'UTF-8') instanceof Map)) {
+                throw new GradleException("Invalid translation object: $dictionary")
+            }
+        }
+        logger.lifecycle("Demo inputs verified: ${groups.size()} groups, ${all.size() - groups.size()} routes.")
+    }
+}
+tasks.matching { it.name == 'preBuild' }.configureEach {
+    dependsOn verifyDemoInputs
+}

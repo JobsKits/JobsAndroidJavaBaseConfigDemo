@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jobs Demo · Java</string>
+    <style name="JobsTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F2F2F7</item>
+        <item name="android:colorAccent">#005FC7</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

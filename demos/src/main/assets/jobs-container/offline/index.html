@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'">
+<title>PWA 离线页</title>
+<style>
+:root { color-scheme: light dark; font: 16px/1.5 system-ui,sans-serif; }
+body { margin: 14px; }
+output { white-space: pre-wrap; }
+</style>
+<h2>PWA 离线页</h2>
+<output aria-live="polite">应用内置文本 · Jobs Android Java 容器</output>
+<script>
+  const out = document.querySelector('output');
+  const cacheName = 'jobs-java-container-offline-v1';
+  function fail(error) { out.textContent = '操作失败 · ' + error.message + '\n应用内置文本 · Jobs Android Java 容器'; }
+  async function installOffline() {
+    try {
+      const registration = await navigator.serviceWorker.register('worker.js', { scope: './' });
+      const deadline = Date.now() + 5000;
+      while (registration.active?.state !== 'activated' && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 100));
+      await inspectOffline();
+    } catch (error) { fail(error); }
+  }
+  async function inspectOffline() {
+    try {
+      const registration = await navigator.serviceWorker.getRegistration();
+      const cache = await caches.match('note.txt', { cacheName });
+      out.textContent = 'Service Worker · ' + (registration?.active?.state ?? '未注册') + '\n缓存 · ' + (cache ? '已缓存' : '未缓存');
+    } catch (error) { fail(error); }
+  }
+  async function readNote() {
+    try {
+      const response = await fetch('note.txt', { cache: 'no-store' });
+      if (!response.ok) throw Error('HTTP ' + response.status);
+      out.textContent = (navigator.serviceWorker.controller ? 'Service Worker · ' : '本地提供器 · ') + await response.text();
+    } catch (error) { fail(error); }
+  }
+  async function resetOffline() {
+    try {
+      const registration = await navigator.serviceWorker.getRegistration();
+      if (registration) await registration.unregister();
+      await caches.delete(cacheName);
+      await inspectOffline();
+    } catch (error) { fail(error); }
+  }
+</script>

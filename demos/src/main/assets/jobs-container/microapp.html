@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>教学微应用</title>
+<style>
+:root { color-scheme: light dark; font: 16px/1.5 system-ui,sans-serif; }
+body { margin: 14px; }
+input, button { display: block; box-sizing: border-box; width: 100%; min-height: 46px; padding: 8px; margin: 8px 0; font: inherit; }
+output { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<h2>教学微应用</h2>
+<label for="draft">微应用草稿</label>
+<input id="draft" value="来自微应用的草稿" maxlength="1024">
+<button type="button" id="save">保存草稿</button>
+<output aria-live="polite">等待宿主调用</output>
+<script>
+  const out = document.querySelector('output');
+  function call(name, value) { out.textContent = JobsPackage.call(name, value); }
+  document.querySelector('#save').addEventListener('click', () => call('saveDraft', document.querySelector('#draft').value));
+</script>
