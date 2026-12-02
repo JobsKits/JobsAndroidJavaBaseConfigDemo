@@ -40,6 +40,22 @@ Windows 使用 `gradlew.bat`。Wrapper 校验固定的 Gradle 发行包摘要，
 
 在目录打开「消息」后选择普通站内信或进阶系统消息。进阶模态接收 `JobsMessageItem` 和 `JobsMessageAction`，宿主可配置行视图、点击、选择控件和左滑动作。
 
-父仓 [**GitHub Actions**](https://docs.github.com/actions) 在双项目矩阵中各自验证 Wrapper、构建、Lint、APK 标识及启动 Activity。 [Workflow](../.github/workflows/android-native-demo-build.yml)
+本仓 [**GitHub Actions**](https://docs.github.com/actions) 在 Ubuntu 24.04 上验证 Wrapper、构建、Lint、APK 标识及可启动 Activity，并归档 APK 和构建证据。 [本仓 Workflow](./.github/workflows/native-android-build.yml)
+
+## 三、<span id="websocket-chat">WebSocket 局域网联调</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+在 Mac 打开 [WebSocket 终端工具](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/tools/%E3%80%90MacOS%E3%80%91websocket_chat.command)，找到本轮显示的 `ws://IPv4:端口`。在 App 中搜索「WebSocket」，打开「WebSocket 双向通信」。地址初始为 `ws://192.168.1.15:8765`，实际地址不同时直接修改。点击「连接」后即可与电脑终端双向发送文本，点击「断开」结束本轮。
+
+Android 17 上首次连接局域网时，按系统提示授予应用局域网权限，再点一次「连接」。Android 官方模拟器连接本机终端可填 `ws://10.0.2.2:8765`。 [局域网权限](https://developer.android.com/privacy-and-security/local-network-permission) [App 实现](./demos/src/main/java/com/jobs/androidjava/demos/LanChatLab.java)
+
+## 四、<span id="automated-inspection">自动巡检</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+在 Android Studio 启动模拟器，或连接已授权 USB 调试的真机。先按上文构建并安装 Debug APK，再确认 `adb devices -l` 显示目标已连接。
+
+在工程根运行下面的命令。只有一个在线目标时可直接选择，多个目标通过 `--device` 指定。运行时确认后启动本工程 App，检查可见界面并保存步骤、截图与结果 JSON。 [巡检脚本与参数](./tools/inspect_app.py/README.md)
+
+```bash
+python3 tools/inspect_app.py/inspect_app.py
+```
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

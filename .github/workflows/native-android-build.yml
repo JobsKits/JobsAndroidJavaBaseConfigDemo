@@ -1,0 +1,92 @@
+name: Native Android Java Demo build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Android Java Debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out the triggering revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Verify Gradle Wrapper and install the pinned SDK
+        run: |
+          mkdir -p "$RUNNER_TEMP/android-demo-logs"
+          {
+            df -h .
+            java -version
+            printf '%s  %s\n' 3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98 \
+              gradle/wrapper/gradle-wrapper.jar | sha256sum -c -
+            sdkmanager --channel=0 --install --package_file=gradle/android-sdk-packages.txt
+            ./gradlew --version
+          } 2>&1 | tee "$RUNNER_TEMP/android-demo-logs/toolchain.log"
+
+      - name: Verify startup inputs, build and lint
+        run: |
+          ./gradlew :app:verifyDemoInputs :app:assembleDebug :app:lintDebug \
+            --no-daemon --console=plain --max-workers=3 2>&1 | tee "$RUNNER_TEMP/android-demo-logs/build.log"
+
+      - name: Verify Android manifest and APK archive
+        env:
+          EXPECTED_PACKAGE: com.jobs.androidjava
+        run: |
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          sdk_packages=gradle/android-sdk-packages.txt
+          platform="$(sed -n 's/^platforms;android-//p' "$sdk_packages")"
+          build_tools="$(sed -n 's/^build-tools;//p' "$sdk_packages")"
+          aapt="$ANDROID_HOME/build-tools/$build_tools/aapt"
+          test -s "$apk"
+          unzip -tq "$apk"
+          unzip -Z1 "$apk" > "$RUNNER_TEMP/android-demo-logs/apk-entries.txt"
+          grep -Fx 'assets/catalog.json' "$RUNNER_TEMP/android-demo-logs/apk-entries.txt"
+          unzip -p "$apk" assets/catalog.json | cmp - shell/src/main/assets/catalog.json
+          "$aapt" dump badging "$apk" > "$RUNNER_TEMP/android-demo-logs/badging.txt"
+          grep -F "package: name='$EXPECTED_PACKAGE'" "$RUNNER_TEMP/android-demo-logs/badging.txt"
+          grep -F "launchable-activity: name='$EXPECTED_PACKAGE.MainActivity'" "$RUNNER_TEMP/android-demo-logs/badging.txt"
+          grep -Fx "sdkVersion:'26'" "$RUNNER_TEMP/android-demo-logs/badging.txt"
+          grep -Fx "targetSdkVersion:'${platform%%.*}'" "$RUNNER_TEMP/android-demo-logs/badging.txt"
+
+      - name: Upload the Debug APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-native-android-Java-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload build evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jobs-native-android-Java-logs
+          path: |
+            ${{ runner.temp }}/android-demo-logs/
+            app/build/reports/lint-results-debug.*
+          if-no-files-found: ignore
+          retention-days: 7

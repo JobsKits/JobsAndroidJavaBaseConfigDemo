@@ -26,14 +26,16 @@
 | 联系人字母索引 | 实用 UI 组进入。原生列表紧靠导航栏，按 A–Z 和 # 分段。右侧索引可点按或拖动，滚动同步当前字母。缺图头像按姓名稳定取色，点按有反馈。样例和索引位置为页面状态。 | [联系人 Demo](../demos/src/main/java/com/jobs/androidjava/demos/ContactIndexLab.java) |
 | 微应用与容器 | 五条现有目的页统一为说明、状态、相关操作、预览和运行日志。保留各自原生宿主、账号存储和 WebView 实现。 | [容器 Demo](../demos/src/main/java/com/jobs/androidjava/demos/ContainerLabs.java) |
 | JobsAppDoor | 登录、注册、找回密码和双风格入口。默认掩码，获得焦点且有文本时显示清除键。提交结果通过宿主回调显示字段错误。成功账户名保存在应用偏好，演示凭据留在当前页面进程内 | [认证组件](../jobsui/src/main/java/com/jobs/ui/JobsAuthCard.java)、[示例宿主](../demos/src/main/java/com/jobs/androidjava/demos/BusinessLabs.java) |
+| WebSocket 双向通信 | 搜索「WebSocket」进入 `JobsWebSocketDemoVC`。可编辑指定服务器，默认 `ws://192.168.1.15:8765`，连接后收发纯文本。地址和消息只保留在本页，离开释放连接。使用 OkHttp 原生 WebSocket。 | [连接与页面](../demos/src/main/java/com/jobs/androidjava/demos/LanChatLab.java) |
+| 自动巡检 | 从工程根运行 Python 入口，默认由调用方选定在线目标。启动已安装 App，确认前台 UI 并输出步骤、截图、布局与结果。单次运行独立落盘。 | [巡检入口](../tools/inspect_app.py/README.md) |
 
 ## 二、Demo 移植边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 计时、图形控件、手势、二维码、Code128 与本地 PDF 使用 Android 原生视图和平台 API。验证码倒计时起始值为 7 秒。计时器及动画在离页时清理。
 - 五套数据库对应五个独立 SQLite 文件，用户记录可增删查改且重启保留。Swift 对应数据库引擎的特有 API 待适配。
-- 网络页区分本地 fixture 与 HTTPS 或 WSS 实际网络。配套接口可用性取决于运行环境，CONNECT 需要具备隧道能力的代理实现。
+- HTTP 页面区分本地 fixture 与 HTTPS 实际网络。WebSocket 页面支持局域网 IPv4 的 `ws://` 和 `wss://`。配套接口可用性取决于运行环境，CONNECT 需要具备隧道能力的代理实现。
 - PWA、微应用、mPaaS 与双会话使用项目自有 WebView 容器或本地适配；系统能力、平台专有 SDK、相册及签名等限制见逐路由。
-- Android 17 目标下，大屏设备可能忽略横竖屏 Demo 的强制方向。网络示例默认使用公开端点，局域网联调受 Android 17 的局域网访问权限限制。 [Android 17 行为变化](https://developer.android.com/about/versions/17/behavior-changes-17) · [局域网权限](https://developer.android.com/privacy-and-security/local-network-permission)
+- Android 17 目标下，大屏设备可能忽略横竖屏 Demo 的强制方向。HTTP 示例默认使用公开端点。Android 17 首次连接局域网时请求局域网权限。 [Android 17 行为变化](https://developer.android.com/about/versions/17/behavior-changes-17) · [局域网权限](https://developer.android.com/privacy-and-security/local-network-permission)
 - 其余待移植入口可定位 Swift 源码。 [逐路由对照](<./Android 路由对照表.md>)
 
 「首页联动」子目录的第一条保留页签说明，第二条只显示标题。返水示例接入页签点按、横滑切页及左侧菜单联动，另一条入口支持三种分栏。Swift 的返佣下拉刷新和页签渐变仍待对齐。 [HomeLinkageLab.java](../demos/src/main/java/com/jobs/androidjava/demos/HomeLinkageLab.java)
@@ -44,6 +46,8 @@
 
 | 验证项 | 证据范围 |
 | --- | --- |
+| 2026-12-01 WebSocket 双向通信 | JDK 25 下完成 Debug APK 构建与 Lint。Pixel 10／API 37 模拟器用临时 ADB reverse 接至原 Dart 终端，实际验证连接、两个方向的文本和 Unicode、断开，留存截图及 UI XML。物理设备 Wi‑Fi 联调待验。 |
+| 2026-12-01 自动巡检与本仓 CI | Pixel 10／API 37 实测已安装 App 的启动和前台界面，验证生成 PNG、UI XML 及结果 JSON。本仓 workflow 通过 actionlint。 |
 | 2026-11-29 UI 对齐构建与路由校验 | JDK 17 下 `:app:assembleDebug`、`:app:lintDebug` 均通过，Lint 0 错误、3 警告。18 组及 169 条记录通过构建输入校验，编译产物注册表的 110 个可运行 ID 与对照表逐条一致。APK 摘要、构建和注册表在 [UIParity](../build/UIParity/)。 |
 | 2026-11-29 UI 对齐模拟器 | Pixel 10／API 37 实验室首页、菜单全展开与收缩、搜索空态、按 ID 搜索且保留第 12 组、取消返回、联系人 M 索引点击、浮钟进入世界时钟、抽屉与最近使用、设置导航右侧空白及黑夜模式重启恢复已抽验。Swift 首页基准来自 iOS 27.2 模拟器的运行截图。 |
 | 2026-11-29 Demo 页面抽验 | 以最终 Debug APK 在 Pixel 10／API 37 经真实搜索和导航打开五个容器 Demo 与两条首页联动子路由。返水默认页和切到任务页已实看，分栏页已打开。截图和逐条打开回执在 [UIParity](../build/UIParity/)。外部服务、设备权限及 169 条页面的完整逐页视觉验收仍待覆盖。 |

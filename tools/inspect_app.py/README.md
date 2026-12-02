@@ -1,0 +1,18 @@
+# <span id="前言">应用启动巡检</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+## 一、运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+在本工程根目录运行。准备 Python 3.10 或以上、可用的 `adb`、已解锁的真机或模拟器，以及该工程已安装的 App。只有一个可用目标时自动选择，多目标时传入 `--device`。
+
+```shell
+python3 ./tools/inspect_app.py/inspect_app.py
+python3 ./tools/inspect_app.py/inspect_app.py --device '<设备 ID>' --yes
+```
+
+- 可用 `--tool` 指定工具路径，`--output-dir` 指向一个已存在的结果父目录。
+- 工具启动 `com.jobs.androidjava`，核对当前应用的可见界面，再保存 PNG 截图、界面树、启动输出和 `result.json`。默认把本轮产物放进独立的系统临时目录，运行日志会显示实际位置。
+- 命令保留应用安装和数据。使用前请解锁目标设备。首次启动的系统权限提示由操作者处理。巡检通过表示应用能启动和绘制界面，网络联调和其它功能需分别检查。 [平台工具说明](https://developer.android.com/tools/adb)
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

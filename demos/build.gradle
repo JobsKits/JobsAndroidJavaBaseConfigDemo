@@ -26,4 +26,5 @@ dependencies {
     implementation project(':jobsui')
     implementation project(':jobsmessages')
     implementation 'com.google.zxing:core:3.5.4'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
 }

@@ -1,14 +1,6 @@
 package com.jobs.androidjava.demos;
 
-import android.annotation.SuppressLint;
-import android.net.Uri;
-import android.webkit.JavascriptInterface;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import android.widget.Button;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import org.json.JSONObject;
@@ -47,7 +39,7 @@ final class NetworkLabs {
     private static final String GITHUB = "https://api.github.com";
 
     static void render(DemoPanel panel, String id) {
-        if ("JobsWebSocketDemoVC".equals(id)) socket(panel);
+        if ("JobsWebSocketDemoVC".equals(id)) LanChatLab.show(panel);
         else if ("JobsNetworkingDemoVC".equals(id)) fixture(panel);
         else new NetworkLabs(panel).http(id);
     }
@@ -270,93 +262,5 @@ final class NetworkLabs {
         }
         panel.action("模拟失败", () -> output.setText(panel.t("本地模拟") + " · HTTP 400\n" + panel.t("模拟服务端拒绝")));
         panel.add(output);
-    }
-
-    public static final class SocketBridge {
-        private final DemoPanel panel;
-        private final TextView output;
-
-        SocketBridge(DemoPanel panel, TextView output) {
-            this.panel = panel;
-            this.output = output;
-        }
-
-        @JavascriptInterface public void event(String line) {
-            panel.activity.runOnUiThread(() -> {
-                if (!panel.active()) return;
-                String current = output.getText().toString();
-                if (current.length() > 3000) current = current.substring(current.length() - 3000);
-                output.setText(current + "\n" + line.substring(0, Math.min(line.length(), 1024)));
-            });
-        }
-    }
-
-    @SuppressLint("SetJavaScriptEnabled")
-    private static void socket(DemoPanel panel) {
-        EditText endpoint = panel.field("wss://", "wss://echo.websocket.events");
-        endpoint.setSingleLine(true);
-        EditText message = panel.field("发送内容", "Hello WebSocket");
-        TextView output = panel.text("等待连接");
-        panel.add(panel.caption("使用安全 WebSocket。Swift Demo 中的局域网明文地址需部署可用 WSS 服务后替换。"));
-        panel.add(endpoint);
-        panel.add(message);
-        WebView web = new WebView(panel.activity);
-        web.setImportantForAccessibility(WebView.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        web.getSettings().setJavaScriptEnabled(true);
-        web.getSettings().setAllowFileAccess(false);
-        web.getSettings().setAllowContentAccess(false);
-        web.getSettings().setBlockNetworkImage(true);
-        web.setWebViewClient(new WebViewClient() {
-            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) { return true; }
-        });
-        web.addJavascriptInterface(new SocketBridge(panel, output), "JobsSocket");
-        web.loadDataWithBaseURL("https://demo.jobs.invalid/", """
-                <!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy"
-                content="default-src 'none'; script-src 'unsafe-inline'; connect-src wss:">
-                <script>
-                let socket;
-                const report = message => JobsSocket.event(message);
-                function connect(url) {
-                    if (socket) socket.close();
-                    try {
-                        const next = new WebSocket(url);
-                        socket = next;
-                        next.onopen = () => { if (socket === next) report('状态 · 已连接'); };
-                        next.onmessage = e => { if (socket === next) report('收到 · ' + e.data); };
-                        next.onclose = e => { if (socket === next) report('状态 · 已断开 · ' + e.code); };
-                        next.onerror = () => { if (socket === next) report('连接错误'); };
-                    } catch(e) { report('连接错误 · ' + e.message); }
-                }
-                function send(line) {
-                    if (!socket || socket.readyState !== WebSocket.OPEN) {
-                        report('请先连接');
-                        return;
-                    }
-                    socket.send(line);
-                    report('已发送 · ' + line);
-                }
-                function disconnect() { if (socket) socket.close(1000); }
-                </script>
-                """, "text/html", "UTF-8", null);
-        panel.root.addView(web, new LinearLayout.LayoutParams(1, 1));
-        panel.action("连接", () -> {
-            String address = endpoint.getText().toString().trim();
-            Uri uri = Uri.parse(address);
-            if (!"wss".equals(uri.getScheme()) || uri.getHost() == null || uri.getUserInfo() != null || uri.getFragment() != null) {
-                endpoint.setError(panel.t("请输入有效的 wss:// 地址"));
-                return;
-            }
-            output.setText(panel.t("状态 · 正在连接"));
-            web.evaluateJavascript("connect(" + JSONObject.quote(address) + ")", null);
-        });
-        panel.action("发送", () -> web.evaluateJavascript("send(" + JSONObject.quote(message.getText().toString()) + ")", null));
-        panel.action("断开", () -> web.evaluateJavascript("disconnect()", null));
-        panel.add(output);
-        panel.cleanup(() -> {
-            panel.root.removeView(web);
-            web.removeJavascriptInterface("JobsSocket");
-            web.stopLoading();
-            web.destroy();
-        });
     }
 }

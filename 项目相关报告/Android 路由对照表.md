@@ -105,7 +105,7 @@
 | Pods集成@网络请求适用示例 | ↳ OPTIONS | `YTKNetworkDemoVC.OPTIONS` | 已接入 | [NetworkLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/NetworkLabs.java) | — |
 | Pods集成@网络请求适用示例 | ↳ CONNECT | `YTKNetworkDemoVC.CONNECT` | 部分实现 | [NetworkLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/NetworkLabs.java) | — |
 | Pods集成@网络请求适用示例 | ↳ TRACE | `YTKNetworkDemoVC.TRACE` | 已接入 | [NetworkLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/NetworkLabs.java) | — |
-| Pods集成@网络请求适用示例 | ↔️ WebSocket 双向通信 | `JobsWebSocketDemoVC` | 已接入 | [NetworkLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/NetworkLabs.java) | — |
+| Pods集成@网络请求适用示例 | ↔️ WebSocket 双向通信 | `JobsWebSocketDemoVC` | 已接入 | [LanChatLab.java](../demos/src/main/java/com/jobs/androidjava/demos/LanChatLab.java) | 可编辑局域网地址、双向文本 |
 | Pods集成@网络请求适用示例 | 🛜 Moya网络请求框架 | `MoyaDemoVC` | 已接入 | [NetworkLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/NetworkLabs.java) | — |
 | Pods集成@网络请求适用示例 | 🛜 Alamofire网络请求框架 | `AFDemoVC` | 已接入 | [NetworkLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/NetworkLabs.java) | — |
 | 3rd集成@区分设备条件编译 | 🚀 Unity | `UnityDemoVC` | 待移植 | — | — |
