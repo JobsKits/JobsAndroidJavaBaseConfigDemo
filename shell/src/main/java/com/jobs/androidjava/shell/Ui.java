@@ -3,7 +3,6 @@ package com.jobs.androidjava.shell;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.res.ColorStateList;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
@@ -15,23 +14,12 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-public final class Ui {
+public final class Ui extends ShellColors {
     public final Activity activity;
-    public final boolean dark;
-    public final int bg, surface, raised, border, text, muted, accent, onAccent, danger;
 
     public Ui(Activity activity, boolean dark) {
+        super(dark);
         this.activity = activity;
-        this.dark = dark;
-        bg = dark ? 0xff15161a : 0xfff2f2f7;
-        surface = dark ? 0xff222328 : 0xffffffff;
-        raised = dark ? 0xff303138 : 0xffe8eaf4;
-        border = dark ? 0xff41434d : 0xffd5d7e0;
-        text = dark ? 0xfff7f7fb : 0xff191a20;
-        muted = dark ? 0xffaeb0be : 0xff555866;
-        accent = dark ? 0xff8cbdff : 0xff005fc7;
-        onAccent = dark ? 0xff101928 : Color.WHITE;
-        danger = dark ? 0xffff9ca6 : 0xffae2032;
     }
 
     public int dp(float value) {
@@ -112,7 +100,7 @@ public final class Ui {
     }
 
     public RippleDrawable ripple(int fill, int stroke, int radius) {
-        return new RippleDrawable(ColorStateList.valueOf(dark ? 0x448cbdff : 0x22005fc7), shape(fill, stroke, radius), null);
+        return new RippleDrawable(ColorStateList.valueOf(pressed), shape(fill, stroke, radius), null);
     }
 
     public AlertDialog.Builder dialog() {

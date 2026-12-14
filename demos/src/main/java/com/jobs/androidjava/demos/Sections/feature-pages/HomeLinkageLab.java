@@ -32,10 +32,10 @@ final class HomeLinkageLab {
 
     private HomeLinkageLab(DemoPanel panel) {
         this.panel = panel;
-        accent = panel.ui.dark ? 0xffffc58e : 0xff853c00;
-        selection = panel.ui.dark ? 0xff482d1b : 0xfffff1df;
-        cardColor = panel.ui.dark ? 0xff302639 : 0xfff4ecfa;
-        supporting = panel.ui.dark ? 0xffd0c4d8 : 0xff594b65;
+        accent = panel.ui.homeAccent;
+        selection = panel.ui.homeSelection;
+        cardColor = panel.ui.homeCard;
+        supporting = panel.ui.homeSupporting;
     }
 
     static boolean supports(String id) {

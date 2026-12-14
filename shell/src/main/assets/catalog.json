@@ -1,5 +1,27 @@
 [
   {
+    "id": "media-and-navigation",
+    "title": "基础功能与导航容器",
+    "children": [
+      {
+        "id": "media-grid",
+        "title": "九宫格",
+        "navigationTitle": "九宫格",
+        "subtitle": "图片、动图与视频",
+        "icon": "square.grid.3x3",
+        "source": "jobsmediagrid"
+      },
+      {
+        "id": "media-grid-moments",
+        "title": "朋友圈",
+        "navigationTitle": "朋友圈",
+        "subtitle": "图文和视频预览",
+        "icon": "photo.on.rectangle",
+        "source": "jobsmediagrid"
+      }
+    ]
+  },
+  {
     "id": "micro-apps",
     "title": "微应用与容器技术学习",
     "children": [
@@ -10,7 +32,7 @@
         "subtitle": "JobsMicroApplicationDemoVC",
         "swiftType": "JobsMicroApplicationDemoVC",
         "icon": "iphone",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@微应用学习/JobsMicroApplicationDemoVC/JobsMicroApplicationDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsMicroApplicationDemoVC/JobsMicroApplicationDemoVC.swift"
       },
       {
         "id": "JobsMultiSessionDemoVC",
@@ -19,7 +41,7 @@
         "subtitle": "JobsMultiSessionDemoVC",
         "swiftType": "JobsMultiSessionDemoVC",
         "icon": "person.2",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@微应用学习/JobsMultiSessionDemoVC/JobsMultiSessionDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsMultiSessionDemoVC/JobsMultiSessionDemoVC.swift"
       },
       {
         "id": "JobsMPaaSDemoVC",
@@ -28,7 +50,7 @@
         "subtitle": "JobsMPaaSDemoVC",
         "swiftType": "JobsMPaaSDemoVC",
         "icon": "square.grid.2x2",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@微应用学习/JobsMPaaSDemoVC/JobsMPaaSDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsMPaaSDemoVC/JobsMPaaSDemoVC.swift"
       },
       {
         "id": "JobsSandboxDemoVC",
@@ -37,7 +59,7 @@
         "subtitle": "JobsSandboxDemoVC",
         "swiftType": "JobsSandboxDemoVC",
         "icon": "lock.shield",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@微应用学习/JobsSandboxDemoVC/JobsSandboxDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsSandboxDemoVC/JobsSandboxDemoVC.swift"
       },
       {
         "id": "JobsPWADemoVC",
@@ -46,7 +68,7 @@
         "subtitle": "JobsPWADemoVC",
         "swiftType": "JobsPWADemoVC",
         "icon": "safari",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@微应用学习/JobsPWADemoVC/JobsPWADemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@微应用与容器技术学习/Demo@微应用学习/JobsPWADemoVC/JobsPWADemoVC.swift"
       }
     ]
   },
@@ -60,7 +82,7 @@
         "subtitle": "JobsCoreDataDemoVC",
         "swiftType": "JobsCoreDataDemoVC",
         "icon": "cylinder.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreData/JobsCoreDataDemoVC.swift",
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@CoreData/JobsCoreDataDemoVC.swift",
         "section": "原生数据库"
       },
       {
@@ -69,7 +91,7 @@
         "subtitle": "FMDBDemoVC",
         "swiftType": "FMDBDemoVC",
         "icon": "cylinder",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@FMDB/Demo@FMDB.swift",
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@FMDB/Demo@FMDB.swift",
         "section": "第三方数据库"
       },
       {
@@ -78,7 +100,7 @@
         "subtitle": "JobsRealmDemoVC",
         "swiftType": "JobsRealmDemoVC",
         "icon": "cylinder.split.1x2",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Realm/JobsRealmDemoVC.swift",
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@Realm/JobsRealmDemoVC.swift",
         "section": "第三方数据库"
       },
       {
@@ -87,7 +109,7 @@
         "subtitle": "WCDBDemoVC",
         "swiftType": "WCDBDemoVC",
         "icon": "externaldrive",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@WCDB/Demo@WCDB.swift",
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@WCDB/Demo@WCDB.swift",
         "section": "第三方数据库"
       },
       {
@@ -96,7 +118,7 @@
         "subtitle": "ObjectBoxDemoVC",
         "swiftType": "ObjectBoxDemoVC",
         "icon": "shippingbox",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@ObjectBox/ObjectBoxDemoVC.swift",
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@数据库/Demo@ObjectBox/ObjectBoxDemoVC.swift",
         "section": "第三方数据库"
       }
     ]
@@ -111,7 +133,7 @@
         "subtitle": "JobsAppJumpDemoVC",
         "swiftType": "JobsAppJumpDemoVC",
         "icon": "arrow.up.right.square",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@应用间跳转/JobsAppJumpDemoVC/JobsAppJumpDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@应用间跳转/JobsAppJumpDemoVC/JobsAppJumpDemoVC.swift"
       },
       {
         "id": "JobsRustOCRDemoVC",
@@ -119,7 +141,7 @@
         "subtitle": "JobsRustOCRDemoVC",
         "swiftType": "JobsRustOCRDemoVC",
         "icon": "doc.text.viewfinder",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@RustOCR/JobsRustOCRDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@RustOCR/JobsRustOCRDemoVC.swift"
       },
       {
         "id": "JobsARKitDemoVC",
@@ -127,7 +149,7 @@
         "subtitle": "JobsARKitDemoVC",
         "swiftType": "JobsARKitDemoVC",
         "icon": "arkit",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@ARKit/JobsARKitDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@ARKit/JobsARKitDemoVC.swift"
       },
       {
         "id": "CoreTextLearningDemoVC",
@@ -143,7 +165,7 @@
         "subtitle": "JobsDeviceGuardDemoVC",
         "swiftType": "JobsDeviceGuardDemoVC",
         "icon": "shield",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsDeviceGuard/JobsDeviceGuardDemoVC/JobsDeviceGuardDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsDeviceGuard/JobsDeviceGuardDemoVC/JobsDeviceGuardDemoVC.swift"
       },
       {
         "id": "JobsAudioRecorderDemoVC",
@@ -151,7 +173,7 @@
         "subtitle": "JobsAudioRecorderDemoVC",
         "swiftType": "JobsAudioRecorderDemoVC",
         "icon": "mic.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsAudioRecorder/JobsAudioRecorderDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsAudioRecorder/JobsAudioRecorderDemoVC.swift"
       },
       {
         "id": "JobsVoicePlaybackDemoVC",
@@ -159,7 +181,7 @@
         "subtitle": "JobsVoicePlaybackDemoVC",
         "swiftType": "JobsVoicePlaybackDemoVC",
         "icon": "waveform",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@语音消息播放/JobsVoicePlaybackDemoVC/JobsVoicePlaybackDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@语音消息播放/JobsVoicePlaybackDemoVC/JobsVoicePlaybackDemoVC.swift"
       },
       {
         "id": "JobsBluetoothDemoVC",
@@ -167,7 +189,7 @@
         "subtitle": "JobsBluetoothDemoVC",
         "swiftType": "JobsBluetoothDemoVC",
         "icon": "antenna.radiowaves.left.and.right",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsBluetooth/JobsBluetoothDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsBluetooth/JobsBluetoothDemoVC.swift"
       },
       {
         "id": "JobsCoreMotionDemoVC",
@@ -175,7 +197,7 @@
         "subtitle": "JobsCoreMotionDemoVC",
         "swiftType": "JobsCoreMotionDemoVC",
         "icon": "gyroscope",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@CoreMotion/JobsCoreMotionDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@CoreMotion/JobsCoreMotionDemoVC.swift"
       },
       {
         "id": "JobsSceneDelegateDemoVC",
@@ -183,7 +205,7 @@
         "subtitle": "JobsSceneDelegateDemoVC",
         "swiftType": "JobsSceneDelegateDemoVC",
         "icon": "macwindow.on.rectangle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@SceneDelegate/JobsSceneDelegateDemoVC/JobsSceneDelegateDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@SceneDelegate/JobsSceneDelegateDemoVC/JobsSceneDelegateDemoVC.swift"
       },
       {
         "id": "JobsMotionAppIconDemoVC",
@@ -191,7 +213,7 @@
         "subtitle": "JobsMotionAppIconDemoVC",
         "swiftType": "JobsMotionAppIconDemoVC",
         "icon": "app.badge.checkmark",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@动作切换App图标/JobsMotionAppIconDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@动作切换App图标/JobsMotionAppIconDemoVC.swift"
       },
       {
         "id": "JobsScreenshotTipsDemoVC",
@@ -199,7 +221,7 @@
         "subtitle": "JobsScreenshotTipsDemoVC",
         "swiftType": "JobsScreenshotTipsDemoVC",
         "icon": "camera.viewfinder",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsScreenCapture/JobsScreenshotTipsDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsScreenCapture/JobsScreenshotTipsDemoVC.swift"
       },
       {
         "id": "JobsScreenshotProtectionDemoVC",
@@ -207,7 +229,7 @@
         "subtitle": "JobsScreenshotProtectionDemoVC",
         "swiftType": "JobsScreenshotProtectionDemoVC",
         "icon": "eye.slash",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsScreenCapture/JobsScreenshotProtectionDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@JobsScreenCapture/JobsScreenshotProtectionDemoVC.swift"
       },
       {
         "id": "JobsLandscapeSwitchDemoVC",
@@ -215,7 +237,7 @@
         "subtitle": "JobsLandscapeSwitchDemoVC",
         "swiftType": "JobsLandscapeSwitchDemoVC",
         "icon": "rectangle.2.swap",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityLandscapeDemoVC/JobsOCParityLandscapeDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityLandscapeDemoVC/JobsOCParityLandscapeDemoVC.swift"
       },
       {
         "id": "JobsClipboardCueDemoVC",
@@ -223,7 +245,7 @@
         "subtitle": "JobsClipboardCueDemoVC",
         "swiftType": "JobsClipboardCueDemoVC",
         "icon": "doc.on.doc.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityClipboardDemoVC/JobsOCParityClipboardDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityClipboardDemoVC/JobsOCParityClipboardDemoVC.swift"
       },
       {
         "id": "JobsWidgetDemoVC",
@@ -231,7 +253,7 @@
         "subtitle": "JobsWidgetDemoVC",
         "swiftType": "JobsWidgetDemoVC",
         "icon": "widget.small",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Widget/JobsWidgetDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@系统能力与硬件通信/Demo@Widget/JobsWidgetDemoVC.swift"
       }
     ]
   },
@@ -245,7 +267,7 @@
         "subtitle": "JobsWorkerDemoVC",
         "swiftType": "JobsWorkerDemoVC",
         "icon": "tortoise",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@节流防抖/JobsWorkerDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@节流防抖/JobsWorkerDemoVC.swift"
       },
       {
         "id": "TaskCenterComponentDemoVC",
@@ -253,7 +275,7 @@
         "subtitle": "TaskCenterComponentDemoVC",
         "swiftType": "TaskCenterComponentDemoVC",
         "icon": "checklist",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@任务中枢/TaskCenterComponentDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@任务中枢/TaskCenterComponentDemoVC.swift"
       },
       {
         "id": "TimerDemoVC",
@@ -261,7 +283,7 @@
         "subtitle": "TimerDemoVC",
         "swiftType": "TimerDemoVC",
         "icon": "timer",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@时间.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@时间.swift"
       },
       {
         "id": "JobsTimerMgrDemoVC",
@@ -269,7 +291,7 @@
         "subtitle": "JobsTimerMgrDemoVC",
         "swiftType": "JobsTimerMgrDemoVC",
         "icon": "stopwatch",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsTimerMgr/Demo@JobsTimerMgr.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@JobsTimerMgr/Demo@JobsTimerMgr.swift"
       },
       {
         "id": "JobsMultiTimerTableDemoVC",
@@ -277,7 +299,7 @@
         "subtitle": "JobsMultiTimerTableDemoVC",
         "swiftType": "JobsMultiTimerTableDemoVC",
         "icon": "list.number",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@时时彩/Demo@时时彩.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@时时彩/Demo@时时彩.swift"
       },
       {
         "id": "JobsImageRotationDemoVC",
@@ -285,7 +307,7 @@
         "subtitle": "JobsImageRotationDemoVC",
         "swiftType": "JobsImageRotationDemoVC",
         "icon": "clock.arrow.circlepath",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsImageRotation/JobsImageRotationDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@JobsImageRotation/JobsImageRotationDemoVC.swift"
       },
       {
         "id": "AnimatedButtonNumberDemoVC",
@@ -293,7 +315,7 @@
         "subtitle": "AnimatedButtonNumberDemoVC",
         "swiftType": "AnimatedButtonNumberDemoVC",
         "icon": "capsule",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@动效数字按钮/Demo@动效数字（按钮标题）.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@动效数字按钮/Demo@动效数字（按钮标题）.swift"
       },
       {
         "id": "JobsMarqueeDemoVC",
@@ -301,7 +323,7 @@
         "subtitle": "JobsMarqueeDemoVC",
         "swiftType": "JobsMarqueeDemoVC",
         "icon": "text.line.first.and.arrowtriangle.forward",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@跑马灯轮播图.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@跑马灯轮播图.swift"
       },
       {
         "id": "JobsAvatarHistoryDemoVC",
@@ -309,7 +331,7 @@
         "subtitle": "JobsAvatarHistoryDemoVC",
         "swiftType": "JobsAvatarHistoryDemoVC",
         "icon": "person.crop.circle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@下拉头像历史/JobsAvatarHistoryDemoVC/JobsAvatarHistoryDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@下拉头像历史/JobsAvatarHistoryDemoVC/JobsAvatarHistoryDemoVC.swift"
       },
       {
         "id": "JobsCountdownDemoVC",
@@ -317,7 +339,7 @@
         "subtitle": "JobsCountdownDemoVC",
         "swiftType": "JobsCountdownDemoVC",
         "icon": "hourglass",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@倒计时.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@倒计时.swift"
       },
       {
         "id": "ClockDemoVC",
@@ -325,7 +347,7 @@
         "subtitle": "ClockDemoVC",
         "swiftType": "ClockDemoVC",
         "icon": "clock",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@钟.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@钟.swift"
       },
       {
         "id": "LuckyWheelDemoVC",
@@ -333,7 +355,7 @@
         "subtitle": "LuckyWheelDemoVC",
         "swiftType": "LuckyWheelDemoVC",
         "icon": "circle.grid.cross",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@抽奖轮盘/Demo@抽奖轮盘.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@抽奖轮盘/Demo@抽奖轮盘.swift"
       },
       {
         "id": "RedPacketRainDemoVC",
@@ -341,7 +363,7 @@
         "subtitle": "RedPacketRainDemoVC",
         "swiftType": "RedPacketRainDemoVC",
         "icon": "envelope.open",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@红包雨/Demo@红包雨.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@红包雨/Demo@红包雨.swift"
       },
       {
         "id": "JobsCountdownLayerDemoVC",
@@ -349,7 +371,7 @@
         "subtitle": "JobsCountdownLayerDemoVC",
         "swiftType": "JobsCountdownLayerDemoVC",
         "icon": "flame",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@任意UIView.layer倒计时/Demo@任意UIView（此例是UIButton）.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@任意UIView.layer倒计时/Demo@任意UIView（此例是UIButton）.swift"
       },
       {
         "id": "JobsSysProgressDemoVC",
@@ -357,7 +379,7 @@
         "subtitle": "JobsSysProgressDemoVC",
         "swiftType": "JobsSysProgressDemoVC",
         "icon": "gauge",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@倒计时倒计时Layer/Demo@系统进度条+倒计时JobsTimer+进度（方向）模式/JobsSysProgressDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@倒计时倒计时Layer/Demo@系统进度条+倒计时JobsTimer+进度（方向）模式/JobsSysProgressDemoVC.swift"
       },
       {
         "id": "JobsProgressDemoVC",
@@ -365,7 +387,7 @@
         "subtitle": "JobsProgressDemoVC",
         "swiftType": "JobsProgressDemoVC",
         "icon": "chart.bar",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@倒计时倒计时Layer/Demo@自定义进度条（进度值+前进方向）/JobsProgressDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@JobsSwiftTimer系列衍生产品/Demo@倒计时倒计时Layer/Demo@自定义进度条（进度值+前进方向）/JobsProgressDemoVC.swift"
       }
     ]
   },
@@ -379,7 +401,7 @@
         "subtitle": "AnimationEffectLabelDemoVC",
         "swiftType": "AnimationEffectLabelDemoVC",
         "icon": "textformat.123",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@动效数字标签/Demo@动效数字（普通标签）.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@动效数字标签/Demo@动效数字（普通标签）.swift"
       },
       {
         "id": "UILabelScrollingDemoVC",
@@ -387,7 +409,7 @@
         "subtitle": "UILabelScrollingDemoVC",
         "swiftType": "UILabelScrollingDemoVC",
         "icon": "text.line.last.and.arrowtriangle.forward",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@UILabel文字滚动/UILabelScrollingDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@UILabel文字滚动/UILabelScrollingDemoVC.swift"
       },
       {
         "id": "JobsLabelBehaviorDemoVC",
@@ -395,7 +417,7 @@
         "subtitle": "JobsLabelBehaviorDemoVC",
         "swiftType": "JobsLabelBehaviorDemoVC",
         "icon": "character.textbox",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityLabelBehaviorDemoVC/JobsOCParityLabelBehaviorDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityLabelBehaviorDemoVC/JobsOCParityLabelBehaviorDemoVC.swift"
       },
       {
         "id": "JobsInteractiveLabelDemoVC",
@@ -403,7 +425,7 @@
         "subtitle": "JobsInteractiveLabelDemoVC",
         "swiftType": "JobsInteractiveLabelDemoVC",
         "icon": "hand.tap.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityInteractiveLabelDemoVC/JobsOCParityInteractiveLabelDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityInteractiveLabelDemoVC/JobsOCParityInteractiveLabelDemoVC.swift"
       },
       {
         "id": "JobsBulletTextDemoVC",
@@ -411,7 +433,7 @@
         "subtitle": "JobsBulletTextDemoVC",
         "swiftType": "JobsBulletTextDemoVC",
         "icon": "list.bullet.indent",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityBulletTextDemoVC/JobsOCParityBulletTextDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityBulletTextDemoVC/JobsOCParityBulletTextDemoVC.swift"
       },
       {
         "id": "JobsLabelRotationDemoVC",
@@ -419,7 +441,7 @@
         "subtitle": "JobsLabelRotationDemoVC",
         "swiftType": "JobsLabelRotationDemoVC",
         "icon": "rotate.right",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityLabelRotationDemoVC/JobsOCParityLabelRotationDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityLabelRotationDemoVC/JobsOCParityLabelRotationDemoVC.swift"
       }
     ]
   },
@@ -433,7 +455,7 @@
         "subtitle": "JobsIconfontDemoListVC",
         "swiftType": "JobsIconfontDemoListVC",
         "icon": "square.text.square.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsIconfont/JobsIconfontDemoListVC.swift",
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontDemoListVC.swift",
         "children": [
           {
             "id": "JobsIconfontDemoListVC.remoteImage",
@@ -441,7 +463,7 @@
             "subtitle": "先显示本地图标字体占位图，成功替换；错误 URL 保持兜底图",
             "swiftType": "JobsIconfontRemoteImageDemoVC",
             "icon": "photo",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsIconfont/JobsIconfontRemoteImageDemoVC.swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontRemoteImageDemoVC.swift"
           },
           {
             "id": "JobsIconfontDemoListVC.reuse",
@@ -449,7 +471,7 @@
             "subtitle": "快速滚动时自动取消旧任务，并按资源 ID 丢弃过期回调",
             "swiftType": "JobsIconfontReuseListDemoVC",
             "icon": "arrow.left.arrow.right",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsIconfont/JobsIconfontReuseListDemoVC.swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontReuseListDemoVC.swift"
           },
           {
             "id": "JobsIconfontDemoListVC.cache",
@@ -457,7 +479,7 @@
             "subtitle": "同一资源自动加载两次观察缓存，再一键清理并强制重载",
             "swiftType": "JobsIconfontCacheDemoVC",
             "icon": "list.bullet",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsIconfont/JobsIconfontCacheDemoVC.swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontCacheDemoVC.swift"
           },
           {
             "id": "JobsIconfontDemoListVC.iconFont",
@@ -465,7 +487,7 @@
             "subtitle": "业务只使用语义枚举，字体名和 Unicode 全部藏在框架内",
             "swiftType": "JobsIconfontGlyphDemoVC",
             "icon": "square.text.square.fill",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsIconfont/JobsIconfontGlyphDemoVC.swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontGlyphDemoVC.swift"
           },
           {
             "id": "JobsIconfontDemoListVC.textFont",
@@ -473,7 +495,7 @@
             "subtitle": "CoreText 动态注册阿里妈妈数智体，不要求配置 UIAppFonts",
             "swiftType": "JobsIconfontTextFontDemoVC",
             "icon": "checkmark.seal",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsIconfont/JobsIconfontTextFontDemoVC.swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@阿里巴巴矢量图标库/Demo@JobsIconfont/JobsIconfontTextFontDemoVC.swift"
           }
         ]
       }
@@ -489,7 +511,7 @@
         "subtitle": "FSPopoverDemoVC",
         "swiftType": "FSPopoverDemoVC",
         "icon": "arrowtriangle.down.circle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@FSPopoverView.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@FSPopoverView.swift"
       },
       {
         "id": "PicLoadDemoVC",
@@ -497,7 +519,7 @@
         "subtitle": "PicLoadDemoVC",
         "swiftType": "PicLoadDemoVC",
         "icon": "photo",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@图片加载/Demo@图片加载.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@图片加载/Demo@图片加载.swift"
       },
       {
         "id": "BRPickerDemoVC",
@@ -505,7 +527,7 @@
         "subtitle": "BRPickerDemoVC",
         "swiftType": "BRPickerDemoVC",
         "icon": "slider.horizontal.3",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@BRPickerViewSwift.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@BRPickerViewSwift.swift"
       },
       {
         "id": "GKPhotoBrowserByUIKitDemoVC",
@@ -513,7 +535,7 @@
         "subtitle": "GKPhotoBrowserByUIKitDemoVC",
         "swiftType": "GKPhotoBrowserByUIKitDemoVC",
         "icon": "photo.on.rectangle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@UIKIit朋友圈ByGKPhotoBrowser/Demo@UIKIit朋友圈ByGKPhotoBrowser.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@UIKIit朋友圈ByGKPhotoBrowser/Demo@UIKIit朋友圈ByGKPhotoBrowser.swift"
       },
       {
         "id": "GKPhotoBrowserByTextureSwiftSupportDemoVC",
@@ -521,7 +543,7 @@
         "subtitle": "GKPhotoBrowserByTextureSwiftSupportDemoVC",
         "swiftType": "GKPhotoBrowserByTextureSwiftSupportDemoVC",
         "icon": "photo.stack",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser/Demo@TextureSwiftSupport朋友圈ByGKPhotoBrowser.swift"
       },
       {
         "id": "ComponentKitLikeKitchenSinkVC",
@@ -529,7 +551,7 @@
         "subtitle": "ComponentKitLikeKitchenSinkVC",
         "swiftType": "ComponentKitLikeKitchenSinkVC",
         "icon": "square.3.layers.3d",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Texture/Demo@Texture.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@Texture/Demo@Texture.swift"
       },
       {
         "id": "LunarDemoVC",
@@ -537,7 +559,7 @@
         "subtitle": "LunarDemoVC",
         "swiftType": "LunarDemoVC",
         "icon": "calendar",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@Lunar.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@Lunar.swift"
       },
       {
         "id": "XLSXDemoVC",
@@ -545,7 +567,7 @@
         "subtitle": "XLSXDemoVC",
         "swiftType": "XLSXDemoVC",
         "icon": "tablecells",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@XLSX/Demo@XLSX.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@XLSX/Demo@XLSX.swift"
       },
       {
         "id": "PDFDemoVC",
@@ -553,7 +575,7 @@
         "subtitle": "PDFDemoVC",
         "swiftType": "PDFDemoVC",
         "icon": "doc.richtext",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@PDF.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@PDF.swift"
       },
       {
         "id": "PromiseKitDemoVC",
@@ -561,7 +583,7 @@
         "subtitle": "PromiseKitDemoVC",
         "swiftType": "PromiseKitDemoVC",
         "icon": "link",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@PromiseKit/PromiseKitDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@PromiseKit/PromiseKitDemoVC.swift"
       },
       {
         "id": "LottieDemoVC",
@@ -569,7 +591,7 @@
         "subtitle": "LottieDemoVC",
         "swiftType": "LottieDemoVC",
         "icon": "sparkles",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@Lottie.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@Lottie.swift"
       },
       {
         "id": "SkeletonViewDemoVC",
@@ -577,7 +599,7 @@
         "subtitle": "SkeletonViewDemoVC",
         "swiftType": "SkeletonViewDemoVC",
         "icon": "rectangle.dashed",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@骨架屏视图/Demo@骨架屏视图.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@骨架屏视图/Demo@骨架屏视图.swift"
       },
       {
         "id": "SwiftEntryKitDemoVC",
@@ -585,7 +607,7 @@
         "subtitle": "SwiftEntryKitDemoVC",
         "swiftType": "SwiftEntryKitDemoVC",
         "icon": "rectangle.portrait.and.arrow.forward",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@SwiftEntryKit/Demo@SwiftEntryKit.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@其他外源框架使用示例/Demo@SwiftEntryKit/Demo@SwiftEntryKit.swift"
       },
       {
         "id": "LiveChatDemoVC",
@@ -593,7 +615,7 @@
         "subtitle": "LiveChatDemoVC",
         "swiftType": "LiveChatDemoVC",
         "icon": "bubble.left.and.bubble.right",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@LiveChat.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@LiveChat.swift"
       }
     ]
   },
@@ -607,7 +629,7 @@
         "subtitle": "JobsNetworkingListDemoVC",
         "swiftType": "JobsNetworkingListDemoVC",
         "icon": "network",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking共用网络接口/JobsNetworkingListDemoVC.swift",
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingListDemoVC.swift",
         "children": [
           {
             "id": "JobsNetworkingListDemoVC.requestAPI",
@@ -615,7 +637,7 @@
             "subtitle": "RequestAPIDemoVC",
             "swiftType": "RequestAPIDemoVC",
             "icon": "arrow.up.right",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@请求接口(配置请求头).swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@请求接口(配置请求头).swift"
           },
           {
             "id": "JobsNetworkingListDemoVC.uploadFile",
@@ -623,7 +645,7 @@
             "subtitle": "UploadFileDemoVC",
             "swiftType": "UploadFileDemoVC",
             "icon": "arrow.up.doc",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@上传文件(配置请求头).swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@上传文件(配置请求头).swift"
           },
           {
             "id": "JobsNetworkingListDemoVC.concurrentRequests",
@@ -631,7 +653,7 @@
             "subtitle": "ConcurrentRequestsDemoVC",
             "swiftType": "ConcurrentRequestsDemoVC",
             "icon": "arrow.triangle.branch",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@同步并发请求(配置请求头).swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@同步并发请求(配置请求头).swift"
           },
           {
             "id": "JobsNetworkingListDemoVC.downloadToLocal",
@@ -639,7 +661,7 @@
             "subtitle": "DownloadToLocalDemoVC",
             "swiftType": "DownloadToLocalDemoVC",
             "icon": "arrow.down.doc",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@下载文件(配置请求头).swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@下载文件(配置请求头).swift"
           },
           {
             "id": "JobsNetworkingListDemoVC.generalRequest",
@@ -647,7 +669,7 @@
             "subtitle": "GeneralRequestDemoVC",
             "swiftType": "GeneralRequestDemoVC",
             "icon": "network",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@一般数据请求(配置请求头).swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking共用网络接口/JobsNetworkingDemoSubVC/Demo@一般数据请求(配置请求头).swift"
           }
         ]
       },
@@ -657,7 +679,7 @@
         "subtitle": "JobsNetworkingDemoVC",
         "swiftType": "JobsNetworkingDemoVC",
         "icon": "server.rack",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsNetworking本地模拟数据/VCs/JobsNetworkingDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@JobsNetworking本地模拟数据/VCs/JobsNetworkingDemoVC.swift"
       },
       {
         "id": "YTKNetworkDemoVC",
@@ -747,7 +769,7 @@
         "subtitle": "JobsWebSocketDemoVC",
         "swiftType": "JobsWebSocketDemoVC",
         "icon": "arrow.left.arrow.right.circle.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@WebSocket/JobsWebSocketDemoVC/JobsWebSocketDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@WebSocket/JobsWebSocketDemoVC/JobsWebSocketDemoVC.swift"
       },
       {
         "id": "MoyaDemoVC",
@@ -755,7 +777,7 @@
         "subtitle": "MoyaDemoVC",
         "swiftType": "MoyaDemoVC",
         "icon": "drop",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Moya/Demo@Moya.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@Moya/Demo@Moya.swift"
       },
       {
         "id": "AFDemoVC",
@@ -763,7 +785,7 @@
         "subtitle": "AFDemoVC",
         "swiftType": "AFDemoVC",
         "icon": "cloud",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Alamofire/Demo@Alamofire.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Pods集成@网络请求适用示例/Demo@Alamofire/Demo@Alamofire.swift"
       }
     ]
   },
@@ -777,7 +799,7 @@
         "subtitle": "UnityDemoVC",
         "swiftType": "UnityDemoVC",
         "icon": "cube",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@Unity/Demo@Unity.swift",
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@3rd集成@区分设备条件编译/Demo@Unity/Demo@Unity.swift",
         "swiftAvailability": "device"
       },
       {
@@ -786,7 +808,7 @@
         "subtitle": "FlutterDemoVC",
         "swiftType": "FlutterDemoVC",
         "icon": "arrow.left.arrow.right",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/TODO/Demo@Flutter/Demo@Flutter.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@3rd集成@区分设备条件编译/Demo@Flutter/Demo@Flutter.swift"
       }
     ]
   },
@@ -800,7 +822,7 @@
         "subtitle": "HKLocalRecordVC",
         "swiftType": "HKLocalRecordVC",
         "icon": "record.circle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@HaishinKit/HaishinKit@本地录制到系统相册.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@HaishinKit/HaishinKit@本地录制到系统相册.swift"
       },
       {
         "id": "LiveCommentDemoVC",
@@ -808,7 +830,7 @@
         "subtitle": "LiveCommentDemoVC",
         "swiftType": "LiveCommentDemoVC",
         "icon": "text.bubble",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@直播间滚动留言模块/Demo@直播间滚动留言模块.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@直播间滚动留言模块/Demo@直播间滚动留言模块.swift"
       },
       {
         "id": "HKLiveVC",
@@ -816,7 +838,7 @@
         "subtitle": "HKLiveVC",
         "swiftType": "HKLiveVC",
         "icon": "dot.radiowaves.left.and.right",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@HaishinKit/HaishinKit@直播推流.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@HaishinKit/HaishinKit@直播推流.swift"
       },
       {
         "id": "BMPlayerDemoVC",
@@ -824,7 +846,7 @@
         "subtitle": "BMPlayerDemoVC",
         "swiftType": "BMPlayerDemoVC",
         "icon": "play.rectangle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@BMPlayer/VC/Demo@BMPlayer.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@BMPlayer/VC/Demo@BMPlayer.swift"
       },
       {
         "id": "PNPlayerDemoVC",
@@ -832,7 +854,7 @@
         "subtitle": "PNPlayerDemoVC",
         "swiftType": "PNPlayerDemoVC",
         "icon": "play.square",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@PNPlayer/Demo@PNPlayer.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@直播项目相关/Demo@PNPlayer/Demo@PNPlayer.swift"
       }
     ]
   },
@@ -846,7 +868,7 @@
         "subtitle": "FoldTableDemoVC",
         "swiftType": "FoldTableDemoVC",
         "icon": "rectangle.compress.vertical",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@UITableViewCell的折叠效果/Demo@UITableViewCell的折叠效果.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@UITableViewCell的折叠效果/Demo@UITableViewCell的折叠效果.swift"
       },
       {
         "id": "JobsWalletDemoVC",
@@ -854,7 +876,7 @@
         "subtitle": "JobsWalletDemoVC",
         "swiftType": "JobsWalletDemoVC",
         "icon": "creditcard",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@钱包卡片效果/Demo@钱包卡片效果.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@钱包卡片效果/Demo@钱包卡片效果.swift"
       },
       {
         "id": "TransparentRegionVC",
@@ -862,7 +884,7 @@
         "subtitle": "TransparentRegionVC",
         "swiftType": "TransparentRegionVC",
         "icon": "viewfinder",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@镂空特效/Demo@镂空特效.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@镂空特效/Demo@镂空特效.swift"
       },
       {
         "id": "MosaicDemoListVC",
@@ -870,7 +892,7 @@
         "subtitle": "MosaicDemoListVC",
         "swiftType": "MosaicDemoListVC",
         "icon": "square.grid.3x3",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@打马赛克/MosaicDemoListVC.swift",
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@打马赛克/MosaicDemoListVC.swift",
         "children": [
           {
             "id": "MosaicDemoListVC.wholeImage",
@@ -878,7 +900,7 @@
             "subtitle": "右侧拖动开关控制马赛克块大小，图片经 SDWebImage 封装加载",
             "swiftType": "MosaicWholeImageDemoVC",
             "icon": "square.grid.3x3",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@打马赛克/MosaicWholeImageDemoVC.swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@打马赛克/MosaicWholeImageDemoVC.swift"
           },
           {
             "id": "MosaicDemoListVC.brush",
@@ -886,7 +908,7 @@
             "subtitle": "右上角开关开启后，手指划过的位置局部马赛克，图片经 Kingfisher 封装加载",
             "swiftType": "MosaicBrushDemoVC",
             "icon": "paintbrush",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@打马赛克/MosaicBrushDemoVC.swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@打马赛克/MosaicBrushDemoVC.swift"
           }
         ]
       },
@@ -896,7 +918,7 @@
         "subtitle": "JobsLongPressLikeDemoVC",
         "swiftType": "JobsLongPressLikeDemoVC",
         "icon": "hand.thumbsup.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@长按点赞冒泡/JobsLongPressLikeDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@长按点赞冒泡/JobsLongPressLikeDemoVC.swift"
       },
       {
         "id": "JobsDouyinRefreshDemoVC",
@@ -904,7 +926,7 @@
         "subtitle": "JobsDouyinRefreshDemoVC",
         "swiftType": "JobsDouyinRefreshDemoVC",
         "icon": "music.note",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@抖音双球刷新动画/JobsDouyinRefreshDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@抖音双球刷新动画/JobsDouyinRefreshDemoVC.swift"
       },
       {
         "id": "SphereDemoVC",
@@ -912,7 +934,7 @@
         "subtitle": "SphereDemoVC",
         "swiftType": "SphereDemoVC",
         "icon": "globe.asia.australia",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@球形特效（可拖动点选）/Demo@球形特效（可拖动点选）.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@球形特效（可拖动点选）/Demo@球形特效（可拖动点选）.swift"
       },
       {
         "id": "IrregularButtonDemoVC",
@@ -920,7 +942,7 @@
         "subtitle": "IrregularButtonDemoVC",
         "swiftType": "IrregularButtonDemoVC",
         "icon": "hexagon",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@不规则形状按钮/Demo@不规则形状按钮.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@不规则形状按钮/Demo@不规则形状按钮.swift"
       },
       {
         "id": "JobsCardStackDemoVC",
@@ -928,7 +950,7 @@
         "subtitle": "JobsCardStackDemoVC",
         "swiftType": "JobsCardStackDemoVC",
         "icon": "rectangle.stack",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityCardStackDemoVC/JobsOCParityCardStackDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityCardStackDemoVC/JobsOCParityCardStackDemoVC.swift"
       },
       {
         "id": "JobsDockingScrollDemoVC",
@@ -936,7 +958,7 @@
         "subtitle": "JobsDockingScrollDemoVC",
         "swiftType": "JobsDockingScrollDemoVC",
         "icon": "arrow.up.and.down.square",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityDockingScrollDemoVC/JobsOCParityDockingScrollDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityDockingScrollDemoVC/JobsOCParityDockingScrollDemoVC.swift"
       },
       {
         "id": "SlideToUnlockDemoVC",
@@ -944,7 +966,7 @@
         "subtitle": "SlideToUnlockDemoVC",
         "swiftType": "SlideToUnlockDemoVC",
         "icon": "lock.open",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@苹果滑动开锁/Demo@苹果滑动开锁.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@苹果滑动开锁/Demo@苹果滑动开锁.swift"
       },
       {
         "id": "GestureUnlockDemoVC",
@@ -952,7 +974,7 @@
         "subtitle": "GestureUnlockDemoVC",
         "swiftType": "GestureUnlockDemoVC",
         "icon": "hand.draw",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@九宫格手势解锁/Demo@九宫格手势解锁.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@九宫格手势解锁/Demo@九宫格手势解锁.swift"
       },
       {
         "id": "FTDashboadDemoVC",
@@ -960,7 +982,7 @@
         "subtitle": "FTDashboadDemoVC",
         "swiftType": "FTDashboadDemoVC",
         "icon": "speedometer",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@仪表盘/Demo@仪表盘.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@炫技特效/Demo@仪表盘/Demo@仪表盘.swift"
       }
     ]
   },
@@ -974,7 +996,7 @@
         "subtitle": "JobsButtonDemoVC",
         "swiftType": "JobsButtonDemoVC",
         "icon": "circle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsButton/JobsButtonDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@JobsButton/JobsButtonDemoVC.swift"
       },
       {
         "id": "UIButtonDemoVC",
@@ -982,7 +1004,7 @@
         "subtitle": "UIButtonDemoVC",
         "swiftType": "UIButtonDemoVC",
         "icon": "capsule.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@按钮.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@按钮.swift"
       },
       {
         "id": "UIButtonBackgroundColorDemoVC",
@@ -990,7 +1012,7 @@
         "subtitle": "UIButtonBackgroundColorDemoVC",
         "swiftType": "UIButtonBackgroundColorDemoVC",
         "icon": "paintbrush",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@UIButton上背景色 ➤ state/Demo@UIButton上背景色 ➤ state.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@UIButton上背景色 ➤ state/Demo@UIButton上背景色 ➤ state.swift"
       },
       {
         "id": "BaseWebViewDemoVC",
@@ -998,7 +1020,7 @@
         "subtitle": "BaseWebViewDemoVC",
         "swiftType": "BaseWebViewDemoVC",
         "icon": "safari",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@网页加载互动.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@网页加载互动.swift"
       },
       {
         "id": "UITextFieldDemoVC",
@@ -1006,7 +1028,7 @@
         "subtitle": "UITextFieldDemoVC",
         "swiftType": "UITextFieldDemoVC",
         "icon": "textbox",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@输入框.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@输入框.swift"
       },
       {
         "id": "UITextViewDemoVC",
@@ -1014,7 +1036,7 @@
         "subtitle": "UITextViewDemoVC",
         "swiftType": "UITextViewDemoVC",
         "icon": "text.cursor",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@输入文本.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@输入文本.swift"
       },
       {
         "id": "JobsHandwritingDemoVC",
@@ -1022,7 +1044,7 @@
         "subtitle": "JobsHandwritingDemoVC",
         "swiftType": "JobsHandwritingDemoVC",
         "icon": "pencil.tip.crop.circle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@手写板/JobsHandwritingDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@手写板/JobsHandwritingDemoVC.swift"
       },
       {
         "id": "EmptyTableViewDemoVC",
@@ -1030,7 +1052,7 @@
         "subtitle": "EmptyTableViewDemoVC",
         "swiftType": "EmptyTableViewDemoVC",
         "icon": "list.bullet.rectangle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@UITableView.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@UITableView.swift"
       },
       {
         "id": "JobsContactIndexDemoVC",
@@ -1038,7 +1060,7 @@
         "subtitle": "JobsContactIndexDemoVC",
         "swiftType": "JobsContactIndexDemoVC",
         "icon": "person.crop.circle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@联系人字母索引/JobsContactIndexDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@联系人字母索引/JobsContactIndexDemoVC.swift"
       },
       {
         "id": "UITableViewCellCornerDemoVC",
@@ -1046,7 +1068,7 @@
         "subtitle": "UITableViewCellCornerDemoVC",
         "swiftType": "UITableViewCellCornerDemoVC",
         "icon": "rectangle.roundedtop",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@UITableViewCell切圆角方案/UITableViewCellCornerDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@UITableViewCell切圆角方案/UITableViewCellCornerDemoVC.swift"
       },
       {
         "id": "EmptyCollectionViewDemoVC",
@@ -1054,7 +1076,7 @@
         "subtitle": "EmptyCollectionViewDemoVC",
         "swiftType": "EmptyCollectionViewDemoVC",
         "icon": "square.grid.2x2",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@UICollectionView.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@UICollectionView.swift"
       },
       {
         "id": "JobsSwiftCommentDemoVC",
@@ -1062,7 +1084,7 @@
         "subtitle": "JobsSwiftCommentDemoVC",
         "swiftType": "JobsSwiftCommentDemoVC",
         "icon": "message",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftComment/JobsSwiftCommentDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@JobsSwiftComment/JobsSwiftCommentDemoVC.swift"
       },
       {
         "id": "JobsSwiftSearcherDemoVC",
@@ -1070,7 +1092,7 @@
         "subtitle": "JobsSwiftSearcherDemoVC",
         "swiftType": "JobsSwiftSearcherDemoVC",
         "icon": "magnifyingglass",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftSearcher/JobsSwiftSearcherDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@JobsSwiftSearcher/JobsSwiftSearcherDemoVC.swift"
       },
       {
         "id": "JobsContextMenuDemoVC",
@@ -1078,7 +1100,7 @@
         "subtitle": "JobsContextMenuDemoVC",
         "swiftType": "JobsContextMenuDemoVC",
         "icon": "hand.tap",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityContextMenuDemoVC/JobsOCParityContextMenuDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityContextMenuDemoVC/JobsOCParityContextMenuDemoVC.swift"
       },
       {
         "id": "JobsButtonCoverCellDemoListVC",
@@ -1086,7 +1108,7 @@
         "subtitle": "JobsButtonCoverCellDemoListVC",
         "swiftType": "JobsButtonCoverCellDemoListVC",
         "icon": "rectangle.grid.1x2",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@按钮完全盖在Cell上/VC/JobsButtonCoverCellDemoListVC.swift",
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@按钮完全盖在Cell上/VC/JobsButtonCoverCellDemoListVC.swift",
         "children": [
           {
             "id": "JobsButtonCoverCellDemoListVC.tableView",
@@ -1094,7 +1116,7 @@
             "subtitle": "按钮完整覆盖 UITableViewCell，Cell 负责列表排布",
             "swiftType": "BtnFullOnTBVCellDemoVC",
             "icon": "list.bullet.rectangle",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@按钮完全盖在Cell上/VC/Demo@按钮完全盖在UITableViewCell上.swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@按钮完全盖在Cell上/VC/Demo@按钮完全盖在UITableViewCell上.swift"
           },
           {
             "id": "JobsButtonCoverCellDemoListVC.collectionView",
@@ -1102,7 +1124,7 @@
             "subtitle": "按钮完整覆盖 UICollectionViewCell，Cell 负责网格排布",
             "swiftType": "BtnFullOnCVCellDemoVC",
             "icon": "square.grid.2x2",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@按钮完全盖在Cell上/VC/Demo@按钮完全盖在UICollectionViewCell上.swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用UI@Sys/Demo@按钮完全盖在Cell上/VC/Demo@按钮完全盖在UICollectionViewCell上.swift"
           }
         ]
       },
@@ -1112,7 +1134,7 @@
         "subtitle": "JobsNavigationDemoVC",
         "swiftType": "JobsNavigationDemoVC",
         "icon": "arrow.triangle.turn.up.right.diamond",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@系统导航栏.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@系统导航栏.swift"
       }
     ]
   },
@@ -1126,7 +1148,7 @@
         "subtitle": "JobsDebugPanelDemoVC",
         "swiftType": "JobsDebugPanelDemoVC",
         "icon": "ladybug",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsDebugPanel/JobsDebugPanelDemoVC/JobsDebugPanelDemoVC.swift",
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsDebugPanel/JobsDebugPanelDemoVC/JobsDebugPanelDemoVC.swift",
         "swiftAvailability": "debug"
       },
       {
@@ -1135,7 +1157,7 @@
         "subtitle": "LocalNotificationDemoVC",
         "swiftType": "LocalNotificationDemoVC",
         "icon": "bell",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@本地通知/LocalNotificationDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@本地通知/LocalNotificationDemoVC.swift"
       },
       {
         "id": "JobsSwiftRefresherDemoVC",
@@ -1143,7 +1165,7 @@
         "subtitle": "JobsSwiftRefresherDemoVC",
         "swiftType": "JobsSwiftRefresherDemoVC",
         "icon": "arrow.clockwise",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresher.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftRefresher/Demo@JobsSwiftRefresher.swift"
       },
       {
         "id": "KeyboardDemoVC",
@@ -1151,7 +1173,7 @@
         "subtitle": "KeyboardDemoVC",
         "swiftType": "KeyboardDemoVC",
         "icon": "keyboard",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@键盘.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@键盘.swift"
       },
       {
         "id": "PhotoAlbumDemoVC",
@@ -1159,7 +1181,7 @@
         "subtitle": "PhotoAlbumDemoVC",
         "swiftType": "PhotoAlbumDemoVC",
         "icon": "camera",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@相册选择/Demo@相册选择.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@相册选择/Demo@相册选择.swift"
       },
       {
         "id": "JobsSaltedImageStoreDemoVC",
@@ -1167,7 +1189,7 @@
         "subtitle": "JobsSaltedImageStoreDemoVC",
         "swiftType": "JobsSaltedImageStoreDemoVC",
         "icon": "lock.doc.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParitySaltedImageDemoVC/JobsOCParitySaltedImageDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParitySaltedImageDemoVC/JobsOCParitySaltedImageDemoVC.swift"
       },
       {
         "id": "JobsRandomNumberDemoVC",
@@ -1175,7 +1197,7 @@
         "subtitle": "JobsRandomNumberDemoVC",
         "swiftType": "JobsRandomNumberDemoVC",
         "icon": "die.face.5",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityRandomNumberDemoVC/JobsOCParityRandomNumberDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityRandomNumberDemoVC/JobsOCParityRandomNumberDemoVC.swift"
       },
       {
         "id": "JobsSwiftCountryCodeCtrlDemoVC",
@@ -1183,7 +1205,7 @@
         "subtitle": "JobsSwiftCountryCodeCtrlDemoVC",
         "swiftType": "JobsSwiftCountryCodeCtrlDemoVC",
         "icon": "flag",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftCountryCodeCtrl/JobsSwiftCountryCodeCtrlDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftCountryCodeCtrl/JobsSwiftCountryCodeCtrlDemoVC.swift"
       },
       {
         "id": "JobsSwiftCalendarDemoVC",
@@ -1191,7 +1213,7 @@
         "subtitle": "JobsSwiftCalendarDemoVC",
         "swiftType": "JobsSwiftCalendarDemoVC",
         "icon": "calendar.badge.plus",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftCalendar/JobsSwiftCalendarDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftCalendar/JobsSwiftCalendarDemoVC.swift"
       },
       {
         "id": "JobsSwiftExcelDemoVC",
@@ -1199,7 +1221,7 @@
         "subtitle": "JobsSwiftExcelDemoVC",
         "swiftType": "JobsSwiftExcelDemoVC",
         "icon": "tablecells.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftExcel/JobsSwiftExcelDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftExcel/JobsSwiftExcelDemoVC.swift"
       },
       {
         "id": "JobsSwiftPatchDemoVC",
@@ -1207,7 +1229,7 @@
         "subtitle": "JobsSwiftPatchDemoVC",
         "swiftType": "JobsSwiftPatchDemoVC",
         "icon": "wrench",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftPatch/JobsSwiftPatchDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftPatch/JobsSwiftPatchDemoVC.swift"
       },
       {
         "id": "JobsControlEventsDemoVC",
@@ -1215,7 +1237,7 @@
         "subtitle": "JobsControlEventsDemoVC",
         "swiftType": "JobsControlEventsDemoVC",
         "icon": "gamecontroller",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@控制层回调.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@控制层回调.swift"
       },
       {
         "id": "JobsSwiftNumberStepperDemoVC",
@@ -1223,7 +1245,7 @@
         "subtitle": "JobsSwiftNumberStepperDemoVC",
         "swiftType": "JobsSwiftNumberStepperDemoVC",
         "icon": "plusminus.circle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftNumberStepper/JobsSwiftNumberStepperDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftNumberStepper/JobsSwiftNumberStepperDemoVC.swift"
       },
       {
         "id": "JobsSwiftGraphicCaptchaDemoVC",
@@ -1231,7 +1253,7 @@
         "subtitle": "JobsSwiftGraphicCaptchaDemoVC",
         "swiftType": "JobsSwiftGraphicCaptchaDemoVC",
         "icon": "checkmark.shield",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftGraphicCaptcha/JobsSwiftGraphicCaptchaDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@JobsSwiftGraphicCaptcha/JobsSwiftGraphicCaptchaDemoVC.swift"
       },
       {
         "id": "TabBarDemoVC",
@@ -1239,7 +1261,7 @@
         "subtitle": "TabBarDemoVC",
         "swiftType": "TabBarDemoVC",
         "icon": "rectangle.bottomthird.inset.filled",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@自定义TabBar/Demo@自定义TabBar.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@自定义TabBar/Demo@自定义TabBar.swift"
       },
       {
         "id": "ToastDemoVC",
@@ -1247,7 +1269,7 @@
         "subtitle": "ToastDemoVC",
         "swiftType": "ToastDemoVC",
         "icon": "text.bubble.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@弹出提示.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@弹出提示.swift"
       },
       {
         "id": "UIAlertDemoVC",
@@ -1255,7 +1277,7 @@
         "subtitle": "UIAlertDemoVC",
         "swiftType": "UIAlertDemoVC",
         "icon": "exclamationmark.triangle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@系统弹出框.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@系统弹出框.swift"
       },
       {
         "id": "QRCodeDemoVC",
@@ -1263,7 +1285,7 @@
         "subtitle": "QRCodeDemoVC",
         "swiftType": "QRCodeDemoVC",
         "icon": "qrcode",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@生成二维码和条形码.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@生成二维码和条形码.swift"
       },
       {
         "id": "CNIDDemoVC",
@@ -1271,7 +1293,7 @@
         "subtitle": "CNIDDemoVC",
         "swiftType": "CNIDDemoVC",
         "icon": "person.text.rectangle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@中国大陆居民身份证验证/Demo@中国大陆居民身份证验证.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@中国大陆居民身份证验证/Demo@中国大陆居民身份证验证.swift"
       },
       {
         "id": "TraitChangeDemoVC",
@@ -1279,7 +1301,7 @@
         "subtitle": "TraitChangeDemoVC",
         "swiftType": "TraitChangeDemoVC",
         "icon": "circle.lefthalf.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@测试UITraitChange.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@测试UITraitChange.swift"
       },
       {
         "id": "JobsOpenDemoVC",
@@ -1287,7 +1309,7 @@
         "subtitle": "JobsOpenDemoVC",
         "swiftType": "JobsOpenDemoVC",
         "icon": "arrow.up.right.square",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@打开模块.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@打开模块.swift"
       },
       {
         "id": "SnapKitAnimationDemoVC",
@@ -1295,7 +1317,7 @@
         "subtitle": "SnapKitAnimationDemoVC",
         "swiftType": "SnapKitAnimationDemoVC",
         "icon": "arrow.up.and.down.and.arrow.left.and.right",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/SnapKitAnimationDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/SnapKitAnimationDemoVC.swift"
       }
     ]
   },
@@ -1309,7 +1331,7 @@
         "subtitle": "MessageListDemoVC",
         "swiftType": "MessageListDemoVC",
         "icon": "envelope",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/临时项目页面/经典的消息页面/MessageListDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/临时项目页面/经典的消息页面/MessageListDemoVC.swift"
       },
       {
         "id": "JobsPostDraftDemoVC",
@@ -1317,7 +1339,7 @@
         "subtitle": "JobsPostDraftDemoVC",
         "swiftType": "JobsPostDraftDemoVC",
         "icon": "square.and.pencil",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityPostDraftDemoVC/JobsOCParityPostDraftDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityPostDraftDemoVC/JobsOCParityPostDraftDemoVC.swift"
       },
       {
         "id": "LGOEditProfileDemoVC",
@@ -1325,7 +1347,7 @@
         "subtitle": "LGOEditProfileDemoVC",
         "swiftType": "LGOEditProfileDemoVC",
         "icon": "person.crop.circle",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/临时项目页面/编辑个人资料/VC/LGOEditProfileDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/临时项目页面/编辑个人资料/VC/LGOEditProfileDemoVC.swift"
       },
       {
         "id": "HomeLinkageDemoListVC",
@@ -1333,7 +1355,7 @@
         "subtitle": "HomeLinkageDemoListVC",
         "swiftType": "HomeLinkageDemoListVC",
         "icon": "rectangle.split.2x1",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@首页联动/VC/HomeLinkageDemoListVC.swift",
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/Demo@首页联动/VC/HomeLinkageDemoListVC.swift",
         "children": [
           {
             "id": "HomeLinkageDemoListVC.cashback",
@@ -1342,7 +1364,7 @@
             "subtitle": "JXSegmentedView 页签联动示例",
             "swiftType": "CashbackRootVC",
             "icon": "rectangle.split.2x1",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@首页联动/VC/Demo@首页联动.swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/Demo@首页联动/VC/Demo@首页联动.swift"
           },
           {
             "id": "HomeLinkageDemoListVC.linkageMenu",
@@ -1351,7 +1373,7 @@
             "subtitle": "",
             "swiftType": "JobsSwiftLinkageMenuViewDemoVC",
             "icon": "sidebar.left",
-            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@首页联动切换子页面/JobsSwiftLinkageMenuViewDemoVC.swift"
+            "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@补充资料与示例/Demo@首页联动切换子页面/JobsSwiftLinkageMenuViewDemoVC.swift"
           }
         ]
       },
@@ -1361,7 +1383,7 @@
         "subtitle": "JobsAppDoorDemoVC",
         "swiftType": "JobsAppDoorDemoVC",
         "icon": "key",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@注册登陆（JobsAppDoor）/Demo@注册登陆（JobsAppDoor）.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/Demo@注册登陆（JobsAppDoor）/Demo@注册登陆（JobsAppDoor）.swift"
       }
     ]
   },
@@ -1376,7 +1398,7 @@
         "subtitle": "CashbackRootVC",
         "swiftType": "CashbackRootVC",
         "icon": "rectangle.split.2x1",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@首页联动/VC/Demo@首页联动.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@一些常见功能模块页面/Demo@首页联动/VC/Demo@首页联动.swift"
       }
     ]
   },
@@ -1390,7 +1412,7 @@
         "subtitle": "JobsMarkdownDocumentsDemoVC",
         "swiftType": "JobsMarkdownDocumentsDemoVC",
         "icon": "book.closed.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSwiftMarkdown/JobsMarkdownDocumentsDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@富文本／普通文本处理/Demo@JobsSwiftMarkdown/JobsMarkdownDocumentsDemoVC.swift"
       },
       {
         "id": "RichTextDemoVC",
@@ -1398,7 +1420,7 @@
         "subtitle": "RichTextDemoVC",
         "swiftType": "RichTextDemoVC",
         "icon": "textformat",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@富文本/Demo@富文本.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@富文本／普通文本处理/Demo@富文本/Demo@富文本.swift"
       },
       {
         "id": "JobsTextDemoVC",
@@ -1406,7 +1428,7 @@
         "subtitle": "JobsTextDemoVC",
         "swiftType": "JobsTextDemoVC",
         "icon": "character.book.closed",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@JobsText.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@JobsText.swift"
       },
       {
         "id": "JobsStringCompressionDemoVC",
@@ -1414,7 +1436,7 @@
         "subtitle": "JobsStringCompressionDemoVC",
         "swiftType": "JobsStringCompressionDemoVC",
         "icon": "archivebox.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@双端功能对齐/JobsOCParityStringCompressionDemoVC/JobsOCParityStringCompressionDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@Label/Demo@双端功能对齐/JobsOCParityStringCompressionDemoVC/JobsOCParityStringCompressionDemoVC.swift"
       }
     ]
   },
@@ -1428,7 +1450,7 @@
         "subtitle": "JobsViewPushDemoVC",
         "swiftType": "JobsViewPushDemoVC",
         "icon": "arrow.right.square",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsViewPush/JobsViewPushDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@安全推页面（高度自定义）/Demo@JobsViewPush/JobsViewPushDemoVC.swift"
       },
       {
         "id": "JobsSideDrawerDemoVC",
@@ -1436,7 +1458,7 @@
         "subtitle": "JobsSideDrawerDemoVC",
         "swiftType": "JobsSideDrawerDemoVC",
         "icon": "sidebar.left",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@JobsSideDrawer/JobsSideDrawerDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@安全推页面（高度自定义）/Demo@JobsSideDrawer/JobsSideDrawerDemoVC.swift"
       },
       {
         "id": "SafetyPushDemoVC",
@@ -1444,7 +1466,7 @@
         "subtitle": "SafetyPushDemoVC",
         "swiftType": "SafetyPushDemoVC",
         "icon": "shield.lefthalf.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@推出页面/Demo@安全Push/Demo@支持上下左右安全Push和原路返回.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@安全推页面（高度自定义）/Demo@推出页面/Demo@安全Push/Demo@支持上下左右安全Push和原路返回.swift"
       },
       {
         "id": "SafetyPresentDemoVC",
@@ -1452,7 +1474,7 @@
         "subtitle": "SafetyPresentDemoVC",
         "swiftType": "SafetyPresentDemoVC",
         "icon": "rectangle.portrait.and.arrow.right",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@推出页面/Demo@安全Present/Demo@安全Present.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@安全推页面（高度自定义）/Demo@推出页面/Demo@安全Present/Demo@安全Present.swift"
       }
     ]
   },
@@ -1466,7 +1488,7 @@
         "subtitle": "SwiftPackageManagerDemoVC",
         "swiftType": "SwiftPackageManagerDemoVC",
         "icon": "shippingbox.fill",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@SwiftPackageManager/SwiftPackageManagerDemoVC.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@其他/Demo@SwiftPackageManager/SwiftPackageManagerDemoVC.swift"
       },
       {
         "id": "SafeCodableDemoVC",
@@ -1474,7 +1496,7 @@
         "subtitle": "SafeCodableDemoVC",
         "swiftType": "SafeCodableDemoVC",
         "icon": "doc.text",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@解码.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@解码.swift"
       },
       {
         "id": "SnowflakeDemoVC",
@@ -1482,7 +1504,7 @@
         "subtitle": "SnowflakeDemoVC",
         "swiftType": "SnowflakeDemoVC",
         "icon": "snowflake",
-        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Demo@其他/Demo@Snowflake.swift"
+        "source": "JobsSwiftBaseConfigDemo/业务逻辑/控制器/Demo@功能列表根目录/Section@实用工具集/Demo@其他/Demo@Snowflake.swift"
       }
     ]
   }

@@ -241,7 +241,7 @@ public final class MainActivity extends Activity {
         Catalog.Entry containerGroup = catalog.find("micro-apps");
         boolean lesson = containerGroup != null && containerGroup.children.contains(catalog.find(active));
         boolean plainPage = HOME.equals(active) || SEARCH.equals(active) || lesson;
-        windowRoot.setBackgroundColor(plainPage ? (ui.dark ? 0xff101012 : ui.surface) : ui.bg);
+        windowRoot.setBackgroundColor(plainPage ? (ui.plainBackground) : ui.bg);
         setContentView(windowRoot);
         applyInsets();
         windowRoot.requestApplyInsets();
@@ -360,7 +360,7 @@ public final class MainActivity extends Activity {
 
     private ImageButton navigationButton(int icon, String description, int color) {
         ImageButton button = new ImageButton(this);
-        int shade = ui.dark ? 0x448cbdff : 0x22005fc7;
+        int shade = ui.pressed;
         button.setBackground(new android.graphics.drawable.RippleDrawable(
                 android.content.res.ColorStateList.valueOf(shade), ui.shape(0x00000000, ui.border, 22), ui.shape(0xffffffff, 0, 22)));
         button.setScaleType(ImageView.ScaleType.CENTER);
@@ -396,7 +396,8 @@ public final class MainActivity extends Activity {
         if (homeRendered && preferences.showClock()) {
             FrameLayout directory = new FrameLayout(this);
             directory.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
-            new CatalogFloatingClock(directory, clockPosition, t("当前时间"), Locale.forLanguageTag(locale), () -> go(CLOCK));
+            new CatalogFloatingClock(directory, clockPosition, t("当前时间"), Locale.forLanguageTag(locale),
+                    () -> go(CLOCK), () -> preferences.showClock(false));
             layout.addView(directory, new LinearLayout.LayoutParams(-1, 0, 1));
         } else layout.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         return body;
@@ -445,7 +446,7 @@ public final class MainActivity extends Activity {
     private void groupCard(LinearLayout body, String title, int number, List<Catalog.Entry> entries,
                            boolean open, String keyword, Runnable toggle, boolean pinned) {
         LinearLayout card = ui.column();
-        card.setBackground(ui.shape(ui.dark ? 0xff222225 : 0xfff0f0f6, 0, 14));
+        card.setBackground(ui.shape(ui.groupBackground, 0, 14));
         card.setClipToOutline(true);
         LinearLayout header = ui.row();
         header.setMinimumHeight(ui.dp(64));
@@ -511,8 +512,8 @@ public final class MainActivity extends Activity {
                     continue;
                 }
                 int end = index + token.length();
-                value.setSpan(new android.text.style.BackgroundColorSpan(ui.dark ? 0xff55555c : 0xffffde69), index, end, 0);
-                value.setSpan(new android.text.style.ForegroundColorSpan(ui.dark ? 0xffffffff : 0xff211900), index, end, 0);
+                value.setSpan(new android.text.style.BackgroundColorSpan(ui.matchBackground), index, end, 0);
+                value.setSpan(new android.text.style.ForegroundColorSpan(ui.matchText), index, end, 0);
                 index = end;
             }
         }
@@ -986,7 +987,7 @@ public final class MainActivity extends Activity {
         LinearLayout row = ui.row();
         row.setMinimumHeight(ui.dp(56));
         ui.pad(row, inGroup ? 16 : 12, 8);
-        row.setBackground(ui.ripple(inGroup ? (ui.dark ? 0xff222225 : 0xfff0f0f6) : ui.surface, 0, 0));
+        row.setBackground(ui.ripple(inGroup ? (ui.groupBackground) : ui.surface, 0, 0));
         CatalogIcon icon = new CatalogIcon(this, entry.icon, ui.accent);
         row.addView(icon, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
         LinearLayout copy = ui.column();

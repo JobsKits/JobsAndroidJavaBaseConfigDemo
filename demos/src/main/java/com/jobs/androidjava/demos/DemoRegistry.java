@@ -15,6 +15,7 @@ public final class DemoRegistry {
 
     static {
         add(TimerLabs.IDS, TimerLabs::render);
+        add(MediaGridLab.IDS, MediaGridLab::render);
         add(DatabaseLabs.IDS, DatabaseLabs::render);
         add(ControlLabs.IDS, ControlLabs::render);
         add(NetworkLabs.IDS, NetworkLabs::render);

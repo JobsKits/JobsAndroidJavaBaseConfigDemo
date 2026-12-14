@@ -4,11 +4,11 @@
 
 ## 一、运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-在本工程根目录运行。准备 Python 3.10 或以上、可用的 `adb`、已解锁的真机或模拟器，以及该工程已安装的 App。只有一个可用目标时自动选择，多目标时传入 `--device`。
+可在 Finder 双击此 .command，或在本工程根目录运行。准备 macOS、可用的 `adb`、已解锁的真机或模拟器，以及该工程已安装的 App。只有一个可用目标时自动选择，多目标时传入 `--device`。
 
 ```shell
-python3 ./tools/inspect_app.py/inspect_app.py
-python3 ./tools/inspect_app.py/inspect_app.py --device '<设备 ID>' --yes
+./Scripts/【MacOS】🧪设备巡检.command/【MacOS】🧪设备巡检.command
+./Scripts/【MacOS】🧪设备巡检.command/【MacOS】🧪设备巡检.command --device '<设备 ID>' --yes
 ```
 
 - 可用 `--tool` 指定工具路径，`--output-dir` 指向一个已存在的结果父目录。

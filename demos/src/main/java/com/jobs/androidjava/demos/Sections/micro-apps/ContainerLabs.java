@@ -69,7 +69,7 @@ final class ContainerLabs {
 
         Lesson(DemoPanel panel, String summary) {
             this.panel = panel;
-            secondary = panel.ui.dark ? 0xff1c1c1e : 0xfff2f2f7;
+            secondary = panel.ui.containerSecondary;
             log = panel.ui.text("", 13, panel.ui.text);
             log.setTypeface(Typeface.MONOSPACE);
             log.setTextIsSelectable(true);

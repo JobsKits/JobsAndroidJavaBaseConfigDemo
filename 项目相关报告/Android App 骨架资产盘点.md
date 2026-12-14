@@ -1,5 +1,7 @@
 # <span id="前言">Android Java App 骨架资产盘点</span>
 
+2026-12-12 主题配色。shell 模块的 ShellColors.java 统一表面、文字、按压反馈、搜索高亮及页面强调色。Ui 沿用原字段名，现有设置与系统配置决定 dark 状态。已在隔离工作副本构建 Debug APK。
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 [toc]
@@ -19,15 +21,16 @@
 | 设置和侧栏 | 首页左上打开半屏抽屉。抽屉显示应用图标、安装时间、最近及设置。设置页右上留空，主题整行循环，语言可展开。返回回顶部及收缩默认开启，应用偏好持久化。 | [目录壳](../app/src/main/java/com/jobs/androidjava/MainActivity.java) |
 | 构建输入 | Gradle `preBuild` 自动检查目录唯一性、文案字典和启动资源。SDK Platform 37.2，目标 API 37，最低 API 26。包清单同时供 SDK Manager、Gradle 与 CI 使用。AGP 9.5.3 与 Wrapper 9.8.2 支持 Studio 的 JDK 25 | [SDK 包清单](../gradle/android-sdk-packages.txt)、[App 配置](../app/build.gradle)、[Wrapper](../gradle/wrapper/gradle-wrapper.properties) |
 | 本地复用 | `shell`、`demos`、`jobsui`、`jobsphotosource` 和 `jobsmessages` 通过本地 Gradle project 引用。Java 和 Kotlin 宿主共用 `jobsui` 的组件接口，头像组件依赖 `jobsphotosource` 的相册／照相面板 | [本地设置](../settings.gradle)、[演示注册](../demos/src/main/java/com/jobs/androidjava/demos/DemoRegistry.java) |
-| 下拉头像为轮播图 | 导航栏下默认折叠。点头像从屏底打开照片来源面板，两项带图标的相册和照相同组，取消独立红底白字。通过相册或相机选取的照片只留在本页。下拉展开、上拉收起，样例含本地图片和视频。Media3 播放当前视频，默认静音，右上角喇叭切换声音，缓冲时显示中央转圈。当前视频发生解码错误时软件优先重试一次，再失败则恢复封面。视频存在时停止自动翻页，移除后按开关恢复。离页、退后台和收起停止播放及翻页。 | [头像组件](../jobsui/src/main/java/com/jobs/ui/JobsAvatarHistoryView.java)、[照片来源面板](../jobsphotosource/src/main/java/com/jobs/photosource/JobsPhotoSourceSheet.java)、[示例宿主](../demos/src/main/java/com/jobs/androidjava/demos/BusinessLabs.java) |
-| 消息 | 目录沿用 `MessageListDemoVC`，入口显示「消息」，页内为「一般站内信消息」和「进阶系统消息页面」两行。普通入口延续原列表及偏好持久化。进阶入口在独立模态中展示默认列表和双列网格，编辑用图标，勾选为绿色方框。删除先确认，左侧红底白字「删除」，右侧「取消」。左滑默认提供删除，单行可配置其它动作并横向滚动。长按默认提供置顶、取消置顶及删除，可由调用方关闭。进阶样例的选择、置顶和删除保留至当前模态关闭。 | [消息组件](../jobsmessages/src/main/java/com/jobs/messages/JobsMessagesDialog.java) · [示例宿主](../demos/src/main/java/com/jobs/androidjava/demos/BusinessLabs.java) |
+| 九宫格与朋友圈 | 基础功能与导航容器下两个独立入口。三列最多九项，添加、换位、拖删后资源补位，添加格留在末尾。只读长按显示图片、动图或视频，视频默认静音并可横滑、上下拖退出。朋友圈支持行内显示／收起、点赞取消、外点／滚动收起菜单和键盘评论。随包样例含开屏片 `welcome_video.mp4`，编辑和评论只存于当前页面。APK 本地构建通过，真机触感和实际界面手势待验。 | [独立组件](../jobsmediagrid/) · [示例](../demos/src/main/java/com/jobs/androidjava/demos/Sections/media-and-navigation/MediaGridLab.java) |
+| 下拉头像为轮播图 | 导航栏下默认折叠。点头像从屏底打开照片来源面板，两项带图标的相册和照相同组，取消独立红底白字。通过相册或相机选取的照片只留在本页。下拉展开、上拉收起，样例含本地图片和视频。Media3 播放当前视频，默认静音，右上角喇叭切换声音，缓冲时显示中央转圈。当前视频发生解码错误时软件优先重试一次，再失败则恢复封面。视频存在时停止自动翻页，移除后按开关恢复。离页、退后台和收起停止播放及翻页。 | [头像组件](../jobsui/src/main/java/com/jobs/ui/JobsAvatarHistoryView.java)、[照片来源面板](../jobsphotosource/src/main/java/com/jobs/photosource/JobsPhotoSourceSheet.java)、[示例宿主](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) |
+| 消息 | 目录沿用 `MessageListDemoVC`，入口显示「消息」，页内为「一般站内信消息」和「进阶系统消息页面」两行。普通入口延续原列表及偏好持久化。进阶入口在独立模态中展示默认列表和双列网格，编辑用图标，勾选为绿色方框。删除先确认，左侧红底白字「删除」，右侧「取消」。左滑默认提供删除，单行可配置其它动作并横向滚动。长按默认提供置顶、取消置顶及删除，可由调用方关闭。进阶样例的选择、置顶和删除保留至当前模态关闭。 | [消息组件](../jobsmessages/src/main/java/com/jobs/messages/JobsMessagesDialog.java) · [示例宿主](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) |
 | JobsSwiftRefresher | 目录保留一个入口。页面依次显示说明、默认折叠的动画插件、横向和竖向刷新。系统菊花与双球动画同时作用于横竖四端，方向分别更新卡片及列表。竖向保留重新加载、加载更多和失败模拟。数据与动画选择为当前页面状态，离页取消待完成任务。 | [刷新组件](../jobsui/src/main/java/com/jobs/ui/JobsRefreshDemoView.java) |
-| 悬浮时间 | 默认显示当前时间。点按进入世界时钟，拖动后吸附左右边缘，位置在当前进程内保留。通过设置显隐，偏好重启恢复。离开首页或退到后台暂停首页时钟更新。 | [时间浮控](../shell/src/main/java/com/jobs/androidjava/shell/CatalogFloatingClock.java) |
-| 联系人字母索引 | 实用 UI 组进入。原生列表紧靠导航栏，按 A–Z 和 # 分段。右侧索引可点按或拖动，滚动同步当前字母。缺图头像按姓名稳定取色，点按有反馈。样例和索引位置为页面状态。 | [联系人 Demo](../demos/src/main/java/com/jobs/androidjava/demos/ContactIndexLab.java) |
-| 微应用与容器 | 五条现有目的页统一为说明、状态、相关操作、预览和运行日志。保留各自原生宿主、账号存储和 WebView 实现。 | [容器 Demo](../demos/src/main/java/com/jobs/androidjava/demos/ContainerLabs.java) |
-| JobsAppDoor | 登录、注册、找回密码和双风格入口。默认掩码，获得焦点且有文本时显示清除键。提交结果通过宿主回调显示字段错误。成功账户名保存在应用偏好，演示凭据留在当前页面进程内 | [认证组件](../jobsui/src/main/java/com/jobs/ui/JobsAuthCard.java)、[示例宿主](../demos/src/main/java/com/jobs/androidjava/demos/BusinessLabs.java) |
-| WebSocket 双向通信 | 搜索「WebSocket」进入 `JobsWebSocketDemoVC`。可编辑指定服务器，默认 `ws://192.168.1.15:8765`，连接后收发纯文本。地址和消息只保留在本页，离开释放连接。使用 OkHttp 原生 WebSocket。 | [连接与页面](../demos/src/main/java/com/jobs/androidjava/demos/LanChatLab.java) |
-| 自动巡检 | 从工程根运行 Python 入口，默认由调用方选定在线目标。启动已安装 App，确认前台 UI 并输出步骤、截图、布局与结果。单次运行独立落盘。 | [巡检入口](../tools/inspect_app.py/README.md) |
+| 悬浮时间 | 首页默认开启。轻点进入标题居中的世界时钟，原地长按松手直接关闭，通过设置中的「悬浮时间」重新开启，显隐偏好重启恢复。拖动后吸附左右边缘，位置在当前进程内保留。拖回起点、取消或多指中断不会关闭。关闭、离开首页或退到后台暂停首页时钟更新。 | [时间浮控](../shell/src/main/java/com/jobs/androidjava/shell/CatalogFloatingClock.java) · [世界时钟和设置](../app/src/main/java/com/jobs/androidjava/MainActivity.java) |
+| 联系人字母索引 | 实用 UI 组进入。原生列表紧靠导航栏，按 A–Z 和 # 分段。右侧索引可点按或拖动，滚动同步当前字母。缺图头像按姓名稳定取色，点按有反馈。样例和索引位置为页面状态。 | [联系人 Demo](../demos/src/main/java/com/jobs/androidjava/demos/Sections/system-ui/ContactIndexLab.java) |
+| 微应用与容器 | 五条现有目的页统一为说明、状态、相关操作、预览和运行日志。保留各自原生宿主、账号存储和 WebView 实现。 | [容器 Demo](../demos/src/main/java/com/jobs/androidjava/demos/Sections/micro-apps/ContainerLabs.java) |
+| JobsAppDoor | 登录、注册、找回密码和双风格入口。默认掩码，获得焦点且有文本时显示清除键。提交结果通过宿主回调显示字段错误。成功账户名保存在应用偏好，演示凭据留在当前页面进程内 | [认证组件](../jobsui/src/main/java/com/jobs/ui/JobsAuthCard.java)、[示例宿主](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) |
+| WebSocket 双向通信 | 搜索「WebSocket」进入 `JobsWebSocketDemoVC`。可编辑指定服务器，默认 `ws://192.168.1.15:8765`，连接后收发纯文本。地址和消息只保留在本页，离开释放连接。使用 OkHttp 原生 WebSocket。 | [连接与页面](../demos/src/main/java/com/jobs/androidjava/demos/Sections/networking/LanChatLab.java) |
+| 自动巡检 | 从工程根运行原生 .command 入口，默认由调用方选定在线目标。启动已安装 App，确认前台 UI 并输出步骤、截图、布局与结果。单次运行独立落盘。已用设备命令替身验证执行链和产物，实际设备待验。 | [巡检入口](../Scripts/【MacOS】🧪设备巡检.command/README.md) |
 
 ## 二、Demo 移植边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -38,7 +41,7 @@
 - Android 17 目标下，大屏设备可能忽略横竖屏 Demo 的强制方向。HTTP 示例默认使用公开端点。Android 17 首次连接局域网时请求局域网权限。 [Android 17 行为变化](https://developer.android.com/about/versions/17/behavior-changes-17) · [局域网权限](https://developer.android.com/privacy-and-security/local-network-permission)
 - 其余待移植入口可定位 Swift 源码。 [逐路由对照](<./Android 路由对照表.md>)
 
-「首页联动」子目录的第一条保留页签说明，第二条只显示标题。返水示例接入页签点按、横滑切页及左侧菜单联动，另一条入口支持三种分栏。Swift 的返佣下拉刷新和页签渐变仍待对齐。 [HomeLinkageLab.java](../demos/src/main/java/com/jobs/androidjava/demos/HomeLinkageLab.java)
+「首页联动」子目录的第一条保留页签说明，第二条只显示标题。返水示例接入页签点按、横滑切页及左侧菜单联动，另一条入口支持三种分栏。Swift 的返佣下拉刷新和页签渐变仍待对齐。 [HomeLinkageLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/feature-pages/HomeLinkageLab.java)
 
 当前目录登记 104 条接入、6 条部分实现、6 条二级目录、53 条待移植，具体 ID 见[逐路由对照](<./Android 路由对照表.md>)。平台专属 Swift SDK 的等价能力、已有 Demo 的逐页实屏外观、设置的可选 TabBar 与开屏媒体、侧栏诊断及左右浮控仍需核验或实现。
 
@@ -46,6 +49,7 @@
 
 | 验证项 | 证据范围 |
 | --- | --- |
+| 2026-12-13 首页时钟 | JDK 17 离线构建 Debug APK 通过（SHA-256 前 12 位 `1b4a67dc279f`）。API 36 模拟器实测短按进入世界时钟、导航标题居中、拖动吸边、拖回起点与取消不关闭、原地长按松手立即隐藏、冷启动保持隐藏、设置恢复。多指中断与真机待验。 |
 | 2026-12-01 WebSocket 双向通信 | JDK 25 下完成 Debug APK 构建与 Lint。Pixel 10／API 37 模拟器用临时 ADB reverse 接至原 Dart 终端，实际验证连接、两个方向的文本和 Unicode、断开，留存截图及 UI XML。物理设备 Wi‑Fi 联调待验。 |
 | 2026-12-01 自动巡检与本仓 CI | Pixel 10／API 37 实测已安装 App 的启动和前台界面，验证生成 PNG、UI XML 及结果 JSON。本仓 workflow 通过 actionlint。 |
 | 2026-11-29 UI 对齐构建与路由校验 | JDK 17 下 `:app:assembleDebug`、`:app:lintDebug` 均通过，Lint 0 错误、3 警告。18 组及 169 条记录通过构建输入校验，编译产物注册表的 110 个可运行 ID 与对照表逐条一致。APK 摘要、构建和注册表在 [UIParity](../build/UIParity/)。 |
@@ -63,5 +67,11 @@
 | SDK 37.2 模拟器抽测 | 本次生成的 APK 已在 API 37 模拟器通过冷启动、按控制器 ID 搜索、7 秒倒计时。日志和截图在本机 `build/SDK37Regression/`。 |
 | 前次模拟器抽测 | 前次构建还通过了本地 SQLite 记录重启读回、主题循环与持久化及语言重启恢复。日志和截图在本机 `build/CIRegression/`。 |
 | 托管构建 | workflow 配置与 Bash 语法已校验，构建步骤已在本机复跑。GitHub 托管运行待源码纳入 Git 后验收。 [Android Actions](../../.github/workflows/android-native-demo-build.yml) |
+
+
+
+当前源码按首页 Section 整理。19 个原有分组的路由 ID、排序、初始值、偏好键和页面打开／退出方式沿用现有实现。具体 Demo 与跨组共享源码见[分组源码导航](<../demos/src/main/java/com/jobs/androidjava/demos/Sections/README.md>)。
+
+本轮已核对分组 README 的源码链接，并用 JDK 解析 Demo 模块 16 个 Java 文件。隔离 Gradle 编译在文件锁服务创建本机套接字时被沙箱拦截，APK 构建与设备运行待验。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

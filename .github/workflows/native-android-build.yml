@@ -35,6 +35,11 @@ jobs:
           distribution: temurin
           java-version: '25'
 
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: ''
+
       - name: Verify Gradle Wrapper and install the pinned SDK
         run: |
           mkdir -p "$RUNNER_TEMP/android-demo-logs"
@@ -43,6 +48,9 @@ jobs:
             java -version
             printf '%s  %s\n' 3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98 \
               gradle/wrapper/gradle-wrapper.jar | sha256sum -c -
+            test -d "$ANDROID_HOME"
+            printf "Android SDK root: %s\n" "$ANDROID_HOME"
+            sdkmanager --version
             sdkmanager --channel=0 --install --package_file=gradle/android-sdk-packages.txt
             ./gradlew --version
           } 2>&1 | tee "$RUNNER_TEMP/android-demo-logs/toolchain.log"

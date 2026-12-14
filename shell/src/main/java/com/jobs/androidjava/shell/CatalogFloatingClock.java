@@ -23,10 +23,13 @@ public final class CatalogFloatingClock extends TextView {
     private final int inset;
     private final int touchSlop;
     private final Runnable tick;
+    private final OnLayoutChangeListener hostLayoutListener;
     private float startX, startY, baseX, baseY;
     private boolean dragging;
+    private boolean tracking;
 
-    public CatalogFloatingClock(FrameLayout host, Position position, String label, Locale locale, Runnable open) {
+    public CatalogFloatingClock(FrameLayout host, Position position, String label, Locale locale,
+                                Runnable open, Runnable hide) {
         super(host.getContext());
         this.host = host;
         this.position = position;
@@ -44,6 +47,11 @@ public final class CatalogFloatingClock extends TextView {
         setMaxWidth(Math.round(getResources().getDisplayMetrics().widthPixels * .68f));
         setFocusable(true);
         setOnClickListener(view -> open.run());
+        setOnLongClickListener(view -> {
+            hide.run();
+            host.removeView(this);
+            return true;
+        });
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss", locale);
         tick = new Runnable() {
             @Override public void run() {
@@ -52,17 +60,16 @@ public final class CatalogFloatingClock extends TextView {
             }
         };
         tick.run();
+        hostLayoutListener = (view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (!dragging) place();
+        };
+        addOnLayoutChangeListener(hostLayoutListener);
         host.addView(this, new FrameLayout.LayoutParams(-2, -2));
-        addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            if (!dragging) place();
-        });
-        host.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            if (!dragging) place();
-        });
     }
 
     @Override protected void onAttachedToWindow() {
         super.onAttachedToWindow();
+        host.addOnLayoutChangeListener(hostLayoutListener);
         updateTicker(getWindowVisibility());
     }
 
@@ -72,6 +79,8 @@ public final class CatalogFloatingClock extends TextView {
     }
 
     @Override protected void onDetachedFromWindow() {
+        host.removeOnLayoutChangeListener(hostLayoutListener);
+        tracking = dragging = false;
         removeCallbacks(tick);
         super.onDetachedFromWindow();
     }
@@ -94,29 +103,36 @@ public final class CatalogFloatingClock extends TextView {
     @Override public boolean onTouchEvent(MotionEvent event) {
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN -> {
+                tracking = true;
                 dragging = false;
                 startX = event.getRawX();
                 startY = event.getRawY();
                 baseX = getX();
                 baseY = getY();
             }
-            case MotionEvent.ACTION_MOVE -> {
+            case MotionEvent.ACTION_MOVE, MotionEvent.ACTION_UP -> {
+                if (!tracking) return true;
                 float dx = event.getRawX() - startX;
                 float dy = event.getRawY() - startY;
+                // 一旦超过移动阈值，即便拖回起点也只执行吸边。
                 if (Math.hypot(dx, dy) > touchSlop) dragging = true;
                 if (dragging) {
                     setX(Math.max(0, Math.min(baseX + dx, host.getWidth() - getWidth())));
                     setY(Math.max(0, Math.min(baseY + dy, host.getHeight() - getHeight() - inset)));
                 }
-            }
-            case MotionEvent.ACTION_UP -> {
-                if (!dragging) return performClick();
+                if (event.getActionMasked() != MotionEvent.ACTION_UP) return true;
+                tracking = false;
+                if (!dragging) {
+                    long held = event.getEventTime() - event.getDownTime();
+                    return held >= ViewConfiguration.getLongPressTimeout() ? performLongClick() : performClick();
+                }
                 position.atEnd = getX() + getWidth() / 2f > host.getWidth() / 2f;
                 position.y = getY() / Math.max(1f, host.getHeight() - getHeight() - inset);
                 dragging = false;
                 place();
             }
-            case MotionEvent.ACTION_CANCEL -> {
+            case MotionEvent.ACTION_POINTER_DOWN, MotionEvent.ACTION_CANCEL -> {
+                tracking = false;
                 dragging = false;
                 place();
             }
