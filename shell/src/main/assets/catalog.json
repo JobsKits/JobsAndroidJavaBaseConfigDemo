@@ -77,6 +77,14 @@
     "title": "数据库",
     "children": [
       {
+        "id": "JobsMobileDBDemo",
+        "title": "JobsMobileDB",
+        "subtitle": "离线消息与回执",
+        "icon": "cylinder.fill",
+        "source": "demos/src/main/java/com/jobs/androidjava/demos/Sections/database/MobileDatabaseLab.java",
+        "section": "原生数据库"
+      },
+      {
         "id": "JobsCoreDataDemoVC",
         "title": "Core Data本地数据库示例",
         "subtitle": "JobsCoreDataDemoVC",

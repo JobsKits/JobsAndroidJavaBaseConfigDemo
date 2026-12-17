@@ -22,6 +22,7 @@ android {
 }
 
 dependencies {
+    implementation project(':jobsmobiledb')
     implementation project(':shell')
     implementation project(':jobsui')
     implementation project(':jobsmessages')

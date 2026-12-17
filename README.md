@@ -1,14 +1,30 @@
 # <span id="前言">原生 Android Java Demo</span>
 
+[![Android · Java](https://img.shields.io/badge/Android-Java-14765d?logo=android&logoColor=white)](./app/build.gradle)
+[![minSdk](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsAndroidJavaBaseConfigDemo/main/app/build.gradle&search=minSdk%5Cs*%3D%5Cs*%28%5B0-9%5D%2B%29&replace=%241&label=minSdk&color=0369a1)](./app/build.gradle)
+[![compileSdk](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsAndroidJavaBaseConfigDemo/main/gradle/android-sdk-packages.txt&search=platforms%3Bandroid-%28%5B0-9.%5D%2B%29&replace=%241&label=compileSdk&color=0f766e)](./gradle/android-sdk-packages.txt)
+[![Gradle](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsAndroidJavaBaseConfigDemo/main/gradle/wrapper/gradle-wrapper.properties&search=gradle-%28%5B0-9.%5D%2B%29-&replace=%241&label=Gradle&color=19586b&logo=gradle&logoColor=white)](./gradle/wrapper/gradle-wrapper.properties)
+[![Android Gradle Plugin](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsAndroidJavaBaseConfigDemo/main/build.gradle&search=com%5B.%5Dandroid%5B.%5Dapplication%27%20version%20%27%28%5B0-9.%5D%2B%29%27&replace=%241&label=AGP&color=6554b9)](./build.gradle)
+[![APK · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsAndroidJavaBaseConfigDemo/native-android-build.yml?branch=main&label=APK&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/actions/workflows/native-android-build.yml?query=branch%3Amain)<br>
+[![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsAndroidJavaBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo)
+[![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsAndroidJavaBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/forks)
+[![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsAndroidJavaBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/issues)
+[![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsAndroidJavaBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/pulls)
+[![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsAndroidJavaBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/commits/main/)
+[![GitHub 按代码字节统计的主要语言占比](https://img.shields.io/github/languages/top/JobsKits/JobsAndroidJavaBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo)
+[![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsAndroidJavaBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/tree/main)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 [toc]
 
 ---
 
-[**Java**](https://dev.java/) 和 [**Android Views**](https://developer.android.com/develop/ui/views) 实现的 [**Android**](https://developer.android.com/) 功能实验室。目录依据 <u>[**Swift**](https://www.swift.org/)</u> UIKit 盘点，保留 18 个分组、144 个一级项及 25 个二级项。工程可整体复制并单独构建。
+[**Java**](https://dev.java/) 和 [**Android Views**](https://developer.android.com/develop/ui/views) 实现的 [**Android**](https://developer.android.com/) 功能实验室。目录依据 <u>[**Swift**](https://www.swift.org/)</u> [**UIKit**](https://developer.apple.com/documentation/uikit) 盘点，现有 19 个分组、147 个一级项及 25 个二级项。工程可整体复制并单独构建。
 
 首页 Demo 按 Section 整理，每组的实际入口、路由及源文件见[Demo 分组导航](<demos/src/main/java/com/jobs/androidjava/demos/Sections/README.md>)。
+
+从首页 → 数据库 → [**JobsMobileDB**](./demos/src/main/java/com/jobs/androidjava/demos/Sections/database/README.md) 进入离线消息演示。[本地模块](./jobsmobiledb/README.md)提供读写和回执接口。先写入 1,000 条，再离线发送一条。重新打开应用核对待发送为 1，点击「重复确认」后应为已发送 1、待发送 0。本地构建和模拟器流程通过，真机待验。[验证记录](./项目相关报告/JobsMobileDB/verification.json)
 
 ## 一、构建和运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

@@ -38,12 +38,16 @@ def launchImages = ['jobs_logo.png', 'jobs_splash.jpg'].collect { name ->
     file("src/main/res/drawable-nodpi/$name")
 }
 
+def mobileDatabaseLibs = ['arm64-v8a', 'armeabi-v7a', 'x86_64'].collect { abi ->
+    project(':jobsmobiledb').file("src/main/jniLibs/$abi/libjmdb_jni.so")
+}
+
 def verifyDemoInputs = tasks.register('verifyDemoInputs') {
     group = 'verification'
     description = 'Validate the local Demo catalog, translations and startup resources.'
-    inputs.files([catalogFile] + translations + launchImages)
+    inputs.files([catalogFile] + translations + launchImages + mobileDatabaseLibs)
     doLast {
-        def required = [catalogFile] + translations + launchImages
+        def required = [catalogFile] + translations + launchImages + mobileDatabaseLibs
         required.each { input ->
             if (!input.isFile() || input.length() == 0) {
                 throw new GradleException("Missing Demo input: $input")
@@ -53,6 +57,9 @@ def verifyDemoInputs = tasks.register('verifyDemoInputs') {
         def groups = parser.parse(catalogFile, 'UTF-8')
         if (!(groups instanceof List) || groups.isEmpty() || groups.any { !it.children }) {
             throw new GradleException('Expected a non-empty Swift UIKit group snapshot.')
+        }
+        if (!groups.find { it.id == 'database' }?.children?.any { it.id == 'JobsMobileDBDemo' }) {
+            throw new GradleException('JobsMobileDBDemo must be in the database section.')
         }
         def firstLevel = groups.collectMany { it.children }
         def all = groups + firstLevel + firstLevel.collectMany { it.children ?: [] }

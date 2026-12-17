@@ -6,13 +6,13 @@
 
 ---
 
-与 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 使用同一控制器 ID。Swift 目录 18 组、144 个一级路由按当前源码逐条核对。两个 Android 工程各追加 25 个二级入口，另含「九宫格」和「朋友圈」两个 Android 路由，共 171 条。每条路由的入口形态与当前实现位置如下。执行范围见 [App 骨架资产盘点](<./Android App 骨架资产盘点.md>)。
+与 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 使用同一控制器 ID。Swift 目录 18 组、144 个一级路由按当前源码逐条核对。两个 Android 工程各追加 25 个二级入口，另含「九宫格」「朋友圈」和「离线消息与回执」三个入口，共 172 条。每条路由的入口形态与当前实现位置如下。执行范围见 [App 骨架资产盘点](<./Android App 骨架资产盘点.md>)。
 
 ## 一、范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 已接入 | 部分实现 | 子目录 | 待移植 | 总计 |
 | --- | --- | --- | --- | --- |
-| 106 | 6 | 6 | 53 | 171 |
+| 107 | 6 | 6 | 53 | 172 |
 
 「已接入」对应可执行的本地实现或平台适配。「部分实现」对应具体行为受平台接口或演示环境限制。源码接通与运行回归见资产盘点。 [路由注册](../demos/src/main/java/com/jobs/androidjava/demos/DemoRegistry.java)
 
@@ -27,6 +27,7 @@
 | 微应用与容器技术学习 | mPaaS：平台能力协议与本地适配器 | `JobsMPaaSDemoVC` | 部分实现 | [ContainerLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/micro-apps/ContainerLabs.java) | — |
 | 微应用与容器技术学习 | 沙箱环境：命名空间文件与越界拒绝 | `JobsSandboxDemoVC` | 已接入 | [ContainerLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/micro-apps/ContainerLabs.java) | — |
 | 微应用与容器技术学习 | PWA：原生离线包与 Service Worker | `JobsPWADemoVC` | 部分实现 | [ContainerLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/micro-apps/ContainerLabs.java) | — |
+| 数据库 | [**JobsMobileDB**](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/README.md) | `JobsMobileDBDemo` | 已接入 | [MobileDatabaseLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/MobileDatabaseLab.java) | — |
 | 数据库 | Core Data本地数据库示例 | `JobsCoreDataDemoVC` | 已接入 | [DatabaseLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/DatabaseLabs.java) | — |
 | 数据库 | FMDB示例 | `FMDBDemoVC` | 已接入 | [DatabaseLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/DatabaseLabs.java) | — |
 | 数据库 | Realm示例 | `JobsRealmDemoVC` | 已接入 | [DatabaseLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/DatabaseLabs.java) | — |

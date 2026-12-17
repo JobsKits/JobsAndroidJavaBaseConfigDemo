@@ -1,19 +1,20 @@
 # <span id="前言">Android Java App 骨架资产盘点</span>
 
-2026-12-12 主题配色。shell 模块的 ShellColors.java 统一表面、文字、按压反馈、搜索高亮及页面强调色。Ui 沿用原字段名，现有设置与系统配置决定 dark 状态。已在隔离工作副本构建 Debug APK。
-
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 [toc]
 
 ---
 
-2026-11-29 依据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 核对。18 组、144 个一级入口与当前 Swift 目录按 ID 逐条核对，另有 25 个子入口，共 169 条。实现状态见逐路由对照。 [逐路由对照](<./Android 路由对照表.md>)
+2026-12-12 主题配色。shell 模块的 ShellColors.java 统一表面、文字、按压反馈、搜索高亮及页面强调色。Ui 沿用原字段名，现有设置与系统配置决定 dark 状态。已在隔离工作副本构建 Debug APK。
+
+2026-11-29 依据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 核对。18 组、144 个一级入口与当前 Swift 目录按 ID 逐条核对，另有 25 个子入口，当时共 169 条。2026-12-15 目录为 19 组、147 个一级入口及 25 个子入口，共 172 条。 [逐路由对照](<./Android 路由对照表.md>)
 
 ## 一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 资产 | 行为、默认值及持久化 | 源码及差异 |
 | --- | --- | --- |
+| 首页 → 数据库 → [**JobsMobileDB**](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/README.md) | 2026-12-15。默认 A，每页 50 条。账号独立持久化，切换和页码仅在当前页生效。后台执行读写，离页丢弃回调。重开、重复确认和回滚均核对数据。确认清空仅影响当前模拟账号，万条测速单独落库。 | [MobileDatabaseLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/MobileDatabaseLab.java) · [**JNI**](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/) · [本地模块](../jobsmobiledb/README.md) · [验证记录](./JobsMobileDB/verification.json) · [逐步结果](./JobsMobileDB/ui.jsonl) · [实屏](./JobsMobileDB/reopen.png)。已在模拟器强停后重启，确认待发 1 条。重复确认后再重开，待发 0 条、已发送 1 条。另测翻页、回滚、切号、万条测速、清空和返回。本地构建和模拟器流程通过，真机待验。 |
 | 安装与启动 | Debug APK 的应用标识 `com.jobs.androidjava`。开屏默认启用，可跳过。标题栏避让系统栏及刘海 | [Activity](../app/src/main/java/com/jobs/androidjava/MainActivity.java)、[本地资源](../app/src/main/res/) |
 | 首页与目录 | 默认展开首组。右上功能菜单包含搜索、全部展开或收缩、设置。分组卡内显示原始序号、数量、状态和带图标的条目。普通条目只显示业务标题，长按支持置顶。折叠、滚动连续性和分组排序沿用宿主状态，置顶保存在应用偏好。 | [目录壳](../app/src/main/java/com/jobs/androidjava/MainActivity.java) · [目录数据](../shell/src/main/assets/catalog.json) |
 | 搜索和最近 | 菜单打开独立搜索并聚焦输入。支持原文、翻译、分组和控制器 ID，结果沿用原分组序号和行配置。搜索前的首页滚动和展开状态在取消后恢复。历史最多 20 条，支持图标单删及清空确认。最近从抽屉进入，记录最多 30 条，按最近打开时间排序。历史与最近均保存在应用偏好。 | [搜索和最近](../app/src/main/java/com/jobs/androidjava/MainActivity.java) |
