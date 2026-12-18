@@ -14,10 +14,18 @@ typeset output_parent="${TMPDIR:-/tmp}" result_dir='' audit_error='' remote_path
 typeset -i auto_confirm=0 active_pid=0 watchdog_pid=0 result_code=1
 
 # 展示用途、影响范围及参数。
+jobs_intro_text() {
+  if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
+    printf '\033[0;32m%s\033[0m\n' "$@"
+  else
+    printf '%s\n' "$@"
+  fi
+}
 show_usage() {
-  print -r -- "在设备启动已安装的 $app_package，核对可见界面并保存启动日志、布局、截图与结果 JSON。"
-  print -r -- "用法：$script_name [--device ID] [--tool 路径] [--output-dir 目录] [--yes]"
-  print -r -- "工具默认从 PATH 查找 $bridge_name；结果默认保存到独立的系统临时目录。"
+  jobs_intro_text "在设备启动已安装的 $app_package，核对可见界面并保存启动日志、布局、截图与结果 JSON。"
+  jobs_intro_text "用法：$script_name [--device ID] [--tool 路径] [--output-dir 目录] [--yes]"
+  jobs_intro_text "工具默认从 PATH 查找 $bridge_name；结果默认保存到独立的系统临时目录。"
 }
 # 解析巡检参数并保持路径的原始边界。
 parse_options() {
@@ -59,12 +67,12 @@ confirm_inspection() {
     print -u2 -r -- '非交互执行时请显式传入 --yes。'
     exit 2
   fi
-  if [[ -t 1 && -z "${NO_COLOR+x}" && "${TERM:-dumb}" != dumb ]]; then
-    printf '\033[1;31m%s\033[0m ' '按回车继续，输入其它内容取消。'
-  else
-    printf '%s ' '按回车继续，输入其它内容取消。'
-  fi
-  IFS= read -r answer && [[ -z "$answer" ]] || exit 130
+  local intro_input
+  while true; do
+    printf '%s' '按回车继续，Ctrl+C 取消。' >&2
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 # 创建私有结果目录并保留原始调用位置给显式路径。
 prepare_output() {
