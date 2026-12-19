@@ -2,7 +2,17 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、入口及状态](#jobs-toc-heading-1)
+- [二、Demo 移植边界](#jobs-toc-heading-2)
+- [三、验证记录](#jobs-toc-heading-3)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
@@ -10,7 +20,7 @@
 
 2026-11-29 依据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 核对。18 组、144 个一级入口与当前 Swift 目录按 ID 逐条核对，另有 25 个子入口，当时共 169 条。2026-12-15 目录为 19 组、147 个一级入口及 25 个子入口，共 172 条。 [逐路由对照](<./Android 路由对照表.md>)
 
-## 一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 资产 | 行为、默认值及持久化 | 源码及差异 |
 | --- | --- | --- |
@@ -33,7 +43,7 @@
 | WebSocket 双向通信 | 搜索「WebSocket」进入 `JobsWebSocketDemoVC`。可编辑指定服务器，默认 `ws://192.168.1.15:8765`，连接后收发纯文本。地址和消息只保留在本页，离开释放连接。使用 OkHttp 原生 WebSocket。 | [连接与页面](../demos/src/main/java/com/jobs/androidjava/demos/Sections/networking/LanChatLab.java) |
 | 自动巡检 | 从工程根运行原生 .command 入口，默认由调用方选定在线目标。启动已安装 App，确认前台 UI 并输出步骤、截图、布局与结果。单次运行独立落盘。已用设备命令替身验证执行链和产物，实际设备待验。 | [巡检入口](../Scripts/【MacOS】🧪设备巡检.command/README.md) |
 
-## 二、Demo 移植边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、Demo 移植边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 计时、图形控件、手势、二维码、Code128 与本地 PDF 使用 Android 原生视图和平台 API。验证码倒计时起始值为 7 秒。计时器及动画在离页时清理。
 - 五套数据库对应五个独立 SQLite 文件，用户记录可增删查改且重启保留。Swift 对应数据库引擎的特有 API 待适配。
@@ -46,7 +56,7 @@
 
 当前目录登记 104 条接入、6 条部分实现、6 条二级目录、53 条待移植，具体 ID 见[逐路由对照](<./Android 路由对照表.md>)。平台专属 Swift SDK 的等价能力、已有 Demo 的逐页实屏外观、设置的可选 TabBar 与开屏媒体、侧栏诊断及左右浮控仍需核验或实现。
 
-## 三、验证记录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">三、验证记录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 验证项 | 证据范围 |
 | --- | --- |

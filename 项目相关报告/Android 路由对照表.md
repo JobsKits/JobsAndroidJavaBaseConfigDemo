@@ -2,13 +2,22 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、范围](#jobs-toc-heading-1)
+- [二、逐路由](#jobs-toc-heading-2)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
 与 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 使用同一控制器 ID。Swift 目录 18 组、144 个一级路由按当前源码逐条核对。两个 Android 工程各追加 25 个二级入口，另含「九宫格」「朋友圈」和「离线消息与回执」三个入口，共 172 条。每条路由的入口形态与当前实现位置如下。执行范围见 [App 骨架资产盘点](<./Android App 骨架资产盘点.md>)。
 
-## 一、范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 已接入 | 部分实现 | 子目录 | 待移植 | 总计 |
 | --- | --- | --- | --- | --- |
@@ -16,7 +25,7 @@
 
 「已接入」对应可执行的本地实现或平台适配。「部分实现」对应具体行为受平台接口或演示环境限制。源码接通与运行回归见资产盘点。 [路由注册](../demos/src/main/java/com/jobs/androidjava/demos/DemoRegistry.java)
 
-## 二、逐路由 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、逐路由 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 分组 | Swift UIKit 入口 | 控制器 ID | 状态 | 本工程 | Swift |
 | --- | --- | --- | --- | --- | --- |
