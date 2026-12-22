@@ -6,6 +6,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：21（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 在功能实验室首页展开「Pods集成@其他外源框架使用示例」进入本组。以下入口与应用目录使用同一组 ID，跨组共用的实现通过源码链接定位。
 
 ## 一、<span id="details">示例与源码</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

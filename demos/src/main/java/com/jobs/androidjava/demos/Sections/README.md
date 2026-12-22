@@ -6,6 +6,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：25（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 目录名对应项目当前首页 Section 的稳定 ID。分组 README 逐项列出路由和实现入口。跨分组模块保持共用，已有占位条目沿用原平台的支持状态。
 
 ## 一、<span id="details">示例与源码</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

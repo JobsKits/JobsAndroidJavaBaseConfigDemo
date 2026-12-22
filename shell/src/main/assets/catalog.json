@@ -825,6 +825,13 @@
     "title": "直播项目相关",
     "children": [
       {
+        "id": "JobsRemoteKitsDemo",
+        "title": "JobsRemoteKits",
+        "subtitle": "屏幕共享与远程控制",
+        "icon": "play.rectangle",
+        "source": "demos/src/main/java/com/jobs/androidjava/demos/Sections/live-media/JobsRemoteKitsLab.java"
+      },
+      {
         "id": "HKLocalRecordVC",
         "title": "⏺️ 本地录制到系统相册",
         "subtitle": "HKLocalRecordVC",

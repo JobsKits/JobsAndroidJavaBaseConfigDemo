@@ -16,6 +16,7 @@ public final class DemoRegistry {
     static {
         add(TimerLabs.IDS, TimerLabs::render);
         add(MediaGridLab.IDS, MediaGridLab::render);
+        add(new String[]{JobsRemoteKitsLab.ID}, (panel, id) -> JobsRemoteKitsLab.render(panel));
         add(new String[]{MobileDatabaseLab.ID}, (panel, id) -> MobileDatabaseLab.render(panel));
         add(DatabaseLabs.IDS, DatabaseLabs::render);
         add(ControlLabs.IDS, ControlLabs::render);
@@ -42,7 +43,7 @@ public final class DemoRegistry {
     }
 
     public static boolean isStandalone(String id) {
-        return ContactIndexLab.ID.equals(id) || HomeLinkageLab.supports(id);
+        return JobsRemoteKitsLab.ID.equals(id) || ContactIndexLab.ID.equals(id) || HomeLinkageLab.supports(id);
     }
 
     public static boolean render(DemoPanel panel, String id) {

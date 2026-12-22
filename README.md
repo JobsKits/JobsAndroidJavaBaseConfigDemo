@@ -37,15 +37,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：122（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 **JobsAndroidJavaBaseConfigDemo** 是 Jobs 维护的原生 Android 示例工程。从首页打开一个示例，再按它的路由 ID 就能找到 Java 事件处理、控件封装和模块依赖。
 
-本工程用 [**Java**](https://dev.java/) 和 [**Android Views**](https://developer.android.com/develop/ui/views) 实现 [**Android**](https://developer.android.com/) 功能实验室。工程可整体复制并单独构建。
-
-初次运行，先打开「九宫格」试拖动换位，再到「数据库」观察离线消息怎样跨启动保存。想复用其中一项，可以从[模块依赖](#architecture)定位代码。
-
-首页 Demo 按 Section 整理，每组的实际入口、路由及源文件见[Demo 分组导航](<./demos/src/main/java/com/jobs/androidjava/demos/Sections/README.md>)。
-
 ## 一、<span id="build">构建和运行</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+本工程用 [**Java**](https://dev.java/) 和 [**Android Views**](https://developer.android.com/develop/ui/views) 实现 [**Android**](https://developer.android.com/) 功能实验室。工程可整体复制并单独构建。
 
 - **构建环境**　使用 [**Android Studio**](https://developer.android.com/studio) Rabbit 2 内置的 JDK 25，CI 同样使用 JDK 25。
 - **构建工具**　AGP 9.5.3 和 Gradle Wrapper 9.8.2，源码编译目标为 JVM 17。
@@ -113,6 +111,12 @@ flowchart TD
 
 ## 三、<span id="guide">功能实验室</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+初次运行，先打开「九宫格」试拖动换位，再到「数据库」观察离线消息怎样跨启动保存。想复用其中一项，可以从[模块依赖](#architecture)定位代码。
+
+从「直播项目相关」打开 [JobsRemoteKits](./demos/src/main/java/com/jobs/androidjava/demos/Sections/live-media/README.md)，在同一台设备上轮流扮演共享者和观看者。先拒绝，再授权 30 秒。点击练习画布后收回控制，再次点击可核对拦截。仅操作内置画布，不会控制系统或连接远端。Debug APK 已在 API 36 模拟器验证搜索、拒绝、再申请、授权、点击、收回、拦截和停止清屏。真机待验。
+
+首页 Demo 按 Section 整理，每组的实际入口、路由及源文件见[Demo 分组导航](<./demos/src/main/java/com/jobs/androidjava/demos/Sections/README.md>)。
+
 ### 3.1、<span id="home">首页、搜索与偏好</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 首次打开可以跳过开屏，首页默认展开首组。右上菜单可以搜索、全部展开或收缩、进入设置。按标题、翻译、组名或控制器 ID 搜索，取消后回到原来的滚动位置。长按条目可以置顶，左上抽屉可查看最近使用。
@@ -146,7 +150,7 @@ flowchart TD
 
 「Core Data」「FMDB」「Realm」「WCDB」「ObjectBox」沿用原目录名称。[DatabaseLabs.java](./demos/src/main/java/com/jobs/androidjava/demos/Sections/database/DatabaseLabs.java) 通过 Android 的 `SQLiteOpenHelper` 管理各自独立的 SQLite 文件，适合练习增删改查。要研究各框架专属 API，请查对应平台的实现。
 
-从首页 → 数据库 → [**JobsMobileDB**](./demos/src/main/java/com/jobs/androidjava/demos/Sections/database/README.md) 进入离线消息演示。[本地模块](./jobsmobiledb/README.md)提供读写和回执接口。先写入 1,000 条，再离线发送一条。重新打开应用核对待发送为 1，点击「重复确认」后应为已发送 1、待发送 0。本地构建和模拟器流程通过，真机待验。[验证记录](./项目相关报告/JobsMobileDB/verification.json)
+从首页 → 数据库 → [**JobsMobileDB**](./demos/src/main/java/com/jobs/androidjava/demos/Sections/database/README.md) 进入离线消息演示。[本地模块](./jobsmobiledb/README.md)提供读写和回执接口。先写入 1,000 条，再离线发送一条。重新打开应用核对待发送为 1，点击「重复确认」后应为已发送 1、待发送 0。本地构建和模拟器流程通过，真机待验。[验证记录](./.项目相关报告/JobsMobileDB/verification.json)
 
 默认账号为 A，每页 50 条。切换到 B 可以检查账号隔离，确认清空只影响当前模拟账号。测速单独落库。演示使用 `JobsMobileDB 0.1.0-dev` 和 `SQLite 3.53.0`，请用样例数据。
 
@@ -202,7 +206,7 @@ Android 17 上首次连接局域网时，按系统提示授予应用局域网权
 
 ## 七、<span id="scale">依赖与项目统计</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-截至 2026-12-19，[随包目录](./shell/src/main/assets/catalog.json)含 19 组、172 个路由 ID（147 个一级入口、25 个二级入口），包括 6 个子目录。107 项已接入，6 项提供部分功能，53 项待移植。
+截至 2026-12-20，[随包目录](./shell/src/main/assets/catalog.json)含 19 组、173 个路由 ID（148 个一级入口、25 个二级入口），包括 6 个子目录。108 项已接入，6 项提供部分功能，53 项待移植。
 
 ### 7.1、<span id="dependencies">工具链与直接依赖</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

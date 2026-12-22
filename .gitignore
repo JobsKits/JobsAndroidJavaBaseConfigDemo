@@ -1,10 +1,14 @@
+# Android 基础工程忽略本机工具配置、编译结果和项目级技能副本。
+# Gradle 和 Kotlin 缓存及构建目录可重新生成。
 .gradle/
 .gradle-user-home/
 .kotlin/
 build/
+# 本机 SDK 路径和打包生成的安装包。
 local.properties
 *.apk
 *.aab
+# IDE 工程状态和访达显示信息。
 .idea/
 *.iml
 .DS_Store

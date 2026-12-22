@@ -7,23 +7,29 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、入口及状态](#jobs-toc-heading-1)
-- [二、Demo 移植边界](#jobs-toc-heading-2)
-- [三、验证记录](#jobs-toc-heading-3)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、入口及状态](#jobs-toc-heading-2)
+- [二、Demo 移植边界](#jobs-toc-heading-3)
+- [三、验证记录](#jobs-toc-heading-4)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
-2026-12-12 主题配色。shell 模块的 ShellColors.java 统一表面、文字、按压反馈、搜索高亮及页面强调色。Ui 沿用原字段名，现有设置与系统配置决定 dark 状态。已在隔离工作副本构建 Debug APK。
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-2026-11-29 依据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 核对。18 组、144 个一级入口与当前 Swift 目录按 ID 逐条核对，另有 25 个子入口，当时共 169 条。2026-12-15 目录为 19 组、147 个一级入口及 25 个子入口，共 172 条。 [逐路由对照](<./Android 路由对照表.md>)
+> 当前总行数：59（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+2026-11-29 依据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/项目相关报告.md/App骨架功能盘点.md>) 核对。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、入口及状态 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+18 组、144 个一级入口与当前 Swift 目录按 ID 逐条核对，另有 25 个子入口，当时共 169 条。2026-12-20 目录为 19 组、148 个一级入口及 25 个子入口，共 173 条。 [逐路由对照](<./Android 路由对照表.md>)
 
 | 资产 | 行为、默认值及持久化 | 源码及差异 |
 | --- | --- | --- |
+| 首页 → 直播项目相关 → [JobsRemoteKits](../demos/src/main/java/com/jobs/androidjava/demos/Sections/live-media/README.md) | 默认未共享。拒绝后继续观看，允许 30 秒内可点击练习画布，收回或过期后拒绝输入，停止时清屏。离页释放页面，授权与画面不持久化。仅在本地演示，未接入跨网会话、系统录屏或键鼠。 | [路由](../demos/src/main/java/com/jobs/androidjava/demos/DemoRegistry.java) · [JobsRemoteKitsLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/live-media/JobsRemoteKitsLab.java) · [内置资源](../demos/src/main/assets/jobsremote.html)。Debug APK 已在 API 36 模拟器验证搜索、拒绝、再申请、授权、点击、收回、拦截和停止清屏。真机待验。 [授权](./JobsRemoteKits/allowed.png) · [收回](./JobsRemoteKits/denied.png) |
 | 首页 → 数据库 → [**JobsMobileDB**](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/README.md) | 2026-12-15。默认 A，每页 50 条。账号独立持久化，切换和页码仅在当前页生效。后台执行读写，离页丢弃回调。重开、重复确认和回滚均核对数据。确认清空仅影响当前模拟账号，万条测速单独落库。 | [MobileDatabaseLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/MobileDatabaseLab.java) · [**JNI**](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/) · [本地模块](../jobsmobiledb/README.md) · [验证记录](./JobsMobileDB/verification.json) · [逐步结果](./JobsMobileDB/ui.jsonl) · [实屏](./JobsMobileDB/reopen.png)。已在模拟器强停后重启，确认待发 1 条。重复确认后再重开，待发 0 条、已发送 1 条。另测翻页、回滚、切号、万条测速、清空和返回。本地构建和模拟器流程通过，真机待验。 |
 | 安装与启动 | Debug APK 的应用标识 `com.jobs.androidjava`。开屏默认启用，可跳过。标题栏避让系统栏及刘海 | [Activity](../app/src/main/java/com/jobs/androidjava/MainActivity.java)、[本地资源](../app/src/main/res/) |
 | 首页与目录 | 默认展开首组。右上功能菜单包含搜索、全部展开或收缩、设置。分组卡内显示原始序号、数量、状态和带图标的条目。普通条目只显示业务标题，长按支持置顶。折叠、滚动连续性和分组排序沿用宿主状态，置顶保存在应用偏好。 | [目录壳](../app/src/main/java/com/jobs/androidjava/MainActivity.java) · [目录数据](../shell/src/main/assets/catalog.json) |
@@ -43,7 +49,7 @@
 | WebSocket 双向通信 | 搜索「WebSocket」进入 `JobsWebSocketDemoVC`。可编辑指定服务器，默认 `ws://192.168.1.15:8765`，连接后收发纯文本。地址和消息只保留在本页，离开释放连接。使用 OkHttp 原生 WebSocket。 | [连接与页面](../demos/src/main/java/com/jobs/androidjava/demos/Sections/networking/LanChatLab.java) |
 | 自动巡检 | 从工程根运行原生 .command 入口，默认由调用方选定在线目标。启动已安装 App，确认前台 UI 并输出步骤、截图、布局与结果。单次运行独立落盘。已用设备命令替身验证执行链和产物，实际设备待验。 | [巡检入口](../Scripts/【MacOS】🧪设备巡检.command/README.md) |
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、Demo 移植边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、Demo 移植边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 计时、图形控件、手势、二维码、Code128 与本地 PDF 使用 Android 原生视图和平台 API。验证码倒计时起始值为 7 秒。计时器及动画在离页时清理。
 - 五套数据库对应五个独立 SQLite 文件，用户记录可增删查改且重启保留。Swift 对应数据库引擎的特有 API 待适配。
@@ -56,7 +62,9 @@
 
 当前目录登记 104 条接入、6 条部分实现、6 条二级目录、53 条待移植，具体 ID 见[逐路由对照](<./Android 路由对照表.md>)。平台专属 Swift SDK 的等价能力、已有 Demo 的逐页实屏外观、设置的可选 TabBar 与开屏媒体、侧栏诊断及左右浮控仍需核验或实现。
 
-## <span id="jobs-toc-heading-3" data-jobs-toc="v2">三、验证记录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、验证记录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+2026-12-12 主题配色。shell 模块的 ShellColors.java 统一表面、文字、按压反馈、搜索高亮及页面强调色。Ui 沿用原字段名，现有设置与系统配置决定 dark 状态。已在隔离工作副本构建 Debug APK。
 
 | 验证项 | 证据范围 |
 | --- | --- |
