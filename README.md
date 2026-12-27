@@ -39,7 +39,7 @@
 
 > 当前总行数：155（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[项目官网](./官网/index.html) · [依赖数据](./官网/Dependencies/graph.json) · [更新及校验](./官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/)
+[项目官网](./官网/index.html) · [交互体验](./官网/index.html#lab) · [依赖数据](./官网/Dependencies/graph.json) · [更新及校验](./官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/)
 
 **JobsAndroidJavaBaseConfigDemo** 是 Jobs 维护的原生 [**Android**](https://developer.android.com/) 示例工程。通过首页的路由 ID 可以追踪页面分发、控件封装和离页清理。应用和自建组件采用 [**Java**](https://dev.java/) 独立实现，常规示例直接调用仓内同语言 API。数据库通过 JNI 访问原生引擎。
 

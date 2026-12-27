@@ -26,7 +26,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：153（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：155（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 2026-11-29 依据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/.项目相关报告/App骨架功能盘点.md>) 核对。
 
@@ -36,6 +36,8 @@
 
 | 资产 | 行为、默认值及持久化 | 源码及差异 |
 | --- | --- | --- |
+| [工程官网首屏](../官网/index.html#overview)与[交互体验](../官网/index.html#lab) | 2026-12-27。两个 [**Three.js**](https://threejs.org/) 手机各自维护导航、搜索与示例状态。默认进入首页，首组展开、浮钟开启，主题和语言继承官网。浏览器允许时按手机分别保存设置、置顶、最近使用、搜索历史及本地消息计数。离页停止页面计时，重载清除示例输入 | [手机投影](../官网/lab.js) · [屏幕交互](../官网/phone.js) · [样式](../官网/phone.css) · [资源同步](../官网/Tools/phone.mjs)。依据[随包目录](../shell/src/main/assets/catalog.json)及路由表还原 19 组 173 条入口，其中 53 条保留宿主待移植说明。网页仅模拟原生行为，存储、外部网络和设备能力采用本地样本，未接入系统权限或真实服务。 |
+| 工程官网本地核验 | 在工程根执行 `node 官网/Tools/phone.mjs --check` 可对照目录、翻译、路由状态和资源。更新时去掉 `--check` 后重新生成 | 2026-12-27。离线浏览器逐条检查 173 条路由可打开、有内容并可返回。主站在 1360 与 320 像素宽度实测双机独立、浮钟、搜索、倒计时、九宫格预览、英文、黑夜与刷新后恢复浮钟偏好。另在隔离浏览器验证离线共享练习授权、消息确认、翻页、切号及演示账号注册、登录、退出。对已接入及部分实现的页面执行 350 次按钮触发，未观察到脚本异常。未逐项复验全部操作和多语言翻译，未做同屏像素比对、原生设备或线上验收。 |
 | 首页 → 直播项目相关 → [JobsRemoteKits](../demos/src/main/java/com/jobs/androidjava/demos/Sections/live-media/README.md) | 默认未共享。拒绝后继续观看，允许 30 秒内可点击练习画布，收回或过期后拒绝输入，停止时清屏。离页释放页面，授权与画面不持久化。仅在本地演示，未接入跨网会话、系统录屏或键鼠。 | [路由](../demos/src/main/java/com/jobs/androidjava/demos/DemoRegistry.java) · [JobsRemoteKitsLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/live-media/JobsRemoteKitsLab.java) · [内置资源](../demos/src/main/assets/jobsremote.html)。Debug APK 已在 API 36 模拟器验证搜索、拒绝、再申请、授权、点击、收回、拦截和停止清屏。真机待验。 [授权](./JobsRemoteKits/allowed.png) · [收回](./JobsRemoteKits/denied.png) |
 | 首页 → 数据库 → [**JobsMobileDB**](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/README.md) | 2026-12-15。默认 A，每页 50 条。账号独立持久化，切换和页码仅在当前页生效。后台执行读写，离页丢弃回调。重开、重复确认和回滚均核对数据。确认清空仅影响当前模拟账号，万条测速单独落库。 | [MobileDatabaseLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/MobileDatabaseLab.java) · [**JNI**](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/) · [本地模块](../JobsByGradle/JobsJavaMobileDB/README.md) · [验证记录](./JobsMobileDB/verification.json) · [逐步结果](./JobsMobileDB/ui.jsonl) · [实屏](./JobsMobileDB/reopen.png)。已在模拟器强停后重启，确认待发 1 条。重复确认后再重开，待发 0 条、已发送 1 条。另测翻页、回滚、切号、万条测速、清空和返回。本地构建和模拟器流程通过，真机待验。 |
 | 安装与启动 | Debug APK 的应用标识 `com.jobs.androidjava`。开屏默认启用，可跳过。标题栏避让系统栏及刘海 | [Activity](../app/src/main/java/com/jobs/androidjava/MainActivity.java)、[本地资源](../app/src/main/res/) |
