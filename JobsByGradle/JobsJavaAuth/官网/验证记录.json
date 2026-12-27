@@ -1,0 +1,11 @@
+{
+  "module": "JobsJavaAuth",
+  "aar": "JobsJavaAuth-debug.aar",
+  "date": "2026-12-26",
+  "sha": "b28ae69c390ae36a4ad827b7b6e340d24d570235da62d3cf29f5689ad37aa0f6",
+  "task": "connectedDebugAndroidTest",
+  "environment": "API 36 · arm64 模拟器",
+  "cases": [
+    "modeChangesPreserveTheHostAndDoNotSubmit"
+  ]
+}

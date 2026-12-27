@@ -1,0 +1,11 @@
+{
+  "module": "JobsJavaClipboard",
+  "aar": "JobsJavaClipboard-debug.aar",
+  "date": "2026-12-26",
+  "sha": "970238a9e6f83149addb365c435b392455b15a76e663bac07bffd57c22863da9",
+  "task": "connectedDebugAndroidTest",
+  "environment": "API 36 · arm64 模拟器",
+  "cases": [
+    "missingServiceReturnsNoText"
+  ]
+}

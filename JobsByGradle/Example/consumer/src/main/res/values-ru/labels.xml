@@ -1,0 +1,44 @@
+<resources>
+    <string-array name="labels">
+        <item>Обновлено</item>
+        <item>Локальный адрес</item>
+        <item>Удалённый адрес</item>
+        <item>Автономный пример</item>
+        <item>Скопировать адрес</item>
+        <item>Скопировано</item>
+        <item>Не удалось скопировать</item>
+        <item>Просмотр PDF</item>
+        <item>Ошибка просмотра</item>
+        <item>Проверить базу данных</item>
+        <item>Нажмите + и выберите значок для примера</item>
+        <item>Добавить медиа</item>
+        <item>Удалить</item>
+        <item>Галерея</item>
+        <item>Камера</item>
+        <item>Отмена</item>
+        <item>Пример формы. Не вводите настоящий пароль.</item>
+        <item>База данных открыта</item>
+        <item>Не удалось открыть базу данных</item>
+        <item>Имя пользователя</item>
+        <item>Пароль</item>
+        <item>Подтвердите пароль</item>
+        <item>Запомнить пароль</item>
+        <item>Войти</item>
+        <item>Создать аккаунт</item>
+        <item>Восстановить пароль</item>
+        <item>Регистрация</item>
+        <item>Вернуться к входу</item>
+        <item>Очистить</item>
+        <item>Показать пароль</item>
+        <item>Скрыть пароль</item>
+        <item>Пароли не совпадают</item>
+        <item>Введите корректное имя</item>
+        <item>Введите корректный пароль</item>
+        <item>История аватаров</item>
+        <item>Назад</item>
+        <item>Далее</item>
+        <item>Нет аватара</item>
+        <item>Включить звук</item>
+        <item>Выключить звук</item>
+    </string-array>
+</resources>

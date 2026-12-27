@@ -1,0 +1,959 @@
+{
+  "language": "Java",
+  "testDate": "2026-12-26",
+  "device": {
+    "api": 36,
+    "abi": "arm64-v8a",
+    "physical": false
+  },
+  "builds": {
+    "build": [
+      "BUILD SUCCESSFUL in 22s",
+      "1005 actionable tasks: 1005 executed"
+    ],
+    "sample": [
+      "BUILD SUCCESSFUL in 5s",
+      "257 actionable tasks: 257 executed"
+    ],
+    "live": [
+      "BUILD SUCCESSFUL in 2m 39s",
+      "1005 actionable tasks: 1005 executed"
+    ],
+    "live-example": [
+      "BUILD SUCCESSFUL in 16s",
+      "257 actionable tasks: 257 executed"
+    ],
+    "device": [
+      "BUILD SUCCESSFUL in 4m 14s",
+      "626 actionable tasks: 13 executed, 613 up-to-date"
+    ],
+    "portable": [
+      "BUILD SUCCESSFUL in 12s",
+      "257 actionable tasks: 257 executed"
+    ],
+    "snippets": [
+      "BUILD SUCCESSFUL in 2s",
+      "111 actionable tasks: 1 executed, 110 up-to-date"
+    ]
+  },
+  "apks": {
+    "main": {
+      "package": "com.jobs.androidjava",
+      "file": "app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "d090d6207da67d4039e53f7995268a93a15e03a4bedc9f4c43c6affb69f93941",
+      "workspaceSHA256": "d3bee5c85027ff5b092f7cd8e1c802b400d895f237fea6733e22705fceed56cb",
+      "differentZipEntries": [
+        "classes8.dex"
+      ],
+      "verifiedSignature": true,
+      "verifiedZip": true,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "componentCount": 13,
+      "callSites": 136,
+      "signatureChangesOnRename": 0,
+      "updatedCallsAfterLocalization": 1
+    },
+    "example": {
+      "package": "com.jobs.example.java",
+      "file": "JobsByGradle/Example/consumer/build/outputs/apk/debug/consumer-debug.apk",
+      "sha256": "1743b999a7682154d09e563c08316019cca8ae84985d9b841a35529924904d3c",
+      "workspaceSHA256": "1743b999a7682154d09e563c08316019cca8ae84985d9b841a35529924904d3c",
+      "differentZipEntries": [],
+      "verifiedSignature": true,
+      "verifiedZip": true,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "componentCount": 13,
+      "callSites": 56,
+      "signatureChangesOnRename": 0,
+      "updatedCallsAfterLocalization": 0
+    }
+  },
+  "libraries": [
+    {
+      "module": "JobsJavaUI",
+      "aar": "JobsJavaUI-debug.aar",
+      "date": "2026-12-26",
+      "sha": "f291c0bc04bfb8d18269575b6c987ef454086e57bff8b3442f9cd32cf0b28442",
+      "task": "connectedDebugAndroidTest",
+      "environment": "API 36 · arm64 模拟器",
+      "cases": [
+        "usesHostPaletteDensityAndTranslation"
+      ],
+      "aarSHA256": "6d8c6099f2d0457419b4deeada966afc28156bb1250deba62b7bd2b599568559",
+      "xmlSHA256": [
+        "5bac521c1f625331129eef73ad4857f03b4d1ad3f541176776e0733211deec4e"
+      ],
+      "sourceChangesAfterRename": [],
+      "report": "JobsByGradle/JobsJavaUI/官网/验证记录.json"
+    },
+    {
+      "module": "JobsJavaAuth",
+      "aar": "JobsJavaAuth-debug.aar",
+      "date": "2026-12-26",
+      "sha": "b28ae69c390ae36a4ad827b7b6e340d24d570235da62d3cf29f5689ad37aa0f6",
+      "task": "connectedDebugAndroidTest",
+      "environment": "API 36 · arm64 模拟器",
+      "cases": [
+        "modeChangesPreserveTheHostAndDoNotSubmit"
+      ],
+      "aarSHA256": "5b248ee593edbdfccb4faf2d0b41bf9e773725cc56cd986c542523af49af3417",
+      "xmlSHA256": [
+        "fc5a8b96896c3af3079f2147ee2d095b7f26bc8410cd4014133f4ffec3037954"
+      ],
+      "sourceChangesAfterRename": [],
+      "report": "JobsByGradle/JobsJavaAuth/官网/验证记录.json"
+    },
+    {
+      "module": "JobsJavaAvatar",
+      "aar": "JobsJavaAvatar-debug.aar",
+      "date": "2026-12-26",
+      "sha": "7cc26da9d4b35a8c5ceec8d54cdb39c2e13e3cc30eaaefceca9e40e6ccb8e240",
+      "task": "connectedDebugAndroidTest",
+      "environment": "API 36 · arm64 模拟器",
+      "cases": [
+        "videoSuspendsAutomaticPaging"
+      ],
+      "aarSHA256": "06d69a399f34dabb332d45284432d168f2a4e7d9c83c916a8b60be1a9ca57be9",
+      "xmlSHA256": [
+        "4966ffd1759d5c7a328a1b9b94dbb4a412cbc6bd435c09a437a80f6205245152"
+      ],
+      "sourceChangesAfterRename": [],
+      "report": "JobsByGradle/JobsJavaAvatar/官网/验证记录.json"
+    },
+    {
+      "module": "JobsJavaRefresh",
+      "aar": "JobsJavaRefresh-debug.aar",
+      "date": "2026-12-26",
+      "sha": "f4703c441013b6fe662a5a61971bca89a608e9347020f6e10478bd0ddd24ecd8",
+      "task": "connectedDebugAndroidTest",
+      "environment": "API 36 · arm64 模拟器",
+      "cases": [
+        "ignoresDuplicateRefreshUntilComplete",
+        "switchesAnimationWithoutRecreatingList"
+      ],
+      "aarSHA256": "42c4cdfe3fd607818b8edf81a2cfa811bf1c9b31ecd27d4f4e9cb3b004ef8762",
+      "xmlSHA256": [
+        "b46ff84e5245283c34b493c2bd9947ec452431822dbb657d70d6589785ba4b09"
+      ],
+      "sourceChangesAfterRename": [],
+      "report": "JobsByGradle/JobsJavaRefresh/官网/验证记录.json"
+    },
+    {
+      "module": "JobsJavaPhotoSource",
+      "aar": "JobsJavaPhotoSource-debug.aar",
+      "date": "2026-12-26",
+      "sha": "808d42af613fb26044dc4ba959299ec4a140de2fd0a97cea70d9deaa16d28ede",
+      "task": "connectedDebugAndroidTest",
+      "environment": "API 36 · arm64 模拟器",
+      "cases": [
+        "finishedHostDoesNotOpenOrInvokeActions"
+      ],
+      "aarSHA256": "d68734dd4a20867862d9cc7e138c6aa5a08fb5768df8d89fcae45b6228517eb8",
+      "xmlSHA256": [
+        "e8fcda183beb8b3272b3a450612b83c29f90584e338ece0f8d635dfced0948fc"
+      ],
+      "sourceChangesAfterRename": [],
+      "report": "JobsByGradle/JobsJavaPhotoSource/官网/验证记录.json"
+    },
+    {
+      "module": "JobsJavaMessages",
+      "aar": "JobsJavaMessages-debug.aar",
+      "date": "2026-12-26",
+      "sha": "a1fa1132ab3040c3efefc9a3753ef1dc52190210c9730d1285ecdb642fdbd131",
+      "task": "connectedDebugAndroidTest",
+      "environment": "API 36 · arm64 模拟器",
+      "cases": [
+        "swipeConfigurationAndPinAreIndependent"
+      ],
+      "aarSHA256": "202e506e118a01924c14e5593803f14a34ae0d1f66035326b06a55a004cf9489",
+      "xmlSHA256": [
+        "3e303f2fa34a55ebf50168aaad3d2c1f1ab01577620e7cab631b84ad1cacdcd3"
+      ],
+      "sourceChangesAfterRename": [],
+      "report": "JobsByGradle/JobsJavaMessages/官网/验证记录.json"
+    },
+    {
+      "module": "JobsJavaMediaGrid",
+      "aar": "JobsJavaMediaGrid-debug.aar",
+      "date": "2026-12-26",
+      "sha": "fe87ca8634ab08fc1314222da4481dfbe02ee74fcddd1eb61580edef23785f94",
+      "task": "connectedDebugAndroidTest",
+      "environment": "API 36 · arm64 模拟器",
+      "cases": [
+        "deduplicatesAndReservesLastSlot",
+        "emptySlotsDoNotStretchTheLastRow"
+      ],
+      "aarSHA256": "3a75af245fbe9fda1931b8696076751db590e579f76a846c740c43c748b67530",
+      "xmlSHA256": [
+        "8de62abd3ccea6c2ada163784f0db925462ae11c661ac1dc4abc64e72e4c6d1b"
+      ],
+      "sourceChangesAfterRename": [
+        "src/androidTest/java/com/jobs/mediagrid/JobsMediaGridContractTest.java",
+        "src/main/java/com/jobs/mediagrid/JobsMediaGrid.java",
+        "src/main/java/com/jobs/mediagrid/JobsMediaPreview.java"
+      ],
+      "report": "JobsByGradle/JobsJavaMediaGrid/官网/验证记录.json"
+    },
+    {
+      "module": "JobsJavaMobileDB",
+      "aar": "JobsJavaMobileDB-debug.aar",
+      "date": "2026-12-26",
+      "sha": "67c76c0e681c50ab098b2ee14ede2a9c26bec3b7aaa4fdb3489c79ae06406891",
+      "task": "connectedDebugAndroidTest",
+      "environment": "API 36 · arm64 模拟器",
+      "cases": [
+        "reopensAndAcknowledgesTheSameOfflineMessage"
+      ],
+      "aarSHA256": "adf1fcc4928a19bf7112c46bccbc70c770b8474db36708a2567ec166f74c0784",
+      "xmlSHA256": [
+        "55eeffdb43b04f683a51bbf1c5dd20cb0af398a7beb598dc8bf8038e5e7748c5"
+      ],
+      "sourceChangesAfterRename": [],
+      "report": "JobsByGradle/JobsJavaMobileDB/官网/验证记录.json"
+    },
+    {
+      "module": "JobsJavaBarcode",
+      "aar": "JobsJavaBarcode-debug.aar",
+      "date": "2026-12-26",
+      "sha": "e5087d307fd5df696832431433ce83af42c55b62cc66a7c9a3f3bcb23fa89529",
+      "task": "testDebugUnitTest",
+      "environment": "JBR 25 · JUnit 4",
+      "cases": [
+        "code128RoundTrips",
+        "markedQrToleratesCoveredCenter",
+        "qrRoundTripsUtf8",
+        "rejectsInvalidValues"
+      ],
+      "aarSHA256": "83514e38da681ae9d7f80a24a8ff14b67966aa2ea9cca7a709e023e2f0531933",
+      "xmlSHA256": [
+        "e8376632b137dacd266fc4ac379d99109a7f85b315d2ba67f83fa289fb248571"
+      ],
+      "sourceChangesAfterRename": [],
+      "report": "JobsByGradle/JobsJavaBarcode/官网/验证记录.json"
+    },
+    {
+      "module": "JobsJavaTimer",
+      "aar": "JobsJavaTimer-debug.aar",
+      "date": "2026-12-26",
+      "sha": "0829b52469cdd936a4f4c4eec54b9a10e024a757b847bfa76c191ae835924bba",
+      "task": "testDebugUnitTest",
+      "environment": "JBR 25 · JUnit 4",
+      "cases": [
+        "countdownResumesClampsAndResets",
+        "debounceReplacesPendingActionAndCancels",
+        "rejectsInvalidDuration",
+        "stopwatchExcludesPausedTimeAndIgnoresRepeatedStart",
+        "throttleAcceptsBoundary",
+        "tickCanBeCancelledFromItsOwnCallback"
+      ],
+      "aarSHA256": "6a324dddf1c772f4e528af994ef12238b5e14e730e7796eb65b0fcc39016e4f9",
+      "xmlSHA256": [
+        "2e0e13a199c23bad6e8379888836f6d3130e9adffe06a95339bbdc4bd3898a68"
+      ],
+      "sourceChangesAfterRename": [],
+      "report": "JobsByGradle/JobsJavaTimer/官网/验证记录.json"
+    },
+    {
+      "module": "JobsJavaNetworking",
+      "aar": "JobsJavaNetworking-debug.aar",
+      "date": "2026-12-26",
+      "sha": "dc6bcdfe685b0a7c26f7793804a521a8dab00909218b05dd4fea16d45a15eebe",
+      "task": "testDebugUnitTest",
+      "environment": "JBR 25 · JUnit 4",
+      "cases": [
+        "acceptsSecureOrLocalEndpointsOnly",
+        "cancelledRequestCannotPublishResultAndClosedClientCannotReopen",
+        "headSkipsBodyAndErrorsUseErrorStream",
+        "postRoundTripsBytesAndClosesConnection",
+        "previewCanTruncateButDownloadsMustBeComplete",
+        "rejectsInvalidInputBeforeOpeningConnection",
+        "socketForwardsTextCloseAndCancellation"
+      ],
+      "aarSHA256": "4c907578cadb0d3f3b100f9a2a8f1eaf2ccaa0c65d23aa2bf3aa5a14932a56d9",
+      "xmlSHA256": [
+        "748018218292a1f512395fa1d869e69aef0112d85649854a83ce8aa7e5746035"
+      ],
+      "sourceChangesAfterRename": [],
+      "report": "JobsByGradle/JobsJavaNetworking/官网/验证记录.json"
+    },
+    {
+      "module": "JobsJavaClipboard",
+      "aar": "JobsJavaClipboard-debug.aar",
+      "date": "2026-12-26",
+      "sha": "970238a9e6f83149addb365c435b392455b15a76e663bac07bffd57c22863da9",
+      "task": "connectedDebugAndroidTest",
+      "environment": "API 36 · arm64 模拟器",
+      "cases": [
+        "missingServiceReturnsNoText"
+      ],
+      "aarSHA256": "d8769afeb7c0dd391c4d6500c796138ad6e5eeb5c9675e4284537fb5eb5a98e7",
+      "xmlSHA256": [
+        "b2f54380a613b336ada3da0c26e0971b2b55e3fd3cefd8e88e0d3fd839763742"
+      ],
+      "sourceChangesAfterRename": [],
+      "report": "JobsByGradle/JobsJavaClipboard/官网/验证记录.json"
+    },
+    {
+      "module": "JobsJavaPDF",
+      "aar": "JobsJavaPDF-debug.aar",
+      "date": "2026-12-26",
+      "sha": "d292182cb9182792636774f51f312e20dec8adb204c315e9be5bbbac6db0f671",
+      "task": "connectedDebugAndroidTest",
+      "environment": "API 36 · arm64 模拟器",
+      "cases": [
+        "rendersBothPagesRejectsInvalidIndex"
+      ],
+      "aarSHA256": "88d0a2e50e1b144dd7068c796f1fac30b7b1fb1deeb54955609e2ed3283ed918",
+      "xmlSHA256": [
+        "e770d6776cf61478b618293befa93e51eb1545df7189e3b42ed5e3f89164ce45"
+      ],
+      "sourceChangesAfterRename": [],
+      "report": "JobsByGradle/JobsJavaPDF/官网/验证记录.json"
+    }
+  ],
+  "lint": [
+    [
+      "app",
+      "Warning",
+      "UnusedAttribute"
+    ],
+    [
+      "app",
+      "Warning",
+      "AndroidGradlePluginVersion"
+    ],
+    [
+      "app",
+      "Warning",
+      "IconLauncherShape"
+    ],
+    [
+      "app",
+      "Warning",
+      "SetTextI18n"
+    ],
+    [
+      "JobsJavaMessages",
+      "Warning",
+      "ViewConstructor"
+    ],
+    [
+      "JobsJavaMessages",
+      "Warning",
+      "ClickableViewAccessibility"
+    ]
+  ],
+  "cleanLint": [
+    [
+      "app",
+      "Warning",
+      "UnusedAttribute"
+    ],
+    [
+      "app",
+      "Warning",
+      "IconLauncherShape"
+    ],
+    [
+      "app",
+      "Warning",
+      "SetTextI18n"
+    ],
+    [
+      "JobsJavaMessages",
+      "Warning",
+      "ViewConstructor"
+    ],
+    [
+      "JobsJavaMessages",
+      "Warning",
+      "ClickableViewAccessibility"
+    ]
+  ],
+  "localization": {
+    "homeTest": {
+      "name": "firstGroupUsesTheSelectedLanguage",
+      "classname": "com.jobs.androidjava.HomeLanguageTest",
+      "time": "48.690"
+    },
+    "testXMLSHA256": "8bcde8a44fe62edfb07499b7ad6a57782ac051586a1af044361b6e050972d373",
+    "languages": [
+      "zh-Hans",
+      "zh-Hant",
+      "bo",
+      "en",
+      "ja",
+      "fr",
+      "es",
+      "de",
+      "ru",
+      "ko",
+      "tl"
+    ],
+    "groups": 19,
+    "routes": 173,
+    "translatedFields": {
+      "title": 150,
+      "subtitle": 14,
+      "navigationTitle": 10,
+      "section": 6
+    },
+    "mediaLabels": 24,
+    "missing": [],
+    "negativeTest": "en/media-grid/title (九宫格), en/media-grid/navigationTitle (九宫格), en/media-grid-moments/title (朋友圈), en/media-grid-moments/navigationTitle (朋友圈)"
+  },
+  "gridRegression": {
+    "test": "emptySlotsDoNotStretchTheLastRow",
+    "beforeFix": "failed",
+    "afterFix": "passed"
+  },
+  "testCount": 30,
+  "website": {
+    "pages": 28,
+    "checks": 1336,
+    "actions": 88,
+    "copies": 132,
+    "graphs": 52,
+    "errors": 0,
+    "failures": 0,
+    "warnings": 0,
+    "widths": 84,
+    "network": 0,
+    "anchors": 136,
+    "local": 88,
+    "remote": 64,
+    "freshPages": 2,
+    "reusedPages": 26,
+    "mediaRecordChecks": 2,
+    "sourceLayoutSamples": 112,
+    "exportLayoutSamples": 32,
+    "clearances320x812": [
+      {
+        "exported": false,
+        "clearance": 8.515625
+      },
+      {
+        "exported": true,
+        "clearance": 8.515625
+      }
+    ],
+    "results": [
+      {
+        "label": "source3d-Java-catalog",
+        "start": "2026-12-26T11:12:47.944Z",
+        "end": "2026-12-26T11:13:01.220Z",
+        "checks": 65,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "source3d-Java-JobsJavaUI",
+        "start": "2026-12-26T11:13:01.221Z",
+        "end": "2026-12-26T11:13:07.529Z",
+        "checks": 44,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "source3d-Java-JobsJavaAuth",
+        "start": "2026-12-26T11:13:07.529Z",
+        "end": "2026-12-26T11:13:13.400Z",
+        "checks": 46,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "source3d-Java-JobsJavaAvatar",
+        "start": "2026-12-26T11:13:13.401Z",
+        "end": "2026-12-26T11:13:20.799Z",
+        "checks": 52,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "source3d-Java-JobsJavaRefresh",
+        "start": "2026-12-26T11:13:20.800Z",
+        "end": "2026-12-26T11:13:27.318Z",
+        "checks": 46,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "source3d-Java-JobsJavaPhotoSource",
+        "start": "2026-12-26T11:13:27.319Z",
+        "end": "2026-12-26T11:13:33.254Z",
+        "checks": 44,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "source3d-Java-JobsJavaMessages",
+        "start": "2026-12-26T11:13:33.254Z",
+        "end": "2026-12-26T11:13:37.838Z",
+        "checks": 44,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "source3d-Java-JobsJavaMediaGrid",
+        "start": "2026-12-26T11:34:06.833Z",
+        "end": "2026-12-26T11:34:12.677Z",
+        "checks": 44,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "source3d-Java-JobsJavaMobileDB",
+        "start": "2026-12-26T11:13:44.115Z",
+        "end": "2026-12-26T11:13:49.871Z",
+        "checks": 46,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "source3d-Java-JobsJavaBarcode",
+        "start": "2026-12-26T11:13:49.871Z",
+        "end": "2026-12-26T11:13:56.115Z",
+        "checks": 47,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "source3d-Java-JobsJavaTimer",
+        "start": "2026-12-26T11:13:56.116Z",
+        "end": "2026-12-26T11:14:03.432Z",
+        "checks": 44,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "source3d-Java-JobsJavaNetworking",
+        "start": "2026-12-26T11:14:03.433Z",
+        "end": "2026-12-26T11:14:04.797Z",
+        "checks": 46,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "source3d-Java-JobsJavaClipboard",
+        "start": "2026-12-26T11:14:04.798Z",
+        "end": "2026-12-26T11:14:06.280Z",
+        "checks": 44,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "source3d-Java-JobsJavaPDF",
+        "start": "2026-12-26T11:14:06.281Z",
+        "end": "2026-12-26T11:14:07.781Z",
+        "checks": 44,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-catalog",
+        "start": "2026-12-26T11:14:07.930Z",
+        "end": "2026-12-26T11:14:08.507Z",
+        "checks": 63,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-JobsJavaUI",
+        "start": "2026-12-26T11:14:08.508Z",
+        "end": "2026-12-26T11:14:10.541Z",
+        "checks": 46,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-JobsJavaAuth",
+        "start": "2026-12-26T11:14:10.541Z",
+        "end": "2026-12-26T11:14:11.291Z",
+        "checks": 48,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-JobsJavaAvatar",
+        "start": "2026-12-26T11:14:11.291Z",
+        "end": "2026-12-26T11:14:11.874Z",
+        "checks": 54,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-JobsJavaRefresh",
+        "start": "2026-12-26T11:14:11.875Z",
+        "end": "2026-12-26T11:14:12.507Z",
+        "checks": 48,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-JobsJavaPhotoSource",
+        "start": "2026-12-26T11:14:12.508Z",
+        "end": "2026-12-26T11:14:13.207Z",
+        "checks": 46,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-JobsJavaMessages",
+        "start": "2026-12-26T11:14:13.208Z",
+        "end": "2026-12-26T11:14:13.757Z",
+        "checks": 46,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-JobsJavaMediaGrid",
+        "start": "2026-12-26T11:34:20.891Z",
+        "end": "2026-12-26T11:34:27.158Z",
+        "checks": 46,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-JobsJavaMobileDB",
+        "start": "2026-12-26T11:14:14.646Z",
+        "end": "2026-12-26T11:14:15.241Z",
+        "checks": 48,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-JobsJavaBarcode",
+        "start": "2026-12-26T11:14:15.241Z",
+        "end": "2026-12-26T11:14:15.978Z",
+        "checks": 49,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-JobsJavaTimer",
+        "start": "2026-12-26T11:14:15.978Z",
+        "end": "2026-12-26T11:14:17.091Z",
+        "checks": 46,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-JobsJavaNetworking",
+        "start": "2026-12-26T11:14:17.091Z",
+        "end": "2026-12-26T11:14:18.007Z",
+        "checks": 48,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-JobsJavaClipboard",
+        "start": "2026-12-26T11:14:18.008Z",
+        "end": "2026-12-26T11:14:18.858Z",
+        "checks": 46,
+        "failures": [],
+        "errors": [],
+        "network": []
+      },
+      {
+        "label": "export2d-Java-JobsJavaPDF",
+        "start": "2026-12-26T11:14:18.858Z",
+        "end": "2026-12-26T11:14:19.374Z",
+        "checks": 46,
+        "failures": [],
+        "errors": [],
+        "network": []
+      }
+    ]
+  },
+  "naming": {
+    "prefix": "JobsJava",
+    "sameNameFor": [
+      "directory",
+      "gradleProject",
+      "aarBase",
+      "website"
+    ]
+  },
+  "onDevice": {
+    "Main": [
+      "INSTALL PASS Main-Java d090d6207da67d4039e53f7995268a93a15e03a4bedc9f4c43c6affb69f93941",
+      "PAGE PASS Main-Java-00-initial",
+      "EN PASS Main-Java-00-initial",
+      "LABELS PASS Main-Java-00-initial [Basics and Navigation.*, Media Grid, Photos, GIFs and videos, Moments, Preview posts and videos]",
+      "LABELS PASS Main-Java-00-initial [Timers and animations.*, Text labels.*]",
+      "PAGE PASS Main-Java-00-hidden",
+      "EN PASS Main-Java-00-hidden",
+      "LABELS PASS Main-Java-00-hidden [Basics and Navigation.*, Media Grid, Photos, GIFs and videos, Moments, Preview posts and videos]",
+      "LABELS PASS Main-Java-00-hidden [Timers and animations.*, Text labels.*]",
+      "PAGE PASS Main-Java-01-home",
+      "EN PASS Main-Java-01-home",
+      "LABELS PASS Main-Java-01-home [Basics and Navigation.*, Media Grid, Photos, GIFs and videos, Moments, Preview posts and videos]",
+      "LABELS PASS Main-Java-01-home [Timers and animations.*, Text labels.*]",
+      "PAGE PASS Main-Java-02-menu",
+      "EN PASS Main-Java-02-menu",
+      "PAGE PASS Main-Java-03-search",
+      "EN PASS Main-Java-03-search",
+      "PAGE PASS Main-Java-04-found",
+      "EN PASS Main-Java-04-found",
+      "PAGE PASS Main-Java-05-qrcode",
+      "EN PASS Main-Java-05-qrcode",
+      "DECODE PASS Main-Java-05-qrcode QR_CODE https://jobs.dev/hello",
+      "DECODE PASS Main-Java-05-qrcode QR_CODE https://www.google.com",
+      "DECODE PASS Main-Java-05-qrcode CODE_128 JOBS-2025-10-18",
+      "LABELS PASS Main-Java-05-qrcode [QR code with center mark, Code 128 barcode, Copy https://jobs.dev/hello, Copy https://www.google.com, Copy JOBS-2025-10-18]"
+    ],
+    "Locale": [
+      "PAGE PASS Locale-Java-01-en",
+      "LABELS PASS Locale-Java-01-en [Basics and Navigation.*, Media Grid, Photos, GIFs and videos, Moments, Preview posts and videos]",
+      "LABELS PASS Locale-Java-01-en [Timers and animations.*, Text labels.*]",
+      "PAGE PASS Locale-Java-02-en-menu",
+      "EN PASS Locale-Java-02-en-menu",
+      "PAGE PASS Locale-Java-02-en-settings",
+      "EN PASS Locale-Java-02-en-settings",
+      "PAGE PASS Locale-Java-03-en-choose",
+      "PAGE PASS Locale-Java-04-zh-active",
+      "PAGE PASS Locale-Java-05-zh-cold",
+      "LABELS PASS Locale-Java-05-zh-cold [基础功能与导航容器.*, 九宫格, 图片、动图与视频, 朋友圈, 图文和视频预览]",
+      "LABELS PASS Locale-Java-05-zh-cold [计时器与动画.*, 文本标签.*]",
+      "PAGE PASS Locale-Java-06-zh-menu",
+      "PAGE PASS Locale-Java-06-zh-settings",
+      "PAGE PASS Locale-Java-07-zh-choose",
+      "PAGE PASS Locale-Java-08-en-active",
+      "PAGE PASS Locale-Java-08-en-collapsed",
+      "EN PASS Locale-Java-08-en-collapsed",
+      "PAGE PASS Locale-Java-09-clock-on",
+      "PAGE PASS Locale-Java-10-en-cold",
+      "LABELS PASS Locale-Java-10-en-cold [Basics and Navigation.*, Media Grid, Photos, GIFs and videos, Moments, Preview posts and videos]",
+      "LABELS PASS Locale-Java-10-en-cold [Timers and animations.*, Text labels.*]",
+      "EN PASS Locale-Java-10-en-cold",
+      "RESTORED PASS Java default System language, clock on"
+    ],
+    "Grid": [
+      "PAGE PASS Grid-Java-01-home",
+      "EN PASS Grid-Java-01-home",
+      "LABELS PASS Grid-Java-01-home [Basics and Navigation.*, Media Grid, Photos, GIFs and videos, Moments, Preview posts and videos]",
+      "LABELS PASS Grid-Java-01-home [Timers and animations.*, Text labels.*]",
+      "PAGE PASS Grid-Java-02-menu",
+      "EN PASS Grid-Java-02-menu",
+      "PAGE PASS Grid-Java-03-search",
+      "EN PASS Grid-Java-03-search",
+      "PAGE PASS Grid-Java-04-found",
+      "EN PASS Grid-Java-04-found",
+      "LABELS PASS Grid-Java-04-found [Basics and Navigation.*, Media Grid, Photos, GIFs and videos]",
+      "PAGE PASS Grid-Java-05-grid",
+      "EN PASS Grid-Java-05-grid",
+      "LABELS PASS Grid-Java-05-grid [Edit mode, Photo, Launch video, Animated image]",
+      "RESULT PASS Media Grid -> Grid-Java-05-grid"
+    ],
+    "GIFs": [
+      "PAGE PASS GIFs-Java-01-home",
+      "EN PASS GIFs-Java-01-home",
+      "LABELS PASS GIFs-Java-01-home [Basics and Navigation.*, Media Grid, Photos, GIFs and videos, Moments, Preview posts and videos]",
+      "LABELS PASS GIFs-Java-01-home [Timers and animations.*, Text labels.*]",
+      "PAGE PASS GIFs-Java-02-menu",
+      "EN PASS GIFs-Java-02-menu",
+      "PAGE PASS GIFs-Java-03-search",
+      "EN PASS GIFs-Java-03-search",
+      "PAGE PASS GIFs-Java-04-found",
+      "EN PASS GIFs-Java-04-found",
+      "LABELS PASS GIFs-Java-04-found [Basics and Navigation.*, Media Grid, Photos, GIFs and videos]",
+      "PAGE PASS GIFs-Java-05-grid",
+      "EN PASS GIFs-Java-05-grid",
+      "LABELS PASS GIFs-Java-05-grid [Edit mode, Photo, Launch video, Animated image]",
+      "RESULT PASS GIFs -> GIFs-Java-05-grid"
+    ],
+    "Moments": [
+      "PAGE PASS Moments-Java-01-home",
+      "EN PASS Moments-Java-01-home",
+      "LABELS PASS Moments-Java-01-home [Basics and Navigation.*, Media Grid, Photos, GIFs and videos, Moments, Preview posts and videos]",
+      "LABELS PASS Moments-Java-01-home [Timers and animations.*, Text labels.*]",
+      "PAGE PASS Moments-Java-02-post",
+      "EN PASS Moments-Java-02-post",
+      "PAGE PASS Moments-Java-03-actions",
+      "EN PASS Moments-Java-03-actions",
+      "MOMENTS PASS Java localized post, actions menu"
+    ],
+    "Example": [
+      "INSTALL PASS Java 1743b999a7682154d09e563c08316019cca8ae84985d9b841a35529924904d3c",
+      "PAGE PASS Java-01-entry",
+      "EN PASS Java-01-entry",
+      "DECODE PASS Java-01-entry QR_CODE ws://127.0.0.1:8765",
+      "PAGE PASS Java-02-pdf",
+      "EN PASS Java-02-pdf",
+      "DECODE PASS Java-02-pdf QR_CODE ws://127.0.0.1:8765",
+      "PAGE PASS Java-03-database",
+      "EN PASS Java-03-database",
+      "PAGE PASS Java-04-sheet",
+      "EN PASS Java-04-sheet",
+      "PAGE PASS Java-05-camera",
+      "EN PASS Java-05-camera",
+      "PAGE PASS Java-06-refresh",
+      "EN PASS Java-06-refresh"
+    ]
+  },
+  "screenshots": {
+    "英文首页.png": {
+      "sha256": "1be155e1af3b3964eb56127fc8ac9325263ae3990ef992a1b060059b8557476b",
+      "xmlSHA256": "0d9806d5749bcc8682c828da9c395b9b4f10883c789af62a157265a7d87340b0",
+      "labels": [
+        "Open side menu",
+        "Feature Lab",
+        "JobsAndroidJavaBaseConfigDemo",
+        "Demo menu",
+        "1",
+        "Basics and Navigation   (2)",
+        "Demos: 2 · Expanded",
+        "⌄",
+        "Media Grid",
+        "Photos, GIFs and videos",
+        "›",
+        "Moments",
+        "Preview posts and videos",
+        "›",
+        "2",
+        "Micro apps and containers   (5)",
+        "Demos: 5 · Tap to expand",
+        "›",
+        "3",
+        "Database   (6)",
+        "Demos: 6 · Tap to expand",
+        "›",
+        "4",
+        "System capabilities and hardware   (16)",
+        "Demos: 16 · Tap to expand",
+        "›",
+        "5",
+        "Timers and animations   (16)",
+        "Demos: 16 · Tap to expand",
+        "›",
+        "6",
+        "Text labels   (6)",
+        "Demos: 6 · Tap to expand",
+        "›",
+        "7",
+        "Alibaba Iconfont   (1)",
+        "›"
+      ]
+    },
+    "中文首页.png": {
+      "sha256": "c0b4c26db2af8541bea192b3d88488de90392bfd9997e6b17eedc00e3c5b4365",
+      "xmlSHA256": "2e04530ff23be8bad459ea9b4e668fb38e034bdcaafe61f1928cb3456c8adade",
+      "labels": [
+        "侧滑菜单",
+        "功能实验室",
+        "JobsAndroidJavaBaseConfigDemo",
+        "功能菜单",
+        "1",
+        "基础功能与导航容器   (2)",
+        "示例数：2 · 已展开",
+        "⌄",
+        "九宫格",
+        "图片、动图与视频",
+        "›",
+        "朋友圈",
+        "图文和视频预览",
+        "›",
+        "2",
+        "微应用与容器技术学习   (5)",
+        "示例数：5 · 点击展开",
+        "›",
+        "3",
+        "数据库   (6)",
+        "示例数：6 · 点击展开",
+        "›",
+        "4",
+        "系统能力与硬件通信   (16)",
+        "示例数：16 · 点击展开",
+        "›",
+        "5",
+        "计时器与动画   (16)",
+        "示例数：16 · 点击展开",
+        "›",
+        "6",
+        "文本标签   (6)",
+        "示例数：6 · 点击展开",
+        "›",
+        "7",
+        "阿里巴巴矢量图标库   (1)"
+      ]
+    },
+    "朋友圈操作.png": {
+      "sha256": "0357c80ad8e12298702e5fec63657b9eb654f855e2e81afa57ef3063528eaa85",
+      "xmlSHA256": "4f3464b13e4a536ed8001c66d54e9ab503f954b6b422e9fb9dee34b305735b6b"
+    },
+    "主工程图码.png": {
+      "sha256": "5932bcb8017c18ac007864d039b8c7b7f12ca4cd01e426d7357f44ed8b9472c0",
+      "xmlSHA256": "6c50ce9088db13eadcbf1b418cd31f594dd2566374f546001d5e6137752acf17"
+    },
+    "独立示例PDF.png": {
+      "sha256": "360cda75b34b6c48d456804bf4f5a74da03c35f99406096f1277b594e44b0c87",
+      "xmlSHA256": "de9576733607c784856ad3192bd991fe695cca9c6e6d7867329172a612fa5069"
+    },
+    "英文搜索.png": {
+      "sha256": "641acaebf509ad1f554c1edf525c0d713a1e2593c7c9764a990ef355705e07e5",
+      "xmlSHA256": "a5c6adfb593b1c3977e29b01aaa5c7e76aa09db90375f6ee17365ac939b4062f"
+    },
+    "组件目录.png": {
+      "sha256": "92f025444c08fac74adcfa195f3953c78073353a5287a5ca5a8c26e8320e7bbe"
+    }
+  },
+  "workspaceCheck": {
+    "mediaGridLabClass": "0f681a5fc0cc2792109d43f0d65306263b03b67a6564f13de35b9615b0b6a2ba",
+    "dex": "The workspace D8 output routes the translation callback through a synthetic method. Both call DemoPanel.t.",
+    "onDevice": [
+      "Main",
+      "Grid"
+    ],
+    "screens": [
+      "Main-Java-01-home visibleNodesSame=true clean=83 live=83",
+      "Main-Java-01-home status and navigation bars excluded, GIF pixels excluded=0 compared=1937520 mismatches=0",
+      "Main-Java-05-qrcode visibleNodesSame=true clean=20 live=20",
+      "Main-Java-05-qrcode status and navigation bars excluded, GIF pixels excluded=0 compared=1937520 mismatches=0",
+      "Grid-Java-04-found visibleNodesSame=true clean=31 live=31",
+      "Grid-Java-04-found status and navigation bars excluded, GIF pixels excluded=0 compared=1937520 mismatches=285",
+      "Grid-Java-05-grid visibleNodesSame=true clean=29 live=29",
+      "Grid-Java-05-grid status and navigation bars excluded, GIF pixels excluded=107584 compared=1829936 mismatches=0",
+      "Grid-Java-04-found.png changed pixels bounded by x=360..364, y=110..166"
+    ],
+    "searchCursor": "285 changed pixels in the 5 by 57 px cursor of the search field."
+  },
+  "rerunNotes": [
+    "Initial emulator System UI and launcher timed out. Retried after recovery.",
+    "Retried reading the UI hierarchy during PDF rendering."
+  ]
+}

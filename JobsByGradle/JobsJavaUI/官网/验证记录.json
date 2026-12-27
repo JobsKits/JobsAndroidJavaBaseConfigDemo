@@ -1,0 +1,11 @@
+{
+  "module": "JobsJavaUI",
+  "aar": "JobsJavaUI-debug.aar",
+  "date": "2026-12-26",
+  "sha": "f291c0bc04bfb8d18269575b6c987ef454086e57bff8b3442f9cd32cf0b28442",
+  "task": "connectedDebugAndroidTest",
+  "environment": "API 36 · arm64 模拟器",
+  "cases": [
+    "usesHostPaletteDensityAndTranslation"
+  ]
+}

@@ -1,0 +1,28 @@
+// Android Studio 的 PATH 可能没有 Node，原生构建仍可继续，官网发布时另做严格校验。
+def syncGraph = tasks.register('syncJobsDependencyGraph', Exec) {
+    group = 'documentation'
+    description = 'Sync declared dependencies for the project website.'
+    def nodeName = File.separator == '\\' ? 'node.exe' : 'node'
+    def node = providers.environmentVariable('PATH').getOrElse('').split(File.pathSeparator)
+        .collect { new File(it, nodeName) }
+        .find { it.isFile() && it.canExecute() }
+    onlyIf {
+        if (!node) logger.warn('未找到 Node.js，跳过官网依赖同步。')
+        return node != null
+    }
+    workingDir rootDir
+    commandLine node?.absolutePath ?: nodeName, 'Scripts/dependency-graph.mjs'
+    ignoreExitValue = true
+    doLast {
+        if (executionResult.get().exitValue != 0) {
+            logger.warn('官网依赖同步未完成，请运行 node Scripts/dependency-graph.mjs 检查清单。')
+        }
+    }
+}
+
+tasks.named('verifyJobsByGradle') {
+    dependsOn syncGraph
+}
+project(':app').tasks.matching { it.name == 'preBuild' }.configureEach {
+    dependsOn syncGraph
+}

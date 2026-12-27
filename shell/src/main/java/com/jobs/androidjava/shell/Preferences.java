@@ -50,7 +50,9 @@ public final class Preferences {
         for (int index = 0; index < locales.size(); index += 1) {
             Locale locale = locales.get(index);
             String language = locale.getLanguage();
+            if (language.equals("fil")) return "tl";
             if (language.equals("zh")) {
+                if ("Hans".equalsIgnoreCase(locale.getScript())) return "zh-Hans";
                 return locale.getScript().equalsIgnoreCase("Hant") || java.util.Arrays.asList("TW", "HK", "MO").contains(locale.getCountry())
                         ? "zh-Hant" : "zh-Hans";
             }

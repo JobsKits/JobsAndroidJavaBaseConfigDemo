@@ -9,7 +9,7 @@
         "navigationTitle": "九宫格",
         "subtitle": "图片、动图与视频",
         "icon": "square.grid.3x3",
-        "source": "jobsmediagrid"
+        "source": "JobsJavaMediaGrid"
       },
       {
         "id": "media-grid-moments",
@@ -17,7 +17,7 @@
         "navigationTitle": "朋友圈",
         "subtitle": "图文和视频预览",
         "icon": "photo.on.rectangle",
-        "source": "jobsmediagrid"
+        "source": "JobsJavaMediaGrid"
       }
     ]
   },

@@ -1,0 +1,24 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'JobsJavaExample'
+include ':consumer'
+
+['JobsJavaUI', 'JobsJavaAuth', 'JobsJavaAvatar', 'JobsJavaRefresh', 'JobsJavaPhotoSource',
+ 'JobsJavaMessages', 'JobsJavaMediaGrid', 'JobsJavaMobileDB', 'JobsJavaBarcode', 'JobsJavaTimer',
+ 'JobsJavaNetworking', 'JobsJavaClipboard', 'JobsJavaPDF'].each { name ->
+    def path = ':' + name
+    include path
+    project(path).projectDir = new File(settingsDir, "../$name")
+}

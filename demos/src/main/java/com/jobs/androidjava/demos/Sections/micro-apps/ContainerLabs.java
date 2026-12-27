@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.net.Uri;
+import android.text.TextUtils;
 import android.util.AtomicFile;
 import android.view.Gravity;
 import android.view.View;
@@ -35,8 +36,11 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Deque;
+import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 final class ContainerLabs {
     static final String[] IDS = {
@@ -44,6 +48,7 @@ final class ContainerLabs {
             "JobsSandboxDemoVC", "JobsPWADemoVC", "BaseWebViewDemoVC"
     };
     private static final String HOST = "offline.jobs-android-java.invalid";
+    private static final Pattern TEMPLATE = Pattern.compile("\\{\\{([^{}]+)\\}\\}");
     private static final String APP_ID = "jobs.learning.microapp";
 
     static void render(DemoPanel panel, String id) {
@@ -114,7 +119,11 @@ final class ContainerLabs {
         }
 
         void record(String message) {
-            history.addFirst(panel.t(message));
+            append(panel.t(message));
+        }
+
+        void append(String message) {
+            history.addFirst(message);
             if (history.size() > 24) history.removeLast();
             log.setText(String.join("\n\n", history));
         }
@@ -131,14 +140,14 @@ final class ContainerLabs {
         panel.ui.pad(stage, 14, 14);
         Consumer<String> show = action -> {
             int index = active[0].equals("A") ? 0 : 1;
-            String account = panel.t("账户") + " " + active[0];
+            String account = panel.t("账号") + " " + active[0];
             status.setText(account + " · " + panel.t("本地计数") + " " + store.getInt("account-" + active[0], 0));
             String snapshot = panel.t("会话草稿") + " " + (drafts[index] == null ? panel.t("未写入") : drafts[index]);
             stage.setText(panel.t("独立会话") + "\n" + account + "\n" + snapshot);
             lesson.record(panel.t(action) + "\n" + status.getText() + "\n" + snapshot);
         };
         for (String account : new String[]{"A", "B"}) {
-            lesson.action("切换到账户 " + account, () -> {
+            lesson.action(panel.format("切换到账户 %s", account), () -> {
                 active[0] = account;
                 show.accept("已切换账户");
             });
@@ -202,7 +211,7 @@ final class ContainerLabs {
         panel.add(fields, name);
         panel.add(fields, contents);
         Runnable read = () -> fileAction(panel, module[0], name, contents, lesson::record, "read");
-        lesson.action("切换到 module-b", switchModule -> {
+        lesson.action(panel.t("切换到 %@").replace("%@", "module-b"), switchModule -> {
             module[0] = module[0].equals("module-a") ? "module-b" : "module-a";
             area.setText(module[0]);
             switchModule.setText(panel.t("切换到 %@").replace("%@", module[0].equals("module-a") ? "module-b" : "module-a"));
@@ -226,7 +235,7 @@ final class ContainerLabs {
             }
             File base = new File(panel.activity.getFilesDir(), "jobs-container/" + module).getCanonicalFile();
             File target = new File(base, path).getCanonicalFile();
-            if (!target.getPath().startsWith(base.getPath() + File.separator)) throw new IOException("路径无效");
+            if (!target.getPath().startsWith(base.getPath() + File.separator)) throw new IOException("路径无效：请填写模块内的相对文件名。");
             AtomicFile data = new AtomicFile(target);
             if (action.equals("save")) {
                 byte[] bytes = contents.getText().toString().getBytes(StandardCharsets.UTF_8);
@@ -244,7 +253,7 @@ final class ContainerLabs {
             }
             String value = target.exists() ? new String(data.readFully(), StandardCharsets.UTF_8) : "";
             contents.setText(value);
-            output.accept(module + "/" + path + (value.isEmpty() ? " · " + panel.t("无记录") : "\n" + value));
+            output.accept(module + "/" + path + (value.isEmpty() ? " · " + panel.t("暂无记录") : "\n" + value));
         } catch (IOException invalid) {
             output.accept(invalid.getMessage());
         }
@@ -269,7 +278,7 @@ final class ContainerLabs {
                 storage.edit().putString("micro-draft", value).apply();
                 message = "saveDraft · " + value;
             } else {
-                message = "已拒绝 Bridge 请求";
+                message = panel.t("已拒绝 Bridge 请求");
             }
             String result = message;
             panel.activity.runOnUiThread(() -> { if (panel.active()) output.accept(result); });
@@ -287,7 +296,7 @@ final class ContainerLabs {
         lesson.action("提交错误草稿参数", () -> web.evaluateJavascript("call('saveDraft','')", null));
         Runnable reload = () -> load(panel, web, "jobs-container/microapp.html", lesson::record);
         lesson.action("重新加载业务包", reload);
-        lesson.action("读取已保存草稿", () -> lesson.record(prefs(panel).getString("micro-draft", panel.t("暂无草稿"))));
+        lesson.action("读取已保存草稿", () -> lesson.append(prefs(panel).getString("micro-draft", panel.t("暂无草稿"))));
         lesson.finish(web, 275);
         reload.run();
     }
@@ -301,7 +310,10 @@ final class ContainerLabs {
         panel.add(body);
         Runnable render = () -> {
             String safe = android.text.TextUtils.htmlEncode(body.getText().toString());
-            web.loadDataWithBaseURL("https://demo.jobs-android-java.invalid/", pageStart + "<h2>" + safe + "</h2>", "text/html", "utf-8", null);
+            String html = "<!doctype html><html style=\"" + webTheme(panel) + "\"><meta charset='utf-8'>"
+                    + "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+                    + "<h2>" + safe + "</h2>";
+            web.loadDataWithBaseURL("https://demo.jobs-android-java.invalid/", html, "text/html", "utf-8", null);
             status.setText(panel.t("已加载本地页面"));
         };
         panel.action("渲染本地页面", render);
@@ -309,7 +321,17 @@ final class ContainerLabs {
         render.run();
     }
 
-    private static final String pageStart = "<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>";
+    // Bundled pages follow the app's effective colors even when the device uses a different theme.
+    static String webTheme(DemoPanel panel) {
+        var ui = panel.ui;
+        return String.format(Locale.ROOT,
+                "color-scheme:%s;--paper:#%06x;--ink:#%06x;--note:#%06x;--soft:#%06x;--line:#%06x;"
+                        + "--accent:#%06x;--on-accent:#%06x;--danger:#%06x;"
+                        + "color:var(--ink);background:var(--paper);accent-color:var(--accent)",
+                ui.dark ? "dark" : "light", ui.surface & 0xffffff, ui.text & 0xffffff, ui.muted & 0xffffff,
+                ui.containerSecondary & 0xffffff, ui.border & 0xffffff,
+                ui.accent & 0xffffff, ui.onAccent & 0xffffff, ui.danger & 0xffffff);
+    }
 
     private static void offline(DemoPanel panel) {
         WebView web = view(panel, true);
@@ -327,7 +349,7 @@ final class ContainerLabs {
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 WebResourceResponse response = localResponse(panel, request.getUrl(), provider.get());
-                return response == null ? statusResponse("资源不在离线包内", 404, "Not Found") : response;
+                return response == null ? statusResponse(panel.t("资源不在离线包内"), 404, "Not Found") : response;
             }
         });
         panel.cleanup(() -> controller.setServiceWorkerClient(null));
@@ -352,16 +374,21 @@ final class ContainerLabs {
         if ("/jobs-container/offline/index.html".equals(path)) return resource(panel, path, "text/html");
         if ("/jobs-container/offline/worker.js".equals(path)) return resource(panel, path, "text/javascript");
         if ("/jobs-container/offline/note.txt".equals(path)) {
-            return available ? resource(panel, path, "text/plain") : statusResponse("资源提供器已停用", 503, "Unavailable");
+            return available ? resource(panel, path, "text/plain") : statusResponse(panel.t("资源提供器已停用"), 503, "Unavailable");
         }
-        return statusResponse("无内置资源", 404, "Not Found");
+        return statusResponse(panel.t("资源不在离线包内"), 404, "Not Found");
     }
 
     private static WebResourceResponse resource(DemoPanel panel, String path, String mime) {
         try {
-            return new WebResourceResponse(mime, "UTF-8", panel.activity.getAssets().open(path.substring(1)));
+            String asset = path.substring(1);
+            if (mime.equals("text/html")) {
+                byte[] content = localizedPage(panel, asset).getBytes(StandardCharsets.UTF_8);
+                return new WebResourceResponse(mime, "UTF-8", new ByteArrayInputStream(content));
+            }
+            return new WebResourceResponse(mime, "UTF-8", panel.activity.getAssets().open(asset));
         } catch (IOException unavailable) {
-            return statusResponse("资源加载失败", 404, "Not Found");
+            return statusResponse(panel.t("资源加载失败"), 404, "Not Found");
         }
     }
 
@@ -373,6 +400,7 @@ final class ContainerLabs {
     @SuppressLint("SetJavaScriptEnabled")
     private static WebView view(DemoPanel panel, boolean js) {
         WebView web = new WebView(panel.activity);
+        web.setBackgroundColor(panel.ui.surface);
         web.getSettings().setJavaScriptEnabled(js);
         web.getSettings().setAllowFileAccess(false);
         web.getSettings().setAllowContentAccess(false);
@@ -394,13 +422,31 @@ final class ContainerLabs {
         panel.root.addView(web, params);
     }
 
-    private static void load(DemoPanel panel, WebView web, String asset, Consumer<String> outputLog) {
+    // Only bundled HTML text and attribute placeholders are localized. Cached data stays unchanged.
+    private static String localizedPage(DemoPanel panel, String asset) throws IOException {
         try (InputStream source = panel.activity.getAssets().open(asset); ByteArrayOutputStream output = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[2048];
             int count;
             while ((count = source.read(buffer)) != -1) output.write(buffer, 0, count);
+            Matcher slots = TEMPLATE.matcher(new String(output.toByteArray(), StandardCharsets.UTF_8));
+            StringBuffer page = new StringBuffer();
+            while (slots.find()) {
+                String key = slots.group(1);
+                String value = switch (key) {
+                    case "lang" -> panel.locale;
+                    case "theme" -> webTheme(panel);
+                    default -> panel.t(key);
+                };
+                slots.appendReplacement(page, Matcher.quoteReplacement(TextUtils.htmlEncode(value)));
+            }
+            return slots.appendTail(page).toString();
+        }
+    }
+
+    private static void load(DemoPanel panel, WebView web, String asset, Consumer<String> outputLog) {
+        try {
             web.loadDataWithBaseURL("https://demo.jobs-android-java.invalid/",
-                    new String(output.toByteArray(), StandardCharsets.UTF_8), "text/html", "UTF-8", null);
+                    localizedPage(panel, asset), "text/html", "UTF-8", null);
             outputLog.accept("内置业务包已载入");
         } catch (IOException missing) {
             outputLog.accept(panel.t("无法加载内置微应用") + " · " + missing.getMessage());

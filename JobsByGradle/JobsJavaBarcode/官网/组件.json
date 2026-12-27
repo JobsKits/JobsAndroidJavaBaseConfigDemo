@@ -1,0 +1,25 @@
+{
+  "name": "JobsJavaBarcode",
+  "group": "媒体",
+  "label": "二维码与条形码",
+  "desc": "用一个入口生成普通二维码、带中心标记的二维码及 Code 128 条码。调用方只接收 Bitmap。",
+  "entry": "在二维码示例查看三种码，点图复制原文。",
+  "limits": "空内容或编码失败会抛出 IllegalArgumentException。带标记的二维码提高纠错级别，条码仅使用相应码制支持的字符。",
+  "flow": [
+    "校验内容",
+    "设置码制与纠错",
+    "生成像素矩阵",
+    "绘制中心标记"
+  ],
+  "example": "Bitmap image = JobsBarcode.render(\"https://jobs.dev/hello\", JobsBarcode.Format.QR);\nimageView.setImageBitmap(image);",
+  "checks": "中文回读、中心遮挡、Code 128 与非法输入",
+  "miss": "未实测实体相机的远距离读码率。",
+  "actions": [
+    "普通二维码",
+    "中心标记",
+    "Code 128"
+  ],
+  "storage": "仅在内存中维护当前状态，组件不写业务数据库。",
+  "source": "demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/ExtraLabs.java",
+  "language": "Java"
+}

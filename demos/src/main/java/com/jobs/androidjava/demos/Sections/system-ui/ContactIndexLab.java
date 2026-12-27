@@ -59,7 +59,9 @@ final class ContactIndexLab {
             headings.put(section, rows.size());
             rows.add(new Row(section, null));
             for (String name : contacts) {
-                if (section.equals(sectionForName(name))) rows.add(new Row(section, name));
+                if (section.equals(sectionForName(name))) {
+                    rows.add(new Row(section, panel.locale.startsWith("zh") ? name : latin(name)));
+                }
             }
         }
 

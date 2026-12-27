@@ -15,6 +15,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = 'JobsAndroidJavaBaseConfigDemo'
-include ':app', ':shell', ':demos', ':jobsui', ':jobsphotosource', ':jobsmessages', ':jobsmediagrid'
+include ':app', ':shell', ':demos'
 
-include ':jobsmobiledb'
+apply from: 'JobsByGradle/modules.gradle'

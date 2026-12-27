@@ -1,0 +1,44 @@
+<resources>
+    <string-array name="labels">
+        <item>Refreshed</item>
+        <item>Local address</item>
+        <item>Remote address</item>
+        <item>Offline example</item>
+        <item>Copy address</item>
+        <item>Copied</item>
+        <item>Copy failed</item>
+        <item>Preview PDF</item>
+        <item>Preview failed</item>
+        <item>Check database</item>
+        <item>Tap + to select a sample icon</item>
+        <item>Add media</item>
+        <item>Delete</item>
+        <item>Gallery</item>
+        <item>Camera</item>
+        <item>Cancel</item>
+        <item>Sample form only. Do not enter a real password.</item>
+        <item>Database opened</item>
+        <item>Could not open database</item>
+        <item>Username</item>
+        <item>Password</item>
+        <item>Confirm password</item>
+        <item>Remember password</item>
+        <item>Sign in</item>
+        <item>New account</item>
+        <item>Reset password</item>
+        <item>Register</item>
+        <item>Back to sign-in</item>
+        <item>Clear</item>
+        <item>Show password</item>
+        <item>Hide password</item>
+        <item>Passwords do not match</item>
+        <item>Enter a valid username</item>
+        <item>Enter a valid password</item>
+        <item>Profile pictures</item>
+        <item>Previous</item>
+        <item>Next</item>
+        <item>No profile picture</item>
+        <item>Unmute</item>
+        <item>Mute</item>
+    </string-array>
+</resources>

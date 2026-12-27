@@ -17,6 +17,13 @@ import java.util.function.BiFunction;
 import java.util.function.Consumer;
 
 public final class DemoPanel {
+    /** Same-route appearance rebuilds only. Keep views and callbacks out of this state. */
+    public static final class ThemeState {
+        Boolean initialSecure;
+        MediaGridLab.State mediaGrid;
+    }
+
+    public final ThemeState themeState;
     public final Activity activity;
     public final LinearLayout root;
     public final Ui ui;
@@ -27,10 +34,18 @@ public final class DemoPanel {
     private final List<Runnable> exitActions = new ArrayList<>();
     private Runnable localBack;
     private boolean closed;
+    private boolean rebuilding;
 
     public DemoPanel(Activity activity, LinearLayout root, Ui ui, String locale,
                      BiFunction<String, String, String> translate, Consumer<String> navigator,
                      BiConsumer<Intent, Consumer<Intent>> launcher) {
+        this(activity, root, ui, locale, translate, navigator, launcher, null);
+    }
+
+    public DemoPanel(Activity activity, LinearLayout root, Ui ui, String locale,
+                     BiFunction<String, String, String> translate, Consumer<String> navigator,
+                     BiConsumer<Intent, Consumer<Intent>> launcher, ThemeState retained) {
+        this.themeState = retained == null ? new ThemeState() : retained;
         this.activity = activity;
         this.root = root;
         this.ui = ui;
@@ -42,6 +57,10 @@ public final class DemoPanel {
 
     public String t(String value) {
         return translate.apply(value, locale);
+    }
+
+    public String format(String template, Object... args) {
+        return String.format(java.util.Locale.forLanguageTag(locale), t(template), args);
     }
 
     public TextView text(String value) {
@@ -85,6 +104,15 @@ public final class DemoPanel {
     public void cleanup(Runnable action) {
         if (closed) action.run();
         else exitActions.add(action);
+    }
+
+    public ThemeState retainForRebuild() {
+        rebuilding = true;
+        return themeState;
+    }
+
+    public boolean isRebuilding() {
+        return rebuilding;
     }
 
     public boolean active() {

@@ -1,0 +1,25 @@
+{
+  "name": "JobsJavaPhotoSource",
+  "group": "系统 API",
+  "label": "照片来源选择",
+  "desc": "从底部面板选择相册或相机。先收起面板，再向宿主回调，取消不会触发选择。",
+  "entry": "九宫格进入编辑状态，点击添加格。",
+  "limits": "组件不申请权限，不启动系统相机。宿主已结束时不打开面板。主题变化导致页面根视图被替换时，面板自动关闭且不派发选择。再次打开时由宿主传入当前主题的背景和文字颜色。",
+  "flow": [
+    "检查 Activity",
+    "按宿主配色展示来源面板",
+    "关闭面板",
+    "仅主动选择时派发回调"
+  ],
+  "example": "JobsPhotoSourceSheet.show(activity, style.surface, style.foreground,\n        \"相册\", \"相机\", \"取消\", onAlbum, onCamera);",
+  "checks": "宿主已结束时安全返回，明暗页面替换后面板关闭且不触发选择",
+  "miss": "未覆盖实体相机授权和取消返回。",
+  "actions": [
+    "相册",
+    "照相",
+    "取消"
+  ],
+  "storage": "仅在内存中维护当前状态，组件不写业务数据库。",
+  "source": "demos/src/main/java/com/jobs/androidjava/demos/Sections/media-and-navigation/MediaGridLab.java",
+  "language": "Java"
+}

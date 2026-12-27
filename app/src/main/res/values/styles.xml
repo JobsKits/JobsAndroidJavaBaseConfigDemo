@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Jobs Demo · Java</string>
-    <style name="JobsTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+    <string name="world_clock_entry" translatable="false">%1$s\n%2$s</string>
+    <style name="JobsTheme" parent="JobsThemeDay" />
+    <style name="JobsThemeDay" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">#F2F2F7</item>
         <item name="android:colorAccent">#005FC7</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="JobsThemeNight" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#15161A</item>
+        <item name="android:colorAccent">#8CBDFF</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 </resources>

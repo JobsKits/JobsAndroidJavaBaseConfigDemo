@@ -1,0 +1,44 @@
+<resources>
+    <string-array name="labels">
+        <item>Aktualisiert</item>
+        <item>Lokale Adresse</item>
+        <item>Remote-Adresse</item>
+        <item>Offline-Beispiel</item>
+        <item>Adresse kopieren</item>
+        <item>Kopiert</item>
+        <item>Kopieren fehlgeschlagen</item>
+        <item>PDF-Vorschau</item>
+        <item>Vorschau fehlgeschlagen</item>
+        <item>Datenbank prüfen</item>
+        <item>Über + ein Beispielsymbol auswählen</item>
+        <item>Medien hinzufügen</item>
+        <item>Löschen</item>
+        <item>Galerie</item>
+        <item>Kamera</item>
+        <item>Abbrechen</item>
+        <item>Beispielformular. Kein echtes Passwort eingeben.</item>
+        <item>Datenbank geöffnet</item>
+        <item>Datenbank nicht verfügbar</item>
+        <item>Benutzername</item>
+        <item>Passwort</item>
+        <item>Passwort bestätigen</item>
+        <item>Passwort merken</item>
+        <item>Anmelden</item>
+        <item>Konto anlegen</item>
+        <item>Passwort vergessen</item>
+        <item>Registrieren</item>
+        <item>Zurück zur Anmeldung</item>
+        <item>Leeren</item>
+        <item>Passwort anzeigen</item>
+        <item>Passwort ausblenden</item>
+        <item>Passwörter stimmen nicht überein</item>
+        <item>Gültigen Benutzernamen eingeben</item>
+        <item>Gültiges Passwort eingeben</item>
+        <item>Profilbilder</item>
+        <item>Zurück</item>
+        <item>Weiter</item>
+        <item>Kein Profilbild</item>
+        <item>Ton einschalten</item>
+        <item>Stummschalten</item>
+    </string-array>
+</resources>

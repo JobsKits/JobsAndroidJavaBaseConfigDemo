@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    "Example/consumer",
+    "JobsJavaAuth",
+    "JobsJavaAvatar",
+    "JobsJavaBarcode",
+    "JobsJavaClipboard",
+    "JobsJavaMediaGrid",
+    "JobsJavaMessages",
+    "JobsJavaMobileDB",
+    "JobsJavaNetworking",
+    "JobsJavaPDF",
+    "JobsJavaPhotoSource",
+    "JobsJavaRefresh",
+    "JobsJavaTimer",
+    "JobsJavaUI",
+    "androidx.media3:media3-exoplayer",
+    "androidx.media3:media3-ui",
+    "androidx.test.ext:junit",
+    "androidx.test:runner",
+    "app",
+    "com.google.zxing:core",
+    "com.squareup.okhttp3:okhttp",
+    "demos",
+    "junit:junit",
+    "shell"
+  ],
+  "internal": [
+    "JobsJavaAuth",
+    "JobsJavaAvatar",
+    "JobsJavaBarcode",
+    "JobsJavaClipboard",
+    "JobsJavaMediaGrid",
+    "JobsJavaMessages",
+    "JobsJavaMobileDB",
+    "JobsJavaNetworking",
+    "JobsJavaPDF",
+    "JobsJavaPhotoSource",
+    "JobsJavaRefresh",
+    "JobsJavaTimer",
+    "JobsJavaUI"
+  ],
+  "edges": [
+    [
+      "Example/consumer",
+      "JobsJavaAuth"
+    ],
+    [
+      "Example/consumer",
+      "JobsJavaAvatar"
+    ],
+    [
+      "Example/consumer",
+      "JobsJavaBarcode"
+    ],
+    [
+      "Example/consumer",
+      "JobsJavaClipboard"
+    ],
+    [
+      "Example/consumer",
+      "JobsJavaMediaGrid"
+    ],
+    [
+      "Example/consumer",
+      "JobsJavaMessages"
+    ],
+    [
+      "Example/consumer",
+      "JobsJavaMobileDB"
+    ],
+    [
+      "Example/consumer",
+      "JobsJavaNetworking"
+    ],
+    [
+      "Example/consumer",
+      "JobsJavaPDF"
+    ],
+    [
+      "Example/consumer",
+      "JobsJavaPhotoSource"
+    ],
+    [
+      "Example/consumer",
+      "JobsJavaRefresh"
+    ],
+    [
+      "Example/consumer",
+      "JobsJavaTimer"
+    ],
+    [
+      "Example/consumer",
+      "JobsJavaUI"
+    ],
+    [
+      "JobsJavaAuth",
+      "JobsJavaUI"
+    ],
+    [
+      "JobsJavaAuth",
+      "androidx.test.ext:junit"
+    ],
+    [
+      "JobsJavaAuth",
+      "androidx.test:runner"
+    ],
+    [
+      "JobsJavaAvatar",
+      "JobsJavaPhotoSource"
+    ],
+    [
+      "JobsJavaAvatar",
+      "JobsJavaUI"
+    ],
+    [
+      "JobsJavaAvatar",
+      "androidx.media3:media3-exoplayer"
+    ],
+    [
+      "JobsJavaAvatar",
+      "androidx.media3:media3-ui"
+    ],
+    [
+      "JobsJavaAvatar",
+      "androidx.test.ext:junit"
+    ],
+    [
+      "JobsJavaAvatar",
+      "androidx.test:runner"
+    ],
+    [
+      "JobsJavaBarcode",
+      "com.google.zxing:core"
+    ],
+    [
+      "JobsJavaBarcode",
+      "junit:junit"
+    ],
+    [
+      "JobsJavaClipboard",
+      "androidx.test.ext:junit"
+    ],
+    [
+      "JobsJavaClipboard",
+      "androidx.test:runner"
+    ],
+    [
+      "JobsJavaMediaGrid",
+      "androidx.test.ext:junit"
+    ],
+    [
+      "JobsJavaMediaGrid",
+      "androidx.test:runner"
+    ],
+    [
+      "JobsJavaMessages",
+      "androidx.test.ext:junit"
+    ],
+    [
+      "JobsJavaMessages",
+      "androidx.test:runner"
+    ],
+    [
+      "JobsJavaMobileDB",
+      "androidx.test.ext:junit"
+    ],
+    [
+      "JobsJavaMobileDB",
+      "androidx.test:runner"
+    ],
+    [
+      "JobsJavaNetworking",
+      "com.squareup.okhttp3:okhttp"
+    ],
+    [
+      "JobsJavaNetworking",
+      "junit:junit"
+    ],
+    [
+      "JobsJavaPDF",
+      "androidx.test.ext:junit"
+    ],
+    [
+      "JobsJavaPDF",
+      "androidx.test:runner"
+    ],
+    [
+      "JobsJavaPhotoSource",
+      "androidx.test.ext:junit"
+    ],
+    [
+      "JobsJavaPhotoSource",
+      "androidx.test:runner"
+    ],
+    [
+      "JobsJavaRefresh",
+      "JobsJavaUI"
+    ],
+    [
+      "JobsJavaRefresh",
+      "androidx.test.ext:junit"
+    ],
+    [
+      "JobsJavaRefresh",
+      "androidx.test:runner"
+    ],
+    [
+      "JobsJavaTimer",
+      "junit:junit"
+    ],
+    [
+      "JobsJavaUI",
+      "androidx.test.ext:junit"
+    ],
+    [
+      "JobsJavaUI",
+      "androidx.test:runner"
+    ],
+    [
+      "app",
+      "androidx.test.ext:junit"
+    ],
+    [
+      "app",
+      "androidx.test:runner"
+    ],
+    [
+      "app",
+      "demos"
+    ],
+    [
+      "app",
+      "shell"
+    ],
+    [
+      "demos",
+      "JobsJavaAuth"
+    ],
+    [
+      "demos",
+      "JobsJavaAvatar"
+    ],
+    [
+      "demos",
+      "JobsJavaBarcode"
+    ],
+    [
+      "demos",
+      "JobsJavaClipboard"
+    ],
+    [
+      "demos",
+      "JobsJavaMediaGrid"
+    ],
+    [
+      "demos",
+      "JobsJavaMessages"
+    ],
+    [
+      "demos",
+      "JobsJavaMobileDB"
+    ],
+    [
+      "demos",
+      "JobsJavaNetworking"
+    ],
+    [
+      "demos",
+      "JobsJavaPDF"
+    ],
+    [
+      "demos",
+      "JobsJavaPhotoSource"
+    ],
+    [
+      "demos",
+      "JobsJavaRefresh"
+    ],
+    [
+      "demos",
+      "JobsJavaTimer"
+    ],
+    [
+      "demos",
+      "JobsJavaUI"
+    ],
+    [
+      "demos",
+      "shell"
+    ]
+  ],
+  "direct": [
+    "androidx.test.ext:junit",
+    "androidx.test:runner",
+    "demos",
+    "shell"
+  ],
+  "versions": {
+    "androidx.media3:media3-exoplayer": "1.9.1",
+    "androidx.media3:media3-ui": "1.9.1",
+    "androidx.test.ext:junit": "1.3.0",
+    "androidx.test:runner": "1.7.0",
+    "com.google.zxing:core": "3.5.4",
+    "com.squareup.okhttp3:okhttp": "4.12.0",
+    "junit:junit": "4.13.2"
+  },
+  "specs": [
+    {
+      "name": "Example/consumer",
+      "path": "JobsByGradle/Example/consumer/build.gradle",
+      "dependencies": [
+        "JobsJavaAuth",
+        "JobsJavaAvatar",
+        "JobsJavaBarcode",
+        "JobsJavaClipboard",
+        "JobsJavaMediaGrid",
+        "JobsJavaMessages",
+        "JobsJavaMobileDB",
+        "JobsJavaNetworking",
+        "JobsJavaPDF",
+        "JobsJavaPhotoSource",
+        "JobsJavaRefresh",
+        "JobsJavaTimer",
+        "JobsJavaUI"
+      ]
+    },
+    {
+      "name": "JobsJavaAuth",
+      "path": "JobsByGradle/JobsJavaAuth/build.gradle",
+      "dependencies": [
+        "JobsJavaUI",
+        "androidx.test.ext:junit",
+        "androidx.test:runner"
+      ]
+    },
+    {
+      "name": "JobsJavaAvatar",
+      "path": "JobsByGradle/JobsJavaAvatar/build.gradle",
+      "dependencies": [
+        "JobsJavaPhotoSource",
+        "JobsJavaUI",
+        "androidx.media3:media3-exoplayer",
+        "androidx.media3:media3-ui",
+        "androidx.test.ext:junit",
+        "androidx.test:runner"
+      ]
+    },
+    {
+      "name": "JobsJavaBarcode",
+      "path": "JobsByGradle/JobsJavaBarcode/build.gradle",
+      "dependencies": [
+        "com.google.zxing:core",
+        "junit:junit"
+      ]
+    },
+    {
+      "name": "JobsJavaClipboard",
+      "path": "JobsByGradle/JobsJavaClipboard/build.gradle",
+      "dependencies": [
+        "androidx.test.ext:junit",
+        "androidx.test:runner"
+      ]
+    },
+    {
+      "name": "JobsJavaMediaGrid",
+      "path": "JobsByGradle/JobsJavaMediaGrid/build.gradle",
+      "dependencies": [
+        "androidx.test.ext:junit",
+        "androidx.test:runner"
+      ]
+    },
+    {
+      "name": "JobsJavaMessages",
+      "path": "JobsByGradle/JobsJavaMessages/build.gradle",
+      "dependencies": [
+        "androidx.test.ext:junit",
+        "androidx.test:runner"
+      ]
+    },
+    {
+      "name": "JobsJavaMobileDB",
+      "path": "JobsByGradle/JobsJavaMobileDB/build.gradle",
+      "dependencies": [
+        "androidx.test.ext:junit",
+        "androidx.test:runner"
+      ]
+    },
+    {
+      "name": "JobsJavaNetworking",
+      "path": "JobsByGradle/JobsJavaNetworking/build.gradle",
+      "dependencies": [
+        "com.squareup.okhttp3:okhttp",
+        "junit:junit"
+      ]
+    },
+    {
+      "name": "JobsJavaPDF",
+      "path": "JobsByGradle/JobsJavaPDF/build.gradle",
+      "dependencies": [
+        "androidx.test.ext:junit",
+        "androidx.test:runner"
+      ]
+    },
+    {
+      "name": "JobsJavaPhotoSource",
+      "path": "JobsByGradle/JobsJavaPhotoSource/build.gradle",
+      "dependencies": [
+        "androidx.test.ext:junit",
+        "androidx.test:runner"
+      ]
+    },
+    {
+      "name": "JobsJavaRefresh",
+      "path": "JobsByGradle/JobsJavaRefresh/build.gradle",
+      "dependencies": [
+        "JobsJavaUI",
+        "androidx.test.ext:junit",
+        "androidx.test:runner"
+      ]
+    },
+    {
+      "name": "JobsJavaTimer",
+      "path": "JobsByGradle/JobsJavaTimer/build.gradle",
+      "dependencies": [
+        "junit:junit"
+      ]
+    },
+    {
+      "name": "JobsJavaUI",
+      "path": "JobsByGradle/JobsJavaUI/build.gradle",
+      "dependencies": [
+        "androidx.test.ext:junit",
+        "androidx.test:runner"
+      ]
+    },
+    {
+      "name": "app",
+      "path": "app/build.gradle",
+      "dependencies": [
+        "androidx.test.ext:junit",
+        "androidx.test:runner",
+        "demos",
+        "shell"
+      ]
+    },
+    {
+      "name": "demos",
+      "path": "demos/build.gradle",
+      "dependencies": [
+        "JobsJavaAuth",
+        "JobsJavaAvatar",
+        "JobsJavaBarcode",
+        "JobsJavaClipboard",
+        "JobsJavaMediaGrid",
+        "JobsJavaMessages",
+        "JobsJavaMobileDB",
+        "JobsJavaNetworking",
+        "JobsJavaPDF",
+        "JobsJavaPhotoSource",
+        "JobsJavaRefresh",
+        "JobsJavaTimer",
+        "JobsJavaUI",
+        "shell"
+      ]
+    },
+    {
+      "name": "shell",
+      "path": "shell/build.gradle",
+      "dependencies": []
+    }
+  ],
+  "resolved": null,
+  "notes": [
+    "按 Gradle 清单静态读取主工程、组件和独立 Example/consumer，包含本地与设备测试依赖。直连从 app 计算。",
+    "版本取自 Maven 坐标。未解析传递依赖、构建插件与运行时变体，测试依赖不代表随应用打包。"
+  ]
+}

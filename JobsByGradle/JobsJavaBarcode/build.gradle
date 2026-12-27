@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace = 'com.jobs.barcode'
+    compileSdk {
+        version = release(rootProject.ext.has('androidCompileSdkMajor') ? rootProject.ext.androidCompileSdkMajor : 37) {
+            minorApiLevel = rootProject.ext.has('androidCompileSdkMinor') ? rootProject.ext.androidCompileSdkMinor : 2
+        }
+    }
+    if (rootProject.ext.has('androidBuildToolsVersion')) {
+        buildToolsVersion = rootProject.ext.androidBuildToolsVersion
+    }
+    defaultConfig {
+        minSdk = 26
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.zxing:core:3.5.4'
+    testImplementation 'junit:junit:4.13.2'
+}

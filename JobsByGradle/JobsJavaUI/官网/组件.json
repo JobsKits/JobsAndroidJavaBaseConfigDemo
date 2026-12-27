@@ -1,0 +1,25 @@
+{
+  "name": "JobsJavaUI",
+  "group": "界面基础",
+  "label": "样式与反馈",
+  "desc": "把宿主色表、文字翻译和密度换算传给视图。触觉和提示音随视图一起装载和释放。",
+  "entry": "认证表单与头像都从 reusableStyle 取得宿主配色。",
+  "limits": "主题归宿主控制。换肤时重新传入色表，音效只在采样就绪后播放。",
+  "flow": [
+    "宿主配色与翻译",
+    "JobsUiStyle",
+    "生成圆角背景",
+    "视图反馈与释放"
+  ],
+  "example": "JobsUiStyle style = new JobsUiStyle(Color.WHITE, Color.BLACK, Color.GRAY,\n        Color.LTGRAY, Color.BLUE, Color.WHITE, Color.RED, key -> key);\nview.setBackground(style.background(view.getContext(), style.surface, style.border, 12));",
+  "checks": "宿主翻译、尺寸换算与色值",
+  "miss": "未在不同厂商设备验证振动与提示音。",
+  "actions": [
+    "浅色",
+    "深色",
+    "高对比"
+  ],
+  "storage": "仅在内存中维护当前状态，组件不写业务数据库。",
+  "source": "demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java",
+  "language": "Java"
+}

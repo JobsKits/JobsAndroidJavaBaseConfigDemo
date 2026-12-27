@@ -1,10 +1,8 @@
 package com.jobs.androidjava.demos;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
+import com.jobs.clipboard.JobsClipboard;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.text.Editable;
 import android.text.InputFilter;
@@ -54,7 +52,7 @@ final class ControlLabs {
 
     private static void input(DemoPanel panel, boolean keyboard) {
         panel.add(panel.caption("输入框 · 实时状态、键盘和清空交互"));
-        EditText name = panel.field(keyboard ? "输入一段文字" : "用户名", "");
+        EditText name = panel.field(keyboard ? "输入文本" : "用户名", "");
         name.setSingleLine(true);
         panel.add(name);
         EditText secret = panel.field(keyboard ? "数字键盘" : "密码", "");
@@ -101,7 +99,7 @@ final class ControlLabs {
                     field.setError(panel.t("请输入评论"));
                     return;
                 }
-                panel.add(list, panel.text(value));
+                panel.add(list, panel.ui.text(value, 16, panel.ui.text));
             }
             field.setText("");
         });
@@ -120,14 +118,16 @@ final class ControlLabs {
             String value = input.getText().toString().trim();
             if (value.isEmpty()) {
                 String history = preferences.getString("lastSearch", "");
-                panel.add(results, panel.caption(history.isEmpty() ? "暂无搜索历史" : "最近搜索 · " + history));
+                panel.add(results, panel.caption(history.isEmpty() ? "暂无搜索历史" : panel.t("最近搜索") + " · " + history));
                 return;
             }
             boolean found = false;
             for (String item : records) {
-                if (!item.toLowerCase(Locale.ROOT).contains(value.toLowerCase(Locale.ROOT))) continue;
+                String title = panel.t(item);
+                String keyword = value.toLowerCase(Locale.ROOT);
+                if (!item.toLowerCase(Locale.ROOT).contains(keyword) && !title.toLowerCase(Locale.ROOT).contains(keyword)) continue;
                 found = true;
-                panel.add(results, panel.ui.button(item, false, () -> input.setText(item)));
+                panel.add(results, panel.ui.button(title, false, () -> input.setText(title)));
             }
             if (!found) panel.add(results, panel.caption("没有搜索结果"));
         };
@@ -152,22 +152,19 @@ final class ControlLabs {
     private static void menu(DemoPanel panel) {
         TextView status = panel.caption("点击或长按弹出菜单");
         Button trigger = panel.action("弹出上下文菜单", () -> { });
-        Runnable show = () -> {
-            PopupMenu menu = new PopupMenu(panel.activity, trigger);
-            for (String option : new String[]{"复制", "置顶", "删除"}) menu.getMenu().add(panel.t(option));
-            menu.setOnMenuItemClickListener(item -> {
-                status.setText(panel.t("已选择") + " · " + item.getTitle());
-                if (item.getTitle().toString().equals(panel.t("复制"))) {
-                    ClipboardManager clipboard = (ClipboardManager) panel.activity.getSystemService(Context.CLIPBOARD_SERVICE);
-                    clipboard.setPrimaryClip(ClipData.newPlainText("Jobs", "Jobs Android"));
-                }
-                return true;
-            });
-            menu.show();
-        };
-        trigger.setOnClickListener(view -> show.run());
+        PopupMenu menu = new PopupMenu(panel.activity, trigger);
+        panel.cleanup(menu::dismiss);
+        for (String option : new String[]{"复制", "置顶", "删除"}) menu.getMenu().add(panel.t(option));
+        menu.setOnMenuItemClickListener(item -> {
+            status.setText(panel.t("已选择") + " · " + item.getTitle());
+            if (item.getTitle().toString().equals(panel.t("复制"))) {
+                JobsClipboard.copy(panel.activity, "Jobs", "Jobs Android");
+            }
+            return true;
+        });
+        trigger.setOnClickListener(view -> menu.show());
         trigger.setOnLongClickListener(view -> {
-            show.run();
+            menu.show();
             return true;
         });
         panel.add(status);
@@ -315,12 +312,18 @@ final class ControlLabs {
             status.setText(panel.t("收到长按事件"));
             return true;
         });
+        Runnable applyColors = () -> {
+            boolean warning = sample.getTag() != null;
+            boolean raised = sample.isSelected() && !warning;
+            int fill = warning ? panel.ui.danger : raised ? panel.ui.raised : panel.ui.accent;
+            sample.setBackground(panel.ui.ripple(fill, panel.ui.border, 10));
+            sample.setTextColor(raised ? panel.ui.text : panel.ui.onAccent);
+        };
         panel.action("切换选中状态", () -> {
             boolean selected = !sample.isSelected();
             sample.setSelected(selected);
             sample.setText(panel.t(selected ? "已选中" : "点击示例按钮"));
-            sample.setBackground(panel.ui.ripple(selected ? panel.ui.raised : panel.ui.accent, panel.ui.border, 10));
-            sample.setTextColor(selected ? panel.ui.text : panel.ui.onAccent);
+            applyColors.run();
         });
         panel.action("启用 / 禁用", () -> {
             sample.setEnabled(!sample.isEnabled());
@@ -331,7 +334,7 @@ final class ControlLabs {
             panel.action("切换按钮背景", () -> {
                 boolean colored = sample.getTag() == null;
                 sample.setTag(colored ? Boolean.TRUE : null);
-                sample.setBackgroundTintList(colored ? ColorStateList.valueOf(panel.ui.danger) : null);
+                applyColors.run();
             });
         }
         panel.add(status);

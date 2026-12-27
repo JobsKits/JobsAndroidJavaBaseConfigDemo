@@ -1,8 +1,8 @@
 package com.jobs.androidjava.demos;
 
+import com.jobs.clipboard.JobsClipboard;
+import com.jobs.pdf.JobsPDF;
 import android.animation.ValueAnimator;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -10,11 +10,8 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Region;
-import android.graphics.pdf.PdfDocument;
-import android.graphics.pdf.PdfRenderer;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -26,17 +23,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import com.google.zxing.BarcodeFormat;
-import com.google.zxing.EncodeHintType;
-import com.google.zxing.MultiFormatWriter;
-import com.google.zxing.common.BitMatrix;
-import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
-import java.io.File;
-import java.io.FileOutputStream;
+import com.jobs.barcode.JobsBarcode;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.Locale;
-import java.util.HashMap;
 import java.util.Random;
 
 final class ExtraLabs {
@@ -66,7 +55,7 @@ final class ExtraLabs {
 
     private static void tasks(DemoPanel panel) {
         Handler handler = new Handler(Looper.getMainLooper());
-        TextView count = panel.text("心跳 0");
+        TextView count = panel.text(panel.format("心跳 %d", 0));
         TextView log = panel.caption("等待任务");
         panel.add(count);
         int[] beats = {0};
@@ -75,7 +64,7 @@ final class ExtraLabs {
         Runnable heartbeat = new Runnable() {
             @Override public void run() {
                 if (!enabled[0]) return;
-                count.setText("心跳 " + ++beats[0]);
+                count.setText(panel.format("心跳 %d", ++beats[0]));
                 handler.postDelayed(this, 1000);
             }
         };
@@ -83,7 +72,7 @@ final class ExtraLabs {
             @Override public void run() {
                 if (jobsRemaining[0] == 0) return;
                 int completed = 4 - jobsRemaining[0]--;
-                log.setText("批次已执行 " + completed + "/3");
+                log.setText(panel.format("批次已执行 %d/3", completed));
                 if (jobsRemaining[0] != 0) handler.postDelayed(this, 350);
             }
         };
@@ -99,13 +88,13 @@ final class ExtraLabs {
         panel.action("调度 3 次任务", () -> {
             handler.removeCallbacks(burst);
             jobsRemaining[0] = 3;
-            log.setText("已调度");
+            log.setText(panel.t("已调度"));
             handler.postDelayed(burst, 350);
         });
         panel.action("取消批次任务", () -> {
             jobsRemaining[0] = 0;
             handler.removeCallbacks(burst);
-            log.setText("已取消");
+            log.setText(panel.t("已取消"));
         });
         panel.add(log);
         panel.cleanup(() -> handler.removeCallbacksAndMessages(null));
@@ -120,7 +109,7 @@ final class ExtraLabs {
                 long now = SystemClock.elapsedRealtime();
                 for (int index = 0; index < displays.length; index++) {
                     long left = Math.max(0, (deadlines[index] - now + 999) / 1000);
-                    displays[index].setText(String.format(Locale.ROOT, "第 %02d 项    %02d 秒", index + 1, left));
+                    displays[index].setText(panel.format("第 %02d 项    %02d 秒", index + 1, left));
                 }
                 handler.postDelayed(this, 250);
             }
@@ -146,7 +135,7 @@ final class ExtraLabs {
         Graphic(DemoPanel panel, String description) {
             super(panel.activity);
             this.panel = panel;
-            setContentDescription(description);
+            setContentDescription(panel.t(description));
         }
 
         final void label(Canvas canvas, String text, float x, float y, float size, int color) {
@@ -168,14 +157,14 @@ final class ExtraLabs {
     }
 
     private static void wheel(DemoPanel panel) {
-        String[] choices = {"学习", "休息", "运动", "读书", "听歌", "继续"};
+        String[] choices = {panel.t("学习"), panel.t("休息"), panel.t("运动"), panel.t("读书"), panel.t("听歌"), panel.t("继续")};
         int[] colors = {0xff2e5ea5, 0xff705198, 0xff954270, 0xffa7592b, 0xff336e52, 0xff265e76};
         TextView result = panel.text("点选扇区，或转动轮盘");
         float[] angle = {0};
         ValueAnimator[] motion = {null};
         Runnable selected = () -> {
             int index = Math.floorMod((int) Math.floor((-90 - angle[0]) / 60f), choices.length);
-            result.setText("当前结果  " + choices[index]);
+            result.setText(panel.t("当前结果") + " · " + choices[index]);
         };
         Graphic wheel = new Graphic(panel, "可拖动六格轮盘") {
             float initialAngle;
@@ -257,7 +246,7 @@ final class ExtraLabs {
         Handler handler = new Handler(Looper.getMainLooper());
         ArrayList<Packet> packets = new ArrayList<>();
         Random random = new Random();
-        TextView tally = panel.text("已接到 0 个");
+        TextView tally = panel.text(panel.format("已接到 %d 个", 0));
         int[] caught = {0};
         boolean[] active = {false};
         long[] next = {0};
@@ -274,7 +263,7 @@ final class ExtraLabs {
                     paint.setColor(0xffae2939);
                     float half = panel.ui.dp(17);
                     canvas.drawRoundRect(x - half, y - half, x + half, y + half, half / 3, half / 3, paint);
-                    label(canvas, "福", x, y + panel.ui.dp(5), 15, Color.WHITE);
+                    label(canvas, panel.locale.startsWith("zh") ? "福" : "★", x, y + panel.ui.dp(5), 15, Color.WHITE);
                 }
             }
             @Override public boolean onTouchEvent(MotionEvent event) {
@@ -284,7 +273,7 @@ final class ExtraLabs {
                         Packet packet = packets.get(i);
                         if (Math.hypot(event.getX() - packet.x * getWidth(), event.getY() - vertical(packet, time)) > panel.ui.dp(27)) continue;
                         packets.remove(i);
-                        tally.setText("已接到 " + ++caught[0] + " 个");
+                        tally.setText(panel.format("已接到 %d 个", ++caught[0]));
                         performClick();
                         break;
                     }
@@ -311,7 +300,7 @@ final class ExtraLabs {
             handler.removeCallbacks(animation);
             packets.clear();
             caught[0] = 0;
-            tally.setText("已接到 0 个");
+            tally.setText(panel.format("已接到 %d 个", 0));
             active[0] = true;
             next[0] = 0;
             animation.run();
@@ -321,7 +310,7 @@ final class ExtraLabs {
     }
 
     private static void rotation(DemoPanel panel) {
-        EditText input = panel.field("输入文字", "Jobs");
+        EditText input = panel.field("输入文本", "Jobs");
         panel.add(input);
         TextView sample = panel.text("Jobs");
         sample.setTextSize(23);
@@ -402,7 +391,7 @@ final class ExtraLabs {
                         for (int i = dots.size() - 1; i >= 0; i--) {
                             Dot dot = dots.get(i);
                             if (Math.hypot(event.getX() - dot.x, event.getY() - dot.y) <= panel.ui.dp(20)) {
-                                selection.setText("已选标签 " + (dot.index + 1));
+                                selection.setText(panel.format("已选标签 %d", dot.index + 1));
                                 performClick();
                                 break;
                             }
@@ -435,16 +424,16 @@ final class ExtraLabs {
             @Override protected void onDraw(Canvas canvas) {
                 paint.setColor(panel.ui.accent);
                 canvas.drawPath(outline, paint);
-                label(canvas, "点我", getWidth()/2f, getHeight()/2f + panel.ui.dp(6), 18, panel.ui.onAccent);
+                label(canvas, panel.t("点我"), getWidth()/2f, getHeight()/2f + panel.ui.dp(6), 18, panel.ui.onAccent);
             }
             @Override public boolean performClick() {
-                status.setText("命中 " + ++hits[0] + " 次");
+                status.setText(panel.format("命中 %d 次", ++hits[0]));
                 return super.performClick();
             }
             @Override public boolean onTouchEvent(MotionEvent event) {
                 if (event.getActionMasked() == MotionEvent.ACTION_UP) {
                     if (hit.contains((int) event.getX(), (int) event.getY())) performClick();
-                    else status.setText("未命中");
+                    else status.setText(panel.t("未命中"));
                 }
                 return true;
             }
@@ -491,47 +480,23 @@ final class ExtraLabs {
     }
 
     private static void barcode(DemoPanel panel) {
-        symbol(panel, "https://jobs.dev/hello", BarcodeFormat.QR_CODE, false);
-        symbol(panel, "https://www.google.com", BarcodeFormat.QR_CODE, true);
-        symbol(panel, "JOBS-2025-10-18", BarcodeFormat.CODE_128, false);
+        symbol(panel, "https://jobs.dev/hello", JobsBarcode.Format.QR);
+        symbol(panel, "https://www.google.com", JobsBarcode.Format.QR_MARKED);
+        symbol(panel, "JOBS-2025-10-18", JobsBarcode.Format.CODE_128);
     }
 
-    private static void symbol(DemoPanel panel, String value, BarcodeFormat format, boolean withLogo) {
-        boolean qr = format == BarcodeFormat.QR_CODE;
+    private static void symbol(DemoPanel panel, String value, JobsBarcode.Format format) {
+        boolean qr = format != JobsBarcode.Format.CODE_128;
+        boolean withLogo = format == JobsBarcode.Format.QR_MARKED;
         try {
-            HashMap<EncodeHintType, Object> hints = new HashMap<>();
-            hints.put(EncodeHintType.MARGIN, qr ? 4 : 20);
-            if (qr) hints.put(EncodeHintType.ERROR_CORRECTION, withLogo ? ErrorCorrectionLevel.H : ErrorCorrectionLevel.M);
-            BitMatrix matrix = new MultiFormatWriter().encode(value, format, qr ? 360 : 520, qr ? 360 : 164, hints);
-            int width = matrix.getWidth();
-            int height = matrix.getHeight();
-            int[] pixels = new int[width * height];
-            for (int y = 0; y < height; y++) {
-                for (int x = 0; x < width; x++) pixels[y * width + x] = matrix.get(x, y) ? Color.BLACK : Color.WHITE;
-            }
-            Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-            bitmap.setPixels(pixels, 0, width, 0, 0, width, height);
-            if (withLogo) {
-                Canvas canvas = new Canvas(bitmap);
-                Paint brush = new Paint(Paint.ANTI_ALIAS_FLAG);
-                float center = width / 2f;
-                brush.setColor(Color.WHITE);
-                canvas.drawCircle(center, center, 32, brush);
-                brush.setColor(0xff1864bd);
-                canvas.drawCircle(center, center, 26, brush);
-                brush.setColor(Color.WHITE);
-                brush.setTextAlign(Paint.Align.CENTER);
-                brush.setTextSize(38);
-                canvas.drawText("J", center, center + 13, brush);
-            }
+            Bitmap bitmap = JobsBarcode.render(value, format);
             ImageView view = new ImageView(panel.activity);
             view.setImageBitmap(bitmap);
             view.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            view.setContentDescription("复制 " + value);
+            view.setContentDescription(panel.t("复制") + " " + value);
             view.setOnClickListener(ignored -> {
-                ClipboardManager clipboard = panel.activity.getSystemService(ClipboardManager.class);
-                if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("Demo", value));
-                Toast.makeText(panel.activity, "已复制", Toast.LENGTH_SHORT).show();
+                boolean copied = JobsClipboard.copy(panel.activity, "Demo", value);
+                Toast.makeText(panel.activity, panel.t(copied ? "复制成功" : "复制失败"), Toast.LENGTH_SHORT).show();
             });
             display(panel, view, qr ? 180 : 96);
             TextView title = panel.caption(withLogo ? "带中心标记的二维码" : qr ? value : "Code128 条形码");
@@ -542,66 +507,39 @@ final class ExtraLabs {
         }
     }
 
-    private static File makePdf(DemoPanel panel) throws Exception {
-        File file = File.createTempFile("jobs-demo-", ".pdf", panel.activity.getCacheDir());
-        PdfDocument document = new PdfDocument();
-        try (FileOutputStream output = new FileOutputStream(file)) {
-            Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            for (int index = 1; index <= 2; index++) {
-                PdfDocument.Page page = document.startPage(new PdfDocument.PageInfo.Builder(385, 520, index).create());
-                paint.setColor(Color.BLACK);
-                paint.setTextSize(23);
-                page.getCanvas().drawText("Jobs Android PDF Demo", 32, 66, paint);
-                paint.setTextSize(16);
-                page.getCanvas().drawText("Page " + index + " of 2", 32, 105, paint);
-                paint.setColor(0xff246ab0);
-                page.getCanvas().drawRect(32, 138, 320, 148, paint);
-                document.finishPage(page);
-            }
-            document.writeTo(output);
-            return file;
-        } catch (Exception error) {
-            file.delete();
-            throw error;
-        } finally {
-            document.close();
-        }
+    private static JobsPDF makePdf(DemoPanel panel) throws java.io.IOException {
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        return JobsPDF.create(panel.activity.getCacheDir(), 385, 520, 2, (canvas, index) -> {
+            paint.setColor(Color.BLACK);
+            paint.setTextSize(23);
+            canvas.drawText("Jobs Android PDF", 32, 66, paint);
+            paint.setTextSize(16);
+            canvas.drawText(panel.format("第 %d 页 / %d", index, 2), 32, 105, paint);
+            paint.setColor(0xff246ab0);
+            canvas.drawRect(32, 138, 320, 148, paint);
+        });
     }
 
     private static void document(DemoPanel panel) {
         TextView status = panel.caption("点击加载本地 PDF");
         ImageView preview = new ImageView(panel.activity);
-        preview.setContentDescription("PDF 预览");
+        preview.setContentDescription(panel.t("PDF 预览"));
         preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        PdfRenderer[] reader = {null};
+        JobsPDF[] reader = {null};
         int[] page = {0};
         panel.add(status);
         Runnable paint = () -> {
             if (reader[0] == null) return;
-            try (PdfRenderer.Page image = reader[0].openPage(page[0])) {
-                Bitmap bitmap = Bitmap.createBitmap(image.getWidth() * 2, image.getHeight() * 2, Bitmap.Config.ARGB_8888);
-                bitmap.eraseColor(Color.WHITE);
-                image.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
-                preview.setImageBitmap(bitmap);
-                status.setText("第 " + (page[0] + 1) + " 页 / " + reader[0].getPageCount());
-            }
+            preview.setImageBitmap(reader[0].render(page[0], 2));
+            status.setText(panel.format("第 %d 页 / %d", page[0] + 1, reader[0].getPageCount()));
         };
         panel.action("点我加载 PDF", () -> {
             if (reader[0] == null) {
                 try {
-                    File file = makePdf(panel);
-                    ParcelFileDescriptor descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
-                    try {
-                        reader[0] = new PdfRenderer(descriptor);
-                    } catch (Exception error) {
-                        descriptor.close();
-                        throw error;
-                    } finally {
-                        file.delete();
-                    }
+                    reader[0] = makePdf(panel);
                     display(panel, preview, 340);
                 } catch (Exception error) {
-                    status.setText("无法打开 PDF");
+                    status.setText(panel.t("无法打开 PDF"));
                     return;
                 }
             }

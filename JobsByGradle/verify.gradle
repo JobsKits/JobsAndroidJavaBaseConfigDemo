@@ -1,0 +1,75 @@
+// The host and native components must remain self-contained in each language.
+def kits = subprojects.findAll { it.projectDir.parentFile == file('JobsByGradle') }
+def usesJvmTests = { Project item -> item.file('src/test').isDirectory() }
+def nativeExtension = rootProject.name.contains('Kotlin') ? 'kt' : 'java'
+def foreignExtension = nativeExtension == 'kt' ? 'java' : 'kt'
+
+tasks.register('verifyJobsSources') {
+    group = 'verification'
+    description = 'Check module registration, language, source, tests and documentation.'
+    doLast {
+        def found = file('JobsByGradle').listFiles().findAll {
+            it.isDirectory() && it.name.startsWith('Jobs')
+        }.collect { it.name }.sort()
+        if (!found || found != kits.collect { it.projectDir.name }.sort()) {
+            throw new GradleException("Unexpected component inventory: $found")
+        }
+        def prefix = nativeExtension == 'kt' ? 'JobsKotlin' : 'JobsJava'
+        def example = file('JobsByGradle/Example/consumer')
+        if (!fileTree(new File(example, 'src')) { include "**/*.$foreignExtension" }.empty) {
+            throw new GradleException("Unexpected cross-language source in Example")
+        }
+        def exampleDependencies = new File(example, 'build.gradle').getText('UTF-8')
+        kits.each { item ->
+            if (item.name != item.projectDir.name || !item.name.startsWith(prefix) ||
+                    !exampleDependencies.contains("project('${item.path}')")) {
+                throw new GradleException("Check $prefix naming and Example dependency for ${item.path}")
+            }
+        }
+        subprojects.each { item ->
+            def other = item.fileTree('src') { include "**/*.$foreignExtension" }
+            if (!other.empty) throw new GradleException("Unexpected cross-language source: ${other.files}")
+        }
+        kits.each { item ->
+            def test = usesJvmTests(item) ? 'test' : 'androidTest'
+            ['main', test].each { sourceSet ->
+                if (item.fileTree("src/$sourceSet") { include "**/*.$nativeExtension" }.empty) {
+                    throw new GradleException("Missing $sourceSet sources in ${item.path}")
+                }
+            }
+            ['AGENTS.md','README.md','官网/index.html','官网/组件.json','官网/验证记录.json'].each { relative ->
+                if (!item.file(relative).isFile() || item.file(relative).length() == 0) {
+                    throw new GradleException("Missing ${item.path}/$relative")
+                }
+            }
+            def dependencies = item.configurations.implementation.allDependencies +
+                    item.configurations.api.allDependencies
+            dependencies.findAll { it instanceof ProjectDependency }.each { target ->
+                if (!kits.any { it.path == target.path }) {
+                    throw new GradleException("Library depends on host: ${item.path} -> ${target.path}")
+                }
+            }
+        }
+        logger.lifecycle("Checked ${kits.size()} components and all .$nativeExtension source sets.")
+    }
+}
+
+tasks.register('verifyJobsByGradle') {
+    group = 'verification'
+    description = 'Build all debug AARs, compile device tests, run JVM tests and lint the libraries and app.'
+    dependsOn 'verifyJobsSources', ':app:assembleDebug', ':app:assembleDebugAndroidTest', ':app:lintDebug'
+    kits.each { item ->
+        dependsOn "${item.path}:assembleDebug", "${item.path}:lintDebug"
+        dependsOn "${item.path}:" + (usesJvmTests(item) ? 'testDebugUnitTest' : 'assembleDebugAndroidTest')
+    }
+}
+
+tasks.register('verifyJobsOnDevice') {
+    group = 'verification'
+    description = 'Run home language and component instrumentation tests on the connected Android target.'
+    dependsOn 'verifyJobsSources', ':app:connectedDebugAndroidTest'
+    kits.findAll { !usesJvmTests(it) }.each { item ->
+        dependsOn "${item.path}:connectedDebugAndroidTest"
+    }
+}
+

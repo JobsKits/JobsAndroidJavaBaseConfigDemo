@@ -1,0 +1,44 @@
+<resources>
+    <string-array name="labels">
+        <item>Actualisé</item>
+        <item>Adresse locale</item>
+        <item>Adresse distante</item>
+        <item>Exemple hors ligne</item>
+        <item>Copier l’adresse</item>
+        <item>Copié</item>
+        <item>Échec de la copie</item>
+        <item>Aperçu PDF</item>
+        <item>Aperçu impossible</item>
+        <item>Vérifier la base</item>
+        <item>Touchez + pour choisir une icône de démonstration</item>
+        <item>Ajouter un média</item>
+        <item>Supprimer</item>
+        <item>Galerie</item>
+        <item>Appareil photo</item>
+        <item>Annuler</item>
+        <item>Démonstration uniquement. Ne saisissez pas de mot de passe réel.</item>
+        <item>Base ouverte</item>
+        <item>Ouverture impossible</item>
+        <item>Identifiant</item>
+        <item>Mot de passe</item>
+        <item>Confirmer le mot de passe</item>
+        <item>Mémoriser le mot de passe</item>
+        <item>Connexion</item>
+        <item>Créer un compte</item>
+        <item>Mot de passe oublié</item>
+        <item>Inscription</item>
+        <item>Retour à la connexion</item>
+        <item>Effacer</item>
+        <item>Afficher le mot de passe</item>
+        <item>Masquer le mot de passe</item>
+        <item>Les mots de passe diffèrent</item>
+        <item>Saisissez un identifiant valide</item>
+        <item>Saisissez un mot de passe valide</item>
+        <item>Photos de profil</item>
+        <item>Précédent</item>
+        <item>Suivant</item>
+        <item>Aucune photo</item>
+        <item>Activer le son</item>
+        <item>Couper le son</item>
+    </string-array>
+</resources>

@@ -1,0 +1,25 @@
+{
+  "name": "JobsJavaNetworking",
+  "group": "数据与网络",
+  "label": "请求与实时通信",
+  "desc": "封装有响应上限的 HTTPS 请求和可取消的 WebSocket 会话。网页演示只使用本地数据。",
+  "entry": "打开 JobsNetworkingListDemoVC.requestAPI 发送 HTTPS 请求，或进入 JobsWebSocketDemoVC 体验聊天。JobsNetworkingDemoVC 只展示离线分页。",
+  "limits": "同步请求放在工作线程。request 超限报错，preview 允许截断。网络权限、局域网确认和界面更新由宿主控制。",
+  "flow": [
+    "检查地址与方法",
+    "发送请求",
+    "限制响应字节",
+    "回传结果或取消"
+  ],
+  "example": "try (JobsNetworking client = new JobsNetworking()) {\n    JobsNetworking.Reply reply = client.request(url, \"GET\", null, null, 4096);\n    int status = reply.code;\n}",
+  "checks": "离线传输替身、响应上限、取消与 WebSocket 地址检查",
+  "miss": "未接真实外部服务，局域网权限及断网重连待验。",
+  "actions": [
+    "发送请求",
+    "超出上限",
+    "取消"
+  ],
+  "storage": "仅在内存中维护当前状态，组件不写业务数据库。",
+  "source": "demos/src/main/java/com/jobs/androidjava/demos/Sections/networking/NetworkLabs.java",
+  "language": "Java"
+}

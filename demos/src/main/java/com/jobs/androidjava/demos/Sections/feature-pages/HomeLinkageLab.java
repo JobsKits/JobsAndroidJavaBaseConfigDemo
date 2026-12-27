@@ -225,7 +225,7 @@ final class HomeLinkageLab {
         }
 
         private String menuTitle(int index) {
-            return t(MENU[index] + (rebate ? ".5" : ".1"));
+            return t(MENU[index]) + (rebate ? ".5" : ".1");
         }
 
         private void select(int index, boolean interactive) {

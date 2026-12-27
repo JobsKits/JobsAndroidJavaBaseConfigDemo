@@ -75,9 +75,9 @@ final class MobileDatabaseLab {
     }
 
     private void confirmReset() {
-        panel.ui.dialog().setTitle(panel.t("清空本账号") + " · " + account + "？")
-                .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(android.R.string.ok, (dialog, which) ->
+        panel.ui.dialog().setTitle(panel.format("清空账号 %s？", account))
+                .setNegativeButton(panel.t("取消"), null)
+                .setPositiveButton(panel.t("确定"), (dialog, which) ->
                         run("reset", "清空本账号", account, 0)).show();
     }
 
@@ -115,7 +115,7 @@ final class MobileDatabaseLab {
                 result.setText(error);
                 return;
             }
-            String timing = String.format(Locale.ROOT, "✓ %s · %.2f ms", panel.t(title), data.getDouble("elapsedMs"));
+            String timing = String.format(Locale.forLanguageTag(panel.locale), "✓ %s · %.2f ms", panel.t(title), data.getDouble("elapsedMs"));
             result.setText(timing);
             // 测速在独立库完成，保留当前账号的页码和消息。
             if (action.equals("bench")) return;

@@ -1,0 +1,25 @@
+{
+  "name": "JobsJavaClipboard",
+  "group": "系统 API",
+  "label": "系统剪贴板",
+  "desc": "仅在用户点击后读写文本。服务不可用或系统拒绝时返回空结果或失败状态。",
+  "entry": "从剪贴板示例输入文字，再选择复制或读取。",
+  "limits": "前台按需读取，不轮询。网页演示只读写页面变量，系统剪贴板保持不变。",
+  "flow": [
+    "用户点按",
+    "查询系统服务",
+    "读写首项文本",
+    "处理空数据或拒绝"
+  ],
+  "example": "boolean copied = JobsClipboard.copy(activity, \"Demo\", input.getText());\nCharSequence text = JobsClipboard.read(activity);",
+  "checks": "缺少系统服务时读写安全返回",
+  "miss": "未触碰用户剪贴板，跨应用读取策略待真机验证。",
+  "actions": [
+    "写入样例",
+    "读取",
+    "清空样例"
+  ],
+  "storage": "数据归系统剪贴板，组件不另存副本。",
+  "source": "demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/ToolLabs.java",
+  "language": "Java"
+}

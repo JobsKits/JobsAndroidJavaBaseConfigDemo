@@ -15,3 +15,6 @@ def api = platform.substring('platforms;android-'.length()).split(/\./)
 ext.androidCompileSdkMajor = api[0].toInteger()
 ext.androidCompileSdkMinor = api.length == 2 ? api[1].toInteger() : 0
 ext.androidBuildToolsVersion = buildTools.substring('build-tools;'.length())
+
+apply from: 'JobsByGradle/verify.gradle'
+apply from: 'Scripts/dependency-graph.gradle'

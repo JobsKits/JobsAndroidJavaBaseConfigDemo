@@ -9,6 +9,9 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import android.text.TextUtils;
 
 final class JobsRemoteKitsLab {
     static final String ID = "JobsRemoteKitsDemo";
@@ -28,6 +31,7 @@ final class JobsRemoteKitsLab {
         }
         // The exercise embeds the Wasm engine and needs neither a native bridge nor network access.
         WebView page = new WebView(panel.activity);
+        page.setBackgroundColor(panel.ui.surface);
         page.getSettings().setAllowFileAccess(false);
         page.getSettings().setAllowContentAccess(false);
         page.getSettings().setBlockNetworkLoads(true);
@@ -43,6 +47,19 @@ final class JobsRemoteKitsLab {
             page.stopLoading();
             page.destroy();
         });
-        page.loadDataWithBaseURL(null, html.toString(), "text/html", "UTF-8", null);
+        // Only fill HTML text and data attributes. The script and Wasm bytes stay unchanged.
+        Matcher slots = Pattern.compile("\\{\\{([^{}]+)\\}\\}").matcher(html);
+        StringBuffer localized = new StringBuffer();
+        while (slots.find()) {
+            String key = slots.group(1);
+            String value = switch (key) {
+                case "lang" -> panel.locale;
+                case "theme" -> ContainerLabs.webTheme(panel);
+                default -> panel.t(key);
+            };
+            slots.appendReplacement(localized, Matcher.quoteReplacement(TextUtils.htmlEncode(value)));
+        }
+        slots.appendTail(localized);
+        page.loadDataWithBaseURL(null, localized.toString(), "text/html", "UTF-8", null);
     }
 }

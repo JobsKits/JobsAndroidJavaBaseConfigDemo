@@ -1,0 +1,3 @@
+<resources>
+    <style name="JobsTheme" parent="JobsThemeNight" />
+</resources>

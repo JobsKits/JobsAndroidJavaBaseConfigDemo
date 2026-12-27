@@ -1,5 +1,6 @@
 package com.jobs.androidjava.demos;
 
+import com.jobs.clipboard.JobsClipboard;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -114,12 +115,14 @@ final class BusinessLabs {
         panel.add(email);
         panel.add(about);
         LocalDate[] birthday = {LocalDate.parse(records.getString("birthday", "2000-01-01"))};
-        TextView preview = panel.caption(birthday[0].toString());
+        var dateFormat = java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM)
+                .withLocale(Locale.forLanguageTag(panel.locale));
+        TextView preview = panel.caption(birthday[0].format(dateFormat));
         panel.add(preview);
-        panel.action("选择生日", () -> new android.app.DatePickerDialog(panel.activity, (picker, year, month, day) -> {
-            birthday[0] = LocalDate.of(year, month + 1, day);
-            preview.setText(birthday[0].toString());
-        }, birthday[0].getYear(), birthday[0].getMonthValue() - 1, birthday[0].getDayOfMonth()).show());
+        ToolLabs.datePicker(panel, "选择生日", () -> birthday[0], value -> {
+            birthday[0] = value;
+            preview.setText(birthday[0].format(dateFormat));
+        });
         TextView result = panel.caption("");
         panel.action("保存", () -> {
             String accountName = name.getText().toString().trim();
@@ -304,7 +307,8 @@ final class BusinessLabs {
     }
 
     private static JobsMessageAction quickAction(DemoPanel panel, String title) {
-        return new JobsMessageAction(panel.t(title)).byBackground(0xff255e96)
+        return new JobsMessageAction(panel.t(title)).byBackground(panel.ui.accent)
+                .byTint(panel.ui.onAccent)
                 .onTap(message -> {
                     switch (title) {
                         case "详情" -> panel.ui.dialog().setTitle(message.title()).setMessage(message.summary())
@@ -316,10 +320,7 @@ final class BusinessLabs {
                             if (!message.summary().contains("★ ")) message.bySummary("★ " + message.summary());
                         }
                         case "复制标题" -> {
-                            android.content.ClipboardManager clipboard =
-                                    panel.activity.getSystemService(android.content.ClipboardManager.class);
-                            if (clipboard != null) clipboard.setPrimaryClip(
-                                    android.content.ClipData.newPlainText(message.title(), message.title()));
+                            JobsClipboard.copy(panel.activity, message.title(), message.title());
                         }
                         default -> android.widget.Toast.makeText(panel.activity,
                                 message.summary(), android.widget.Toast.LENGTH_SHORT).show();
@@ -340,20 +341,22 @@ final class BusinessLabs {
             rows.removeAllViews();
             String keyword = query.getText().toString().trim().toLowerCase(Locale.ROOT);
             for (int index = 0; index < names.length; index += 1) {
-                String name = names[index];
-                String preview = previews[index];
-                if (records.getBoolean(name + ".hidden", false) || !name.toLowerCase(Locale.ROOT).contains(keyword)) continue;
-                boolean read = records.getBoolean(name + ".read", false);
+                String key = names[index];
+                String name = panel.t(key);
+                String preview = panel.t(previews[index]);
+                if (records.getBoolean(key + ".hidden", false)
+                        || (!name.toLowerCase(Locale.ROOT).contains(keyword) && !key.toLowerCase(Locale.ROOT).contains(keyword))) continue;
+                boolean read = records.getBoolean(key + ".read", false);
                 android.widget.Button row = panel.ui.button(name + (read ? "" : " · " + panel.t("未读")) + "\n" + preview, false, () -> {
-                    records.edit().putBoolean(name + ".read", true).apply();
+                    records.edit().putBoolean(key + ".read", true).apply();
                     output.setText(name + "\n" + preview);
-                    ((TextView) rows.findViewWithTag(name)).setText(name + "\n" + preview);
+                    ((TextView) rows.findViewWithTag(key)).setText(name + "\n" + preview);
                     panel.ui.dialog().setTitle(name).setMessage(preview).setPositiveButton(panel.t("关闭"), null).show();
                 });
-                row.setTag(name);
+                row.setTag(key);
                 row.setOnLongClickListener(view -> {
                     panel.ui.dialog().setTitle(name).setItems(new String[]{panel.t("隐藏"), panel.t("标为未读")}, (window, selected) -> {
-                        records.edit().putBoolean(name + (selected == 0 ? ".hidden" : ".read"), selected == 0).apply();
+                        records.edit().putBoolean(key + (selected == 0 ? ".hidden" : ".read"), selected == 0).apply();
                         row.setVisibility(selected == 0 ? View.GONE : View.VISIBLE);
                         if (selected != 0) row.setText(name + " · " + panel.t("未读") + "\n" + preview);
                     }).show();

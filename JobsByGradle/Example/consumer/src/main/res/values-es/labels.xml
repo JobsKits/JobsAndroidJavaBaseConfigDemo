@@ -1,0 +1,44 @@
+<resources>
+    <string-array name="labels">
+        <item>Actualizado</item>
+        <item>Dirección local</item>
+        <item>Dirección remota</item>
+        <item>Ejemplo sin conexión</item>
+        <item>Copiar dirección</item>
+        <item>Copiado</item>
+        <item>Error al copiar</item>
+        <item>Vista previa de PDF</item>
+        <item>Error de vista previa</item>
+        <item>Verificar base de datos</item>
+        <item>Pulsa + para elegir un icono de ejemplo</item>
+        <item>Añadir contenido</item>
+        <item>Eliminar</item>
+        <item>Galería</item>
+        <item>Cámara</item>
+        <item>Cancelar</item>
+        <item>Solo es un ejemplo. No escribas tu contraseña real.</item>
+        <item>Base de datos abierta</item>
+        <item>Error al abrir la base de datos</item>
+        <item>Usuario</item>
+        <item>Contraseña</item>
+        <item>Confirmar contraseña</item>
+        <item>Recordar contraseña</item>
+        <item>Iniciar sesión</item>
+        <item>Crear cuenta</item>
+        <item>Recuperar contraseña</item>
+        <item>Registrarse</item>
+        <item>Volver al inicio de sesión</item>
+        <item>Borrar</item>
+        <item>Mostrar contraseña</item>
+        <item>Ocultar contraseña</item>
+        <item>Las contraseñas no coinciden</item>
+        <item>Escribe un usuario válido</item>
+        <item>Escribe una contraseña válida</item>
+        <item>Fotos de perfil</item>
+        <item>Anterior</item>
+        <item>Siguiente</item>
+        <item>Sin foto de perfil</item>
+        <item>Activar sonido</item>
+        <item>Silenciar</item>
+    </string-array>
+</resources>

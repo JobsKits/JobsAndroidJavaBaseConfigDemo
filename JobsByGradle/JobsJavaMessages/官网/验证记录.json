@@ -1,0 +1,11 @@
+{
+  "module": "JobsJavaMessages",
+  "aar": "JobsJavaMessages-debug.aar",
+  "date": "2026-12-26",
+  "sha": "a1fa1132ab3040c3efefc9a3753ef1dc52190210c9730d1285ecdb642fdbd131",
+  "task": "connectedDebugAndroidTest",
+  "environment": "API 36 · arm64 模拟器",
+  "cases": [
+    "swipeConfigurationAndPinAreIndependent"
+  ]
+}

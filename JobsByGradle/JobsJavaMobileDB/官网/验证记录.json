@@ -1,0 +1,11 @@
+{
+  "module": "JobsJavaMobileDB",
+  "aar": "JobsJavaMobileDB-debug.aar",
+  "date": "2026-12-26",
+  "sha": "67c76c0e681c50ab098b2ee14ede2a9c26bec3b7aaa4fdb3489c79ae06406891",
+  "task": "connectedDebugAndroidTest",
+  "environment": "API 36 · arm64 模拟器",
+  "cases": [
+    "reopensAndAcknowledgesTheSameOfflineMessage"
+  ]
+}

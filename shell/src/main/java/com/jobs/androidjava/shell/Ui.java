@@ -16,6 +16,8 @@ import android.widget.TextView;
 
 public final class Ui extends ShellColors {
     public final Activity activity;
+    private final java.util.Set<AlertDialog> dialogs =
+            java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
 
     public Ui(Activity activity, boolean dark) {
         super(dark);
@@ -105,6 +107,19 @@ public final class Ui extends ShellColors {
 
     public AlertDialog.Builder dialog() {
         return new AlertDialog.Builder(activity,
-                dark ? android.R.style.Theme_Material_Dialog_Alert : android.R.style.Theme_Material_Light_Dialog_Alert);
+                dark ? android.R.style.Theme_Material_Dialog_Alert : android.R.style.Theme_Material_Light_Dialog_Alert) {
+            @Override public AlertDialog create() {
+                AlertDialog dialog = super.create();
+                dialogs.add(dialog);
+                return dialog;
+            }
+        };
+    }
+
+    public void dismissDialogs() {
+        for (AlertDialog dialog : dialogs) {
+            if (dialog.isShowing()) dialog.dismiss();
+        }
+        dialogs.clear();
     }
 }

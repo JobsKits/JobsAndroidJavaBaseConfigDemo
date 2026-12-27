@@ -91,9 +91,7 @@ public final class MomentsInteractions {
     public static PopupWindow showMenu(View anchor, int surface, int textColor, int lineColor,
                                        String like, String comment, Runnable onLike, Runnable onComment) {
         FrameLayout panel = new FrameLayout(anchor.getContext());
-        int width = dp(anchor, 207);
-        int height = dp(anchor, 44);
-        PopupWindow popup = new PopupWindow(panel, width, height, true);
+        PopupWindow popup = new PopupWindow(panel, -2, -2, true);
         popup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         popup.setOutsideTouchable(true);
         if (Build.VERSION.SDK_INT >= 29) popup.setTouchModal(false);
@@ -103,12 +101,23 @@ public final class MomentsInteractions {
         background.setColor(surface);
         background.setCornerRadius(dp(anchor, 8));
         row.setBackground(background);
-        panel.addView(row, new FrameLayout.LayoutParams(-1, dp(anchor, 36), Gravity.CENTER));
-        addAction(row, "♡  " + like, textColor, popup, onLike);
+        panel.addView(row, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
+        addAction(row, "♡", like, textColor, popup, onLike);
         View separator = new View(anchor.getContext());
         separator.setBackgroundColor(lineColor);
         row.addView(separator, new LinearLayout.LayoutParams(dp(anchor, 1), dp(anchor, 16)));
-        addAction(row, "▢  " + comment, textColor, popup, onComment);
+        addAction(row, "▢", comment, textColor, popup, onComment);
+        // 按实际译文和字号测量，窄屏下允许按钮换行。
+        int[] position = new int[2];
+        anchor.getLocationInWindow(position);
+        int available = Math.max(dp(anchor, 96), position[0] - dp(anchor, 12));
+        int free = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+        row.measure(free, free);
+        int width = Math.min(available, Math.max(dp(anchor, 207), row.getMeasuredWidth()));
+        row.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), free);
+        int height = row.getMeasuredHeight();
+        popup.setWidth(width);
+        popup.setHeight(height);
         ViewTreeObserver observer = anchor.getViewTreeObserver();
         ViewTreeObserver.OnScrollChangedListener close = popup::dismiss;
         observer.addOnScrollChangedListener(close);
@@ -119,9 +128,12 @@ public final class MomentsInteractions {
         return popup;
     }
 
-    private static void addAction(LinearLayout row, String title, int color, PopupWindow popup, Runnable action) {
+    private static void addAction(LinearLayout row, String icon, String title, int color, PopupWindow popup, Runnable action) {
         TextView button = new TextView(row.getContext());
-        button.setText(title);
+        button.setText(icon + "  " + title);
+        button.setContentDescription(title);
+        button.setMinHeight(dp(row, 48));
+        button.setPadding(dp(row, 6), dp(row, 4), dp(row, 6), dp(row, 4));
         button.setTextColor(color);
         button.setGravity(Gravity.CENTER);
         button.setFocusable(true);
@@ -129,7 +141,7 @@ public final class MomentsInteractions {
             popup.dismiss();
             action.run();
         });
-        row.addView(button, new LinearLayout.LayoutParams(0, -1, 1));
+        row.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
     }
 
     private static int dp(View view, int points) {

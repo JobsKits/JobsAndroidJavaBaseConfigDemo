@@ -1,0 +1,44 @@
+<resources>
+    <string-array name="labels">
+        <item>གསར་སྒྱུར་ཟིན།</item>
+        <item>ས་གནས་ཀྱི་ཁ་བྱང་།</item>
+        <item>རྒྱང་རིང་གི་ཁ་བྱང་།</item>
+        <item>དྲ་མེད་དཔེ་མཚོན།</item>
+        <item>ཁ་བྱང་འདྲ་བཤུས།</item>
+        <item>འདྲ་བཤུས་ཟིན།</item>
+        <item>འདྲ་བཤུས་མ་ཐུབ།</item>
+        <item>PDF སྔོན་ལྟ།</item>
+        <item>སྔོན་ལྟ་མ་ཐུབ།</item>
+        <item>གཞི་གྲངས་མཛོད་ཞིབ་བཤེར།</item>
+        <item>＋ ལ་མནན་ནས་དཔེ་རིས་འདེམས།</item>
+        <item>སྨྱན་གཟུགས་སྣོན།</item>
+        <item>སུབ།</item>
+        <item>པར་དེབ།</item>
+        <item>པར་ལེན།</item>
+        <item>ཕྱིར་འཐེན།</item>
+        <item>དཔེ་མཚོན་ཙམ་ཡིན། གསང་ཨང་ངོ་མ་མ་འཇུག</item>
+        <item>གཞི་གྲངས་མཛོད་ཁ་ཕྱེ་ཟིན།</item>
+        <item>གཞི་གྲངས་མཛོད་ཁ་ཕྱེ་མ་ཐུབ།</item>
+        <item>སྤྱོད་མཁན་གྱི་མིང་།</item>
+        <item>གསང་ཨང་།</item>
+        <item>གསང་ཨང་གཏན་འཁེལ།</item>
+        <item>གསང་ཨང་ངེས་པར་བྱ།</item>
+        <item>ཐོ་འཇུག</item>
+        <item>ཐོ་གསར་འགོད།</item>
+        <item>གསང་ཨང་སླར་གསོ།</item>
+        <item>ཐོ་འགོད།</item>
+        <item>ཐོ་འཇུག་ཏུ་ལོག</item>
+        <item>གཙང་སེལ།</item>
+        <item>གསང་ཨང་སྟོན།</item>
+        <item>གསང་ཨང་སྦེད།</item>
+        <item>གསང་ཨང་མི་མཐུན།</item>
+        <item>སྤྱོད་མཁན་མིང་ཡང་དག་འཇུག</item>
+        <item>གསང་ཨང་ཡང་དག་འཇུག</item>
+        <item>མགོ་པར་ལོ་རྒྱུས།</item>
+        <item>སྔ་མ།</item>
+        <item>རྗེས་མ།</item>
+        <item>མགོ་པར་མེད།</item>
+        <item>སྒྲ་ཕྱེ།</item>
+        <item>སྒྲ་སྒོ་རྒྱག</item>
+    </string-array>
+</resources>

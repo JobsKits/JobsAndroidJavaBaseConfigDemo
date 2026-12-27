@@ -1,0 +1,25 @@
+{
+  "name": "JobsJavaAuth",
+  "group": "界面基础",
+  "label": "登录与注册",
+  "desc": "同一张表单处理登录、注册和找回密码。校验输入后向宿主提交，宿主可以把错误返回到具体字段。",
+  "entry": "打开 JobsAppDoor，在三个模式间切换。",
+  "limits": "账号建议与认证结果由 Host 提供。切换模式清空密码，演示口令下限为 4 位，生产规则由业务方决定。",
+  "flow": [
+    "切换表单模式",
+    "校验输入",
+    "Host.submit",
+    "Feedback 返回结果"
+  ],
+  "example": "JobsAuthCard card = new JobsAuthCard(activity, style, 4, host);\ncard.setMode(JobsAuthCard.Mode.REGISTER);\ncard.setUsername(\"Jobs\");",
+  "checks": "三种模式的标题和切换期间不触发提交",
+  "miss": "未覆盖口令校验及登录成功回调。",
+  "actions": [
+    "登录",
+    "注册",
+    "找回密码"
+  ],
+  "storage": "组件不落库。宿主负责账号历史，示例密码只在内存中使用。",
+  "source": "demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java",
+  "language": "Java"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "JobsJavaMessages",
+  "group": "界面基础",
+  "label": "消息列表与侧滑",
+  "desc": "通过稳定标识配置标题、摘要、置顶和侧滑动作。支持自定义行、选择控件和删除确认。",
+  "entry": "进入「消息 → 进阶系统消息页面」，长按置顶，左滑选择操作。",
+  "limits": "不传动作时使用默认删除，空列表关闭侧滑。业务数据修改由宿主回调处理。",
+  "flow": [
+    "组装消息",
+    "绑定行与动作",
+    "侧滑或长按",
+    "宿主处理回调"
+  ],
+  "example": "JobsMessageItem item = new JobsMessageItem(\"42\", \"订单已发货\")\n        .bySummary(\"查看物流\")\n        .byPinned(true);",
+  "checks": "侧滑动作列表快照、空动作列表和回调置顶",
+  "miss": "未验证无障碍服务下的整组多选。",
+  "actions": [
+    "置顶",
+    "左滑",
+    "撤销"
+  ],
+  "storage": "示例选择与删除保留至模态关闭。持久化消息由宿主负责。",
+  "source": "demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java",
+  "language": "Java"
+}

@@ -3,24 +3,18 @@ package com.jobs.androidjava.demos;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import com.jobs.networking.JobsNetworking;
+
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 import java.util.concurrent.Callable;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -46,7 +40,7 @@ final class NetworkLabs {
 
     private final DemoPanel panel;
     private final ExecutorService workers = Executors.newFixedThreadPool(4);
-    private final Set<HttpURLConnection> connections = Collections.newSetFromMap(new ConcurrentHashMap<>());
+    private final JobsNetworking client = new JobsNetworking(8000, "JobsAndroidJava/1.0");
     private final TextView output;
     private final TextView state;
     private int generation;
@@ -59,6 +53,7 @@ final class NetworkLabs {
         panel.cleanup(() -> {
             cancel(false);
             workers.shutdownNow();
+            client.close();
         });
     }
 
@@ -78,7 +73,7 @@ final class NetworkLabs {
             EditText payload = panel.field("JSON 请求体", "{\"name\":\"Jobs\",\"client\":\"Android Java\"}");
             boolean hasBody = "POST".equals(method) || "PATCH".equals(method) || "PUT".equals(method);
             if (hasBody) panel.add(payload);
-            panel.action("发送 " + method, () -> {
+            panel.action(panel.format("发送 %s", method), () -> {
                 if ("CONNECT".equals(method)) {
                     output.setText(panel.t("CONNECT 用于代理建立隧道，普通 HTTPS 服务端请求无法使用。"));
                     state.setText(panel.t("无可用代理端点"));
@@ -136,51 +131,20 @@ final class NetworkLabs {
         generation += 1;
         if (active != null) active.cancel(true);
         active = null;
-        for (HttpURLConnection connection : connections) connection.disconnect();
+        client.cancelAll();
         if (announce) {
             state.setText(panel.t("请求已取消"));
             output.setText("");
         }
     }
 
-    private HttpURLConnection open(String method, String url) throws IOException {
-        if (Thread.currentThread().isInterrupted()) throw new IOException("请求已取消");
-        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
-        connection.setConnectTimeout(8000);
-        connection.setReadTimeout(8000);
-        connection.setInstanceFollowRedirects(false);
-        connection.setRequestMethod(method);
-        connection.setRequestProperty("User-Agent", "JobsAndroidJava/1.0");
-        connections.add(connection);
-        return connection;
-    }
-
     private String request(String method, String address, String body, String contentType) throws IOException {
-        HttpURLConnection connection = open(method, address);
-        try {
-            if (body != null) {
-                connection.setDoOutput(true);
-                connection.setRequestProperty("Content-Type", contentType == null ? "application/json; charset=utf-8" : contentType);
-                byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
-                connection.setFixedLengthStreamingMode(bytes.length);
-                try (java.io.OutputStream stream = connection.getOutputStream()) {
-                    stream.write(bytes);
-                }
-            }
-            int code = connection.getResponseCode();
-            String data = "";
-            if (!method.equals("HEAD")) {
-                InputStream response = code >= 400 ? connection.getErrorStream() : connection.getInputStream();
-                if (response != null) try (InputStream input = response) {
-                    data = read(input, 16384);
-                }
-            }
-            return method + " " + address + "\nHTTP " + code + " " + connection.getResponseMessage()
-                    + (data.isEmpty() ? "" : "\n\n" + data);
-        } finally {
-            connection.disconnect();
-            connections.remove(connection);
-        }
+        byte[] bytes = body == null ? null : body.getBytes(StandardCharsets.UTF_8);
+        String type = contentType == null ? "application/json; charset=utf-8" : contentType;
+        JobsNetworking.Reply reply = client.preview(address, method, bytes, type, 16384);
+        String data = new String(reply.body, StandardCharsets.UTF_8);
+        return method + " " + address + "\nHTTP " + reply.code + " " + reply.message
+                + (data.isEmpty() ? "" : "\n\n" + data);
     }
 
     private String parallel() throws Exception {
@@ -205,42 +169,24 @@ final class NetworkLabs {
     }
 
     private String download(String address) throws IOException {
-        HttpURLConnection connection = open("GET", address);
-        File temporary = null;
+        JobsNetworking.Reply reply;
         try {
-            int code = connection.getResponseCode();
-            if (code < 200 || code >= 300) throw new IOException("HTTP " + code);
-            temporary = File.createTempFile("jobs-download-", ".part", panel.activity.getCacheDir());
-            int bytes = 0;
-            try (InputStream input = connection.getInputStream(); FileOutputStream output = new FileOutputStream(temporary)) {
-                byte[] buffer = new byte[8192];
-                int count;
-                while ((count = input.read(buffer)) != -1) {
-                    if (Thread.currentThread().isInterrupted()) throw new IOException("请求已取消");
-                    bytes += count;
-                    if (bytes > 4 * 1024 * 1024) throw new IOException("下载超过 4 MB");
-                    output.write(buffer, 0, count);
-                }
-            }
+            reply = client.request(address, "GET", null, null, 4 * 1024 * 1024);
+        } catch (JobsNetworking.LimitExceeded error) {
+            throw new IOException(panel.t("下载超过 4 MB"), error);
+        }
+        if (reply.code < 200 || reply.code >= 300) throw new IOException("HTTP " + reply.code);
+        File temporary = File.createTempFile("jobs-download-", ".part", panel.activity.getCacheDir());
+        try {
+            Files.write(temporary.toPath(), reply.body);
+            if (Thread.currentThread().isInterrupted()) throw new IOException(panel.t("请求已取消"));
             File local = new File(panel.activity.getFilesDir(), "jobs-download.bin");
             Files.move(temporary.toPath(), local.toPath(), StandardCopyOption.REPLACE_EXISTING);
-            return "HTTP " + code + "\n" + panel.t("已保存至应用目录") + " · " + local.getName() + "\n" + bytes + " bytes";
+            return "HTTP " + reply.code + "\n" + panel.t("已保存至应用目录") + " · " + local.getName()
+                    + "\n" + reply.body.length + " B";
         } finally {
-            if (temporary != null) Files.deleteIfExists(temporary.toPath());
-            connection.disconnect();
-            connections.remove(connection);
+            Files.deleteIfExists(temporary.toPath());
         }
-    }
-
-    private static String read(InputStream input, int limit) throws IOException {
-        ByteArrayOutputStream output = new ByteArrayOutputStream();
-        byte[] buffer = new byte[2048];
-        int count;
-        while (output.size() < limit && (count = input.read(buffer, 0, Math.min(buffer.length, limit - output.size()))) != -1) {
-            if (Thread.currentThread().isInterrupted()) throw new IOException("请求已取消");
-            output.write(buffer, 0, count);
-        }
-        return new String(output.toByteArray(), StandardCharsets.UTF_8);
     }
 
     private static void fixture(DemoPanel panel) {
@@ -250,14 +196,19 @@ final class NetworkLabs {
         panel.add(panel.caption("本地模拟 · 仅使用界面输入，不发起网络请求。"));
         panel.add(contents);
         for (String method : methods) {
-            panel.action(method, () -> {
+            String label = switch (method) {
+                case "UPLOAD" -> panel.t("上传");
+                case "DOWNLOAD" -> panel.t("下载");
+                default -> method;
+            };
+            panel.action(label, () -> {
                 String body = contents.getText().toString();
                 boolean valid = true;
                 if ("POST".equals(method) || "PUT".equals(method) || "PATCH".equals(method)) {
                     try { new JSONObject(body); } catch (org.json.JSONException invalid) { valid = false; }
                 }
                 output.setText(panel.t("本地模拟") + " · " + (valid ? "HTTP 200" : "HTTP 400") + "\n"
-                        + method + "\n" + (valid ? body : panel.t("请求体须为 JSON 对象")));
+                        + label + "\n" + (valid ? body : panel.t("请求体须为 JSON 对象")));
             });
         }
         panel.action("模拟失败", () -> output.setText(panel.t("本地模拟") + " · HTTP 400\n" + panel.t("模拟服务端拒绝")));

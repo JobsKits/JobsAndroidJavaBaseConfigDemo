@@ -3,9 +3,6 @@ package com.jobs.androidjava.demos;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.content.res.ColorStateList;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -15,6 +12,8 @@ import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.SeekBar;
 import android.widget.TextView;
+
+import com.jobs.timer.JobsTimer;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -43,33 +42,8 @@ final class TimerLabs {
         }
     }
 
-    private static final class Stopwatch {
-        long accumulated;
-        long started = -1;
-
-        boolean running() { return started >= 0; }
-
-        long elapsed() {
-            return running() ? accumulated + SystemClock.elapsedRealtime() - started : accumulated;
-        }
-
-        void start() {
-            if (!running()) started = SystemClock.elapsedRealtime();
-        }
-
-        void pause() {
-            accumulated = elapsed();
-            started = -1;
-        }
-
-        void reset() {
-            accumulated = 0;
-            started = -1;
-        }
-    }
-
     private static void stopwatch(DemoPanel panel, boolean splits) {
-        Stopwatch watch = new Stopwatch();
+        JobsTimer.Stopwatch watch = new JobsTimer.Stopwatch();
         panel.add(panel.caption(splits ? "多段秒表 · 各分段取自单调时钟，暂停后可继续累计。" : "使用单调时钟记录历时，暂停和恢复不会产生累计误差。"));
         TextView elapsed = meter(panel, "00:00.00");
         TextView status = panel.caption("计时已停止");
@@ -115,44 +89,39 @@ final class TimerLabs {
         panel.add(status);
         ProgressBar progress = horizontalProgress(panel);
         if (layer) panel.add(progress);
-        Stopwatch watch = new Stopwatch();
-        int[] duration = {initial};
+        JobsTimer.Countdown timer = new JobsTimer.Countdown(initial * 1000L);
         Runnable update = () -> {
-            long left = Math.max(0, duration[0] * 1000L - watch.elapsed());
+            long left = timer.remaining();
             remaining.setText(((left + 999) / 1000) + " s");
-            if (layer) progress.setProgress((int) (100 - left * 100 / (duration[0] * 1000L)));
-            if (left == 0 && watch.running()) {
-                watch.pause();
-                status.setText(panel.t("倒计时结束"));
-            }
+            if (layer) progress.setProgress((int) (100 - left * 100 / timer.duration()));
+            if (left == 0) status.setText(panel.t("倒计时结束"));
         };
         tick(panel, 100, update);
         panel.action("开始倒计时", () -> {
             try {
                 int value = Integer.parseInt(seconds.getText().toString().trim());
                 if (value < 1 || value > 3600) throw new NumberFormatException();
-                duration[0] = value;
-                watch.reset();
-                watch.start();
+                timer.reset(value * 1000L);
+                timer.start();
                 status.setText(panel.t("倒计时中"));
                 update.run();
             } catch (NumberFormatException badInput) {
-                seconds.setError(panel.t("请输入 1–3600 秒。"));
+                seconds.setError(panel.t("请输入 1–3600 秒"));
             }
         });
         panel.action("暂停倒计时", () -> {
-            if (watch.running()) {
-                watch.pause();
+            if (timer.running()) {
+                timer.pause();
                 status.setText(panel.t("已暂停"));
             }
         });
         panel.action("继续计时", () -> {
-            if (watch.elapsed() >= duration[0] * 1000L) return;
-            watch.start();
+            if (timer.remaining() == 0) return;
+            timer.start();
             status.setText(panel.t("倒计时中"));
         });
         panel.action("重置", () -> {
-            watch.reset();
+            timer.reset();
             status.setText(panel.t("就绪"));
             update.run();
         });
@@ -162,7 +131,7 @@ final class TimerLabs {
         TextView output = meter(panel, "");
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.forLanguageTag(panel.locale));
         tick(panel, 250, () -> output.setText(LocalTime.now().format(formatter)));
-        panel.add(panel.caption("系统本地时间"));
+        panel.add(panel.caption("本地时间"));
     }
 
     private static void progress(DemoPanel panel, String route) {
@@ -182,7 +151,7 @@ final class TimerLabs {
         slider.setContentDescription(panel.t("拖动调整进度"));
         panel.add(slider);
         ProgressBar bar = progress;
-        Stopwatch watch = new Stopwatch();
+        JobsTimer.Stopwatch watch = new JobsTimer.Stopwatch();
         Runnable reset = () -> {
             watch.reset();
             slider.setProgress(0);
@@ -213,28 +182,27 @@ final class TimerLabs {
         TextView status = meter(panel, "0 / 5");
         TextView text = panel.caption("等待启动");
         panel.add(text);
-        Handler handler = new Handler(Looper.getMainLooper());
+        JobsTimer.Debouncer stepDelay = new JobsTimer.Debouncer(450);
         int[] step = {0};
         Runnable task = new Runnable() {
             @Override public void run() {
                 step[0] += 1;
                 status.setText(step[0] + " / 5");
-                if (step[0] < 5) handler.postDelayed(this, 450);
+                if (step[0] < 5) stepDelay.submit(this);
                 else text.setText(panel.t("分步任务全部完成"));
             }
         };
         panel.action("启动分步任务", () -> {
-            handler.removeCallbacks(task);
             step[0] = 0;
             status.setText("0 / 5");
             text.setText(panel.t("工作中"));
-            handler.postDelayed(task, 450);
+            stepDelay.submit(task);
         });
         panel.action("取消", () -> {
-            handler.removeCallbacks(task);
+            stepDelay.cancel();
             text.setText(panel.t("任务已取消"));
         });
-        panel.cleanup(() -> handler.removeCallbacks(task));
+        panel.cleanup(stepDelay::cancel);
     }
 
     private static void rotation(DemoPanel panel) {
@@ -293,7 +261,7 @@ final class TimerLabs {
     }
 
     private static void marquee(DemoPanel panel) {
-        EditText words = panel.field("跑马灯文字", "Jobs · Android · 跑马灯本地演示 · Demo 功能列表 · Swift UIKit 同源目录");
+        EditText words = panel.field("跑马灯文字", panel.t("Jobs · Android · 跑马灯本地演示 · Demo 功能列表 · Swift UIKit 同源目录"));
         panel.add(words);
         TextView line = panel.ui.text(words.getText(), 20, panel.ui.text);
         panel.ui.pad(line, 12, 16);
@@ -326,15 +294,9 @@ final class TimerLabs {
     }
 
     private static void tick(DemoPanel panel, long period, Runnable update) {
-        Handler handler = new Handler(Looper.getMainLooper());
-        Runnable ticker = new Runnable() {
-            @Override public void run() {
-                if (!panel.active()) return;
-                update.run();
-                handler.postDelayed(this, period);
-            }
-        };
-        ticker.run();
-        panel.cleanup(() -> handler.removeCallbacks(ticker));
+        JobsTimer.Task task = JobsTimer.tick(period, true, () -> {
+            if (panel.active()) update.run();
+        });
+        panel.cleanup(task::cancel);
     }
 }

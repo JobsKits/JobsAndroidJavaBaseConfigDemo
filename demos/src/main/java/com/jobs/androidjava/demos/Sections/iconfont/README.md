@@ -17,7 +17,7 @@
 | 远程图片与错误兜底 | `JobsIconfontDemoListVC.remoteImage` | 由本平台演示入口分派，支持状态以入口为准 |
 | 列表复用与防串图 | `JobsIconfontDemoListVC.reuse` | 由本平台演示入口分派，支持状态以入口为准 |
 | 缓存命中、清理与重载 | `JobsIconfontDemoListVC.cache` | 由本平台演示入口分派，支持状态以入口为准 |
-| Icon Font / Unicode / UIImage | `JobsIconfontDemoListVC.iconFont` | 由本平台演示入口分派，支持状态以入口为准 |
+| 图标字体 / Unicode / UIImage | `JobsIconfontDemoListVC.iconFont` | 由本平台演示入口分派，支持状态以入口为准 |
 | 阿里妈妈文字字体 | `JobsIconfontDemoListVC.textFont` | 由本平台演示入口分派，支持状态以入口为准 |
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

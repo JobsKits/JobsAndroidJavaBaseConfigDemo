@@ -1,0 +1,17 @@
+{
+  "module": "JobsJavaNetworking",
+  "aar": "JobsJavaNetworking-debug.aar",
+  "date": "2026-12-26",
+  "sha": "dc6bcdfe685b0a7c26f7793804a521a8dab00909218b05dd4fea16d45a15eebe",
+  "task": "testDebugUnitTest",
+  "environment": "JBR 25 · JUnit 4",
+  "cases": [
+    "acceptsSecureOrLocalEndpointsOnly",
+    "cancelledRequestCannotPublishResultAndClosedClientCannotReopen",
+    "headSkipsBodyAndErrorsUseErrorStream",
+    "postRoundTripsBytesAndClosesConnection",
+    "previewCanTruncateButDownloadsMustBeComplete",
+    "rejectsInvalidInputBeforeOpeningConnection",
+    "socketForwardsTextCloseAndCancellation"
+  ]
+}

@@ -1,4 +1,4 @@
-# JXSegmentedView Section
+# 分段导航 Section
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
@@ -8,7 +8,7 @@
 
 > 当前总行数：8（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-在功能实验室首页展开「JXSegmentedView」进入本组。以下入口与应用目录使用同一组 ID，跨组共用的实现通过源码链接定位。
+在功能实验室首页展开「分段导航」进入本组。以下入口与应用目录使用同一组 ID，跨组共用的实现通过源码链接定位。
 
 ## 一、<span id="details">示例与源码</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

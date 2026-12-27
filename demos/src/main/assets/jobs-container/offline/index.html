@@ -1,20 +1,28 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="{{lang}}" style="{{theme}}">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; style-src 'unsafe-inline'">
-<title>PWA 离线页</title>
+<title>{{PWA 离线页}}</title>
 <style>
-:root { color-scheme: light dark; font: 16px/1.5 system-ui,sans-serif; }
-body { margin: 14px; }
+body { margin: 14px; font: 16px/1.5 system-ui,sans-serif; }
 output { white-space: pre-wrap; }
 </style>
-<h2>PWA 离线页</h2>
-<output aria-live="polite">应用内置文本 · Jobs Android Java 容器</output>
+<h2>{{PWA 离线页}}</h2>
+<output aria-live="polite" data-failed="{{操作失败}}" data-absent="{{未注册}}" data-cache="{{缓存}}"
+        data-ready="{{Service Worker 已就绪}}" data-pending="{{正在注册 Service Worker}}" data-stopped="{{已停止}}"
+        data-hit="{{已缓存}}" data-miss="{{未缓存}}" data-local="{{本地提供器}}"
+        data-note="{{Jobs Android Java 容器离线示例}}">{{应用内置文本 · Jobs Android Java 容器}}</output>
 <script>
   const out = document.querySelector('output');
+  const labels = out.dataset;
+  const fallback = out.textContent;
   const cacheName = 'jobs-java-container-offline-v1';
-  function fail(error) { out.textContent = '操作失败 · ' + error.message + '\n应用内置文本 · Jobs Android Java 容器'; }
+  function fail(error) {
+    console.error(error);
+    const detail = /^HTTP \d{3}$/.test(error.message) ? ' · ' + error.message : '';
+    out.textContent = labels.failed + detail + '\n' + fallback;
+  }
   async function installOffline() {
     try {
       const registration = await navigator.serviceWorker.register('worker.js', { scope: './' });
@@ -27,14 +35,21 @@ output { white-space: pre-wrap; }
     try {
       const registration = await navigator.serviceWorker.getRegistration();
       const cache = await caches.match('note.txt', { cacheName });
-      out.textContent = 'Service Worker · ' + (registration?.active?.state ?? '未注册') + '\n缓存 · ' + (cache ? '已缓存' : '未缓存');
+      const state = registration?.active?.state;
+      let status = 'Service Worker · ' + labels.absent;
+      if (state === 'activated') status = labels.ready;
+      else if (state === 'redundant') status = 'Service Worker · ' + labels.stopped;
+      else if (registration) status = labels.pending;
+      out.textContent = status + '\n' + labels.cache + ' · ' + (cache ? labels.hit : labels.miss);
     } catch (error) { fail(error); }
   }
   async function readNote() {
     try {
       const response = await fetch('note.txt', { cache: 'no-store' });
       if (!response.ok) throw Error('HTTP ' + response.status);
-      out.textContent = (navigator.serviceWorker.controller ? 'Service Worker · ' : '本地提供器 · ') + await response.text();
+      const note = (await response.text()).trim();
+      const provider = navigator.serviceWorker.controller ? 'Service Worker' : labels.local;
+      out.textContent = provider + ' · ' + (note === 'Jobs Android Java 容器离线示例' ? labels.note : note);
     } catch (error) { fail(error); }
   }
   async function resetOffline() {

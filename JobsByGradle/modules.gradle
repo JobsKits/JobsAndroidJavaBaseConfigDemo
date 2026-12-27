@@ -1,0 +1,20 @@
+// The explicit list keeps new directories from silently becoming dependencies.
+[
+    'JobsJavaUI',
+    'JobsJavaAuth',
+    'JobsJavaAvatar',
+    'JobsJavaRefresh',
+    'JobsJavaPhotoSource',
+    'JobsJavaMessages',
+    'JobsJavaMediaGrid',
+    'JobsJavaMobileDB',
+    'JobsJavaBarcode',
+    'JobsJavaTimer',
+    'JobsJavaNetworking',
+    'JobsJavaClipboard',
+    'JobsJavaPDF'
+].each { name ->
+    def path = ':' + name
+    include path
+    project(path).projectDir = new File(settingsDir, "JobsByGradle/$name")
+}

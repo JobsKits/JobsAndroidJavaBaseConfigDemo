@@ -81,6 +81,7 @@ public final class MainActivity extends Activity {
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         preferences = new Preferences(this);
+        setTheme(preferences.dark() ? R.style.JobsThemeNight : R.style.JobsThemeDay);
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
         if (Build.VERSION.SDK_INT >= 29) getWindow().setNavigationBarContrastEnforced(false);
         pages.add(HOME);
@@ -88,8 +89,9 @@ public final class MainActivity extends Activity {
             catalog = new Catalog(this);
         } catch (Exception failure) {
             Ui errorUi = new Ui(this, preferences.dark());
-            TextView message = errorUi.text("无法读取内置目录\n" + failure.getMessage(), 16, errorUi.text);
+            TextView message = errorUi.text(Catalog.loadError(this, preferences.locale()) + "\n" + failure.getMessage(), 16, errorUi.text);
             errorUi.pad(message, 24, 36);
+            message.setBackgroundColor(errorUi.bg);
             setContentView(message);
             return;
         }
@@ -124,9 +126,19 @@ public final class MainActivity extends Activity {
 
     @Override public void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
+        refreshAppearance();
+    }
+
+    private void refreshAppearance() {
+        // The external picker still owns a callback into the current panel.
+        if (pendingResult != null) return;
         if (catalog != null && (!locale.equals(preferences.locale()) || ui.dark != preferences.dark())) {
+            boolean wasOpen = drawer != null;
+            ThemeViewState state = ThemeViewState.capture(windowRoot);
             stashHomeScroll();
-            render();
+            render(currentDemo == null ? null : currentDemo.retainForRebuild());
+            state.restore(windowRoot);
+            if (wasOpen) showDrawer();
         }
     }
 
@@ -177,9 +189,11 @@ public final class MainActivity extends Activity {
         java.util.function.Consumer<Intent> callback = pendingResult;
         pendingResult = null;
         if (callback != null) callback.accept(result == RESULT_OK ? data : null);
+        refreshAppearance();
     }
 
     @Override protected void onDestroy() {
+        pendingResult = null;
         closeContent();
         handler.removeCallbacksAndMessages(null);
         super.onDestroy();
@@ -190,6 +204,7 @@ public final class MainActivity extends Activity {
     }
 
     private void closeContent() {
+        if (ui != null) ui.dismissDialogs();
         currentDemo = null;
         if (cleanup == null) return;
         cleanup.run();
@@ -209,7 +224,7 @@ public final class MainActivity extends Activity {
         render();
     }
 
-    private void open(String id) {
+    void open(String id) {
         Catalog.Entry entry = catalog.find(id);
         if (entry == null) return;
         if (pages.get(pages.size() - 1).equals(SEARCH)) preferences.remember("queries", query.trim(), 20);
@@ -229,9 +244,16 @@ public final class MainActivity extends Activity {
     }
 
     private void render() {
+        render(null);
+    }
+
+    private void render(DemoPanel.ThemeState retained) {
         if (navigationMenu != null) navigationMenu.dismiss();
         closeContent();
-        ui = new Ui(this, preferences.dark());
+        boolean dark = preferences.dark();
+        if (ui != null && ui.dark != dark) setTheme(dark ? R.style.JobsThemeNight : R.style.JobsThemeDay);
+        ui = new Ui(this, dark);
+        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(ui.bg));
         locale = preferences.locale();
         drawer = null;
         scroll = null;
@@ -260,7 +282,7 @@ public final class MainActivity extends Activity {
             case PINNED -> savedList("已置顶", "pins");
             case CLOCK -> clocks();
             case REORDER -> reorder();
-            default -> demo(catalog.find(current));
+            default -> demo(catalog.find(current), retained);
         }
     }
 
@@ -396,7 +418,7 @@ public final class MainActivity extends Activity {
         if (homeRendered && preferences.showClock()) {
             FrameLayout directory = new FrameLayout(this);
             directory.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
-            new CatalogFloatingClock(directory, clockPosition, t("当前时间"), Locale.forLanguageTag(locale),
+            new CatalogFloatingClock(directory, clockPosition, t("当前时间"), Locale.forLanguageTag(locale), ui,
                     () -> go(CLOCK), () -> preferences.showClock(false));
             layout.addView(directory, new LinearLayout.LayoutParams(-1, 0, 1));
         } else layout.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -464,7 +486,8 @@ public final class MainActivity extends Activity {
         nameSize.setMarginStart(ui.dp(8));
         main.addView(name, nameSize);
         copy.addView(main, new LinearLayout.LayoutParams(-1, -2));
-        TextView state = ui.text(entries.size() + " Demo · " + t(pinned ? "已置顶" : open ? "已展开" : "点击展开"), 13, ui.muted);
+        String count = t("示例数：%d").replace("%d", Integer.toString(entries.size()));
+        TextView state = ui.text(count + " · " + t(pinned ? "已置顶" : open ? "已展开" : "点击展开"), 13, ui.muted);
         state.setPadding(ui.dp(30), ui.dp(4), 0, 0);
         copy.addView(state);
         header.addView(copy, new LinearLayout.LayoutParams(0, -2, 1));
@@ -683,7 +706,7 @@ public final class MainActivity extends Activity {
         if (count == 0) heading(body, t("暂无记录"));
     }
 
-    private void demo(Catalog.Entry entry) {
+    private void demo(Catalog.Entry entry, DemoPanel.ThemeState retained) {
         if (entry == null) {
             toolbar(t("功能实验室"), false, false);
             heading(body(), t("暂无数据"));
@@ -701,12 +724,16 @@ public final class MainActivity extends Activity {
             }
             addSpaced(body, null, stage);
         }
-        DemoPanel panel = new DemoPanel(this, stage, ui, locale, catalog::label, this::open, this::launchDemoActivity);
+        DemoPanel panel = new DemoPanel(this, stage, ui, locale, catalog::label, this::open, this::launchDemoActivity, retained);
         currentDemo = panel;
         cleanup = panel::close;
         if (!DemoRegistry.render(panel, entry.id)) {
             panel.add(panel.caption(t("此 Demo 待移植")));
-            if (!entry.source.isEmpty()) panel.add(panel.caption(entry.source));
+            if (!entry.source.isEmpty()) {
+                panel.action("源文件路径", () -> ui.dialog().setTitle(t("源文件路径"))
+                        .setMessage(entry.source)
+                        .setPositiveButton(t("关闭"), null).show());
+            }
         }
     }
 
@@ -853,11 +880,17 @@ public final class MainActivity extends Activity {
 
     private void showDrawer() {
         if (drawer != null) return;
-        drawer = new FrameLayout(this);
+        LinearLayout menu = ui.column();
+        // During a theme rebuild the new window root has not been laid out yet.
+        drawer = new FrameLayout(this) {
+            @Override protected void onMeasure(int widthSpec, int heightSpec) {
+                menu.getLayoutParams().width = MeasureSpec.getSize(widthSpec) / 2;
+                super.onMeasure(widthSpec, heightSpec);
+            }
+        };
         drawer.setBackgroundColor(0x55000000);
         drawer.setContentDescription(t("关闭侧滑菜单"));
         drawer.setOnClickListener(view -> onBackPressed());
-        LinearLayout menu = ui.column();
         menu.setBackgroundColor(ui.surface);
         menu.setClickable(true);
         LinearLayout header = ui.column();
@@ -889,10 +922,12 @@ public final class MainActivity extends Activity {
         drawerRow(menu, t("最近浏览"), R.drawable.jobs_nav_recent, () -> go(RECENT));
         drawerRow(menu, t("设置"), R.drawable.jobs_nav_setting, () -> go(SETTINGS));
         int width = (windowRoot.getWidth() - windowRoot.getPaddingLeft() - windowRoot.getPaddingRight()) / 2;
-        drawer.addView(menu, new FrameLayout.LayoutParams(width, -1, Gravity.START));
+        drawer.addView(menu, new FrameLayout.LayoutParams(0, -1, Gravity.START));
         windowRoot.addView(drawer, new FrameLayout.LayoutParams(-1, -1));
-        menu.setTranslationX(-width);
-        menu.animate().translationX(0).setDuration(210).start();
+        if (width > 0) {
+            menu.setTranslationX(-width);
+            menu.animate().translationX(0).setDuration(210).start();
+        }
     }
 
     private void drawerRow(LinearLayout menu, String title, int iconResource, Runnable action) {
@@ -920,17 +955,24 @@ public final class MainActivity extends Activity {
         LinearLayout body = body();
         List<String> zones = java.util.stream.Stream.of(ZoneId.systemDefault().getId(), "Asia/Shanghai",
                 "Asia/Tokyo", "Europe/Paris", "America/New_York").distinct().collect(java.util.stream.Collectors.toList());
+        var names = android.icu.text.TimeZoneNames.getInstance(Locale.forLanguageTag(locale));
+        List<String> cities = new ArrayList<>();
         List<TextView> rows = new ArrayList<>();
         for (String zone : zones) {
-            TextView label = item(zone, "", "", null);
+            String name = names.getExemplarLocationName(zone);
+            String city = name == null ? zone : name;
+            cities.add(city);
+            TextView label = item(city, "", "", null);
             rows.add(label);
             addSpaced(body, null, label);
         }
         DateTimeFormatter format = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.forLanguageTag(locale));
         Runnable tick = new Runnable() {
             @Override public void run() {
-                for (int i = 0; i < zones.size(); i++) rows.get(i).setText(
-                        zones.get(i) + "\n" + LocalDateTime.now(ZoneId.of(zones.get(i))).format(format));
+                for (int i = 0; i < zones.size(); i++) {
+                    String time = LocalDateTime.now(ZoneId.of(zones.get(i))).format(format);
+                    rows.get(i).setText(getString(R.string.world_clock_entry, cities.get(i), time));
+                }
                 handler.postDelayed(this, 1000);
             }
         };

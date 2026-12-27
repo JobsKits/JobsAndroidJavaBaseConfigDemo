@@ -1,0 +1,11 @@
+{
+  "module": "JobsJavaAvatar",
+  "aar": "JobsJavaAvatar-debug.aar",
+  "date": "2026-12-26",
+  "sha": "7cc26da9d4b35a8c5ceec8d54cdb39c2e13e3cc30eaaefceca9e40e6ccb8e240",
+  "task": "connectedDebugAndroidTest",
+  "environment": "API 36 · arm64 模拟器",
+  "cases": [
+    "videoSuspendsAutomaticPaging"
+  ]
+}

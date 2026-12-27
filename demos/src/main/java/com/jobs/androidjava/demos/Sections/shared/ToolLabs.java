@@ -1,9 +1,8 @@
 package com.jobs.androidjava.demos;
 
+import com.jobs.clipboard.JobsClipboard;
 import android.app.DatePickerDialog;
 import android.content.ActivityNotFoundException;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -33,6 +32,8 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.Locale;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 import java.util.zip.DataFormatException;
 import java.util.zip.Deflater;
 import java.util.zip.Inflater;
@@ -63,7 +64,7 @@ final class ToolLabs {
     }
 
     private static void archive(DemoPanel panel) {
-        EditText plain = panel.field("待压缩字符串", "这是一个需要压缩的字符串");
+        EditText plain = panel.field("待压缩字符串", panel.t("这是一个需要压缩的字符串"));
         EditText encoded = panel.field("Base64 归档", "");
         TextView output = panel.text("");
         panel.add(panel.caption("JobsZlib1 · UTF-8 / DEFLATE / Base64"));
@@ -81,7 +82,7 @@ final class ToolLabs {
                     byte[] chunk = new byte[4096];
                     while (!compression.finished()) archive.write(chunk, 0, compression.deflate(chunk));
                     encoded.setText(Base64.encodeToString(archive.toByteArray(), Base64.NO_WRAP));
-                    output.setText(panel.t("已生成归档") + "\n" + bytes.length + " → " + archive.size() + " bytes");
+                    output.setText(panel.t("已生成归档") + "\n" + bytes.length + " → " + archive.size() + " B");
                 } finally {
                     compression.end();
                 }
@@ -105,11 +106,11 @@ final class ToolLabs {
                     byte[] chunk = new byte[4096];
                     while (!decompressor.finished()) {
                         int size = decompressor.inflate(chunk);
-                        if (size == 0 && !decompressor.finished()) throw new DataFormatException("压缩数据不完整");
+                        if (size == 0 && !decompressor.finished()) throw new DataFormatException(panel.t("压缩数据不完整"));
                         if (decoded.size() + size > MAX_ARCHIVE) throw new IOException(panel.t("解压结果超出示例大小上限"));
                         decoded.write(chunk, 0, size);
                     }
-                    if (decompressor.getRemaining() != 0) throw new DataFormatException("压缩数据尾部无效");
+                    if (decompressor.getRemaining() != 0) throw new DataFormatException(panel.t("压缩数据尾部无效"));
                     output.setText(StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(decoded.toByteArray())).toString());
                 } finally {
                     decompressor.end();
@@ -122,18 +123,16 @@ final class ToolLabs {
     }
 
     private static void clipboard(DemoPanel panel) {
-        ClipboardManager clipboard = (ClipboardManager) panel.activity.getSystemService(Context.CLIPBOARD_SERVICE);
-        EditText value = panel.field("复制内容", "财神到，四季发财！！！！");
+        EditText value = panel.field("复制内容", panel.t("财神到，四季发财！！！！"));
         TextView result = panel.text("");
         panel.add(value);
         panel.action("复制", () -> {
-            clipboard.setPrimaryClip(ClipData.newPlainText("Jobs Android Demo", value.getText()));
-            result.setText(panel.t("复制成功"));
+            boolean copied = JobsClipboard.copy(panel.activity, "Jobs Android Demo", value.getText());
+            result.setText(panel.t(copied ? "复制成功" : "复制失败"));
         });
         panel.action("读取剪贴板", () -> {
-            ClipData data = clipboard.getPrimaryClip();
-            result.setText(data != null && data.getItemCount() > 0
-                    ? data.getItemAt(0).coerceToText(panel.activity) : panel.t("剪贴板为空"));
+            CharSequence data = JobsClipboard.read(panel.activity);
+            result.setText(data != null ? data : panel.t("剪贴板为空"));
         });
         panel.add(result);
     }
@@ -168,8 +167,8 @@ final class ToolLabs {
             try {
                 JSONObject source = new JSONObject(input.getText().toString());
                 JSONObject result = new JSONObject();
-                String name = source.optString("name", "匿名");
-                result.put("name", "null".equals(name) ? "匿名" : name);
+                String name = source.optString("name", panel.t("匿名"));
+                result.put("name", "null".equals(name) ? panel.t("匿名") : name);
                 result.put("age", source.optInt("age", 0));
                 Object vip = source.opt("isVIP");
                 result.put("isVIP", Boolean.TRUE.equals(vip) || "true".equalsIgnoreCase(String.valueOf(vip)) || "1".equals(String.valueOf(vip)));
@@ -258,7 +257,7 @@ final class ToolLabs {
                         options.inJustDecodeBounds = false;
                         try (InputStream image = panel.activity.getContentResolver().openInputStream(uri)) {
                             Bitmap bitmap = BitmapFactory.decodeStream(image, null, options);
-                            if (bitmap == null) throw new IOException("无法解析图片");
+                            if (bitmap == null) throw new IOException(panel.t("无法解析图片"));
                             preview.setImageBitmap(bitmap);
                             output.setText(bitmap.getWidth() + " × " + bitmap.getHeight());
                         }
@@ -318,27 +317,46 @@ final class ToolLabs {
     private static void date(DemoPanel panel, boolean lunar) {
         LocalDate[] selected = {LocalDate.now()};
         DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy-MM-dd · EEEE", Locale.forLanguageTag(panel.locale));
-        TextView output = panel.text(dateValue(selected[0], format, lunar));
+        TextView output = panel.text(dateValue(panel, selected[0], format, lunar));
         panel.add(output);
-        panel.action("选择年月日", () -> new DatePickerDialog(panel.activity,
-                panel.ui.dark ? android.R.style.Theme_Material_Dialog_Alert : android.R.style.Theme_Material_Light_Dialog_Alert,
-                (picker, year, month, day) -> {
-                    selected[0] = LocalDate.of(year, month + 1, day);
-                    output.setText(dateValue(selected[0], format, lunar));
-                }, selected[0].getYear(), selected[0].getMonthValue() - 1, selected[0].getDayOfMonth()).show());
+        datePicker(panel, "选择年月日", () -> selected[0], value -> {
+            selected[0] = value;
+            output.setText(dateValue(panel, value, format, lunar));
+        });
     }
 
-    private static String dateValue(LocalDate value, DateTimeFormatter format, boolean lunar) {
+    static void datePicker(DemoPanel panel, String title, Supplier<LocalDate> initial, Consumer<LocalDate> select) {
+        DatePickerDialog[] active = {null};
+        panel.cleanup(() -> {
+            if (active[0] != null) active[0].dismiss();
+        });
+        panel.action(title, () -> {
+            if (active[0] != null && active[0].isShowing()) return;
+            LocalDate date = initial.get();
+            int theme = panel.ui.dark ? android.R.style.Theme_Material_Dialog_Alert
+                    : android.R.style.Theme_Material_Light_Dialog_Alert;
+            DatePickerDialog dialog = new DatePickerDialog(panel.activity, theme,
+                    (picker, year, month, day) -> select.accept(LocalDate.of(year, month + 1, day)),
+                    date.getYear(), date.getMonthValue() - 1, date.getDayOfMonth());
+            active[0] = dialog;
+            dialog.setOnDismissListener(closed -> {
+                if (active[0] == closed) active[0] = null;
+            });
+            dialog.show();
+        });
+    }
+
+    private static String dateValue(DemoPanel panel, LocalDate value, DateTimeFormatter format, boolean lunar) {
         String civil = value.format(format);
         if (!lunar) return civil;
         android.icu.util.ChineseCalendar calendar = new android.icu.util.ChineseCalendar();
         calendar.setTimeInMillis(value.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli());
-        return civil + "\n农历 " + (calendar.get(android.icu.util.Calendar.MONTH) + 1) + " 月 "
-                + calendar.get(android.icu.util.Calendar.DAY_OF_MONTH) + " 日";
+        return civil + "\n" + panel.t("农历") + " " + (calendar.get(android.icu.util.Calendar.MONTH) + 1)
+                + " / " + calendar.get(android.icu.util.Calendar.DAY_OF_MONTH);
     }
 
     private static void identity(DemoPanel panel) {
-        EditText value = panel.field("18 位校验示例", "");
+        EditText value = panel.field("18 位身份证号码", "");
         value.setSingleLine(true);
         value.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(18)});
         panel.add(panel.caption("只在当前设备执行居民身份证格式和末位校验。"));

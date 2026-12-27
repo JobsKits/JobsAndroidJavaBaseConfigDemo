@@ -1,5 +1,6 @@
 package com.jobs.androidjava.demos;
 
+import com.jobs.clipboard.JobsClipboard;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.pm.ActivityInfo;
@@ -133,12 +134,14 @@ final class ParityLabs {
 
     private static void labels(DemoPanel panel, String id) {
         String example = switch (id) {
-            case "JobsBulletTextDemoVC" -> "• 先打开 Demo 目录\n• 选择要体验的控件\n• 返回继续浏览";
-            case "RichTextDemoVC" -> "<b>Jobs Demo</b><br><i>同一目录</i> · <u>原生样式</u>";
-            case "JobsMarkdownDocumentsDemoVC" -> "# Jobs Demo\n**Swift UIKit** · Android Java\n- 点击预览";
-            default -> "Jobs Demo · Android 原生文本 · Swift UIKit 目录";
+            case "JobsBulletTextDemoVC" -> "• " + panel.t("先打开演示目录")
+                    + "\n• " + panel.t("选择要体验的控件") + "\n• " + panel.t("返回继续浏览");
+            case "RichTextDemoVC" -> "<b>Jobs Demo</b><br><i>" + panel.t("同一目录")
+                    + "</i> · <u>" + panel.t("原生样式") + "</u>";
+            case "JobsMarkdownDocumentsDemoVC" -> "# Jobs Demo\n**Swift UIKit** · Android Java\n- " + panel.t("预览");
+            default -> "Jobs Demo · Android " + panel.t("原生文字控件") + " · Swift UIKit";
         };
-        EditText value = panel.field("文本内容", example);
+        EditText value = panel.field("输入文本", example);
         value.setMinLines(id.equals("JobsBulletTextDemoVC") || id.equals("JobsMarkdownDocumentsDemoVC") ? 3 : 1);
         panel.add(value);
         TextView preview = panel.ui.text(example, 20, panel.ui.text);
@@ -159,16 +162,14 @@ final class ParityLabs {
         };
         panel.action("更新预览", apply);
         if (id.equals("JobsInteractiveLabelDemoVC")) {
-            preview.setOnClickListener(view -> {
-                PopupMenu menu = new PopupMenu(panel.activity, preview);
-                menu.getMenu().add(panel.t("复制"));
-                menu.setOnMenuItemClickListener(item -> {
-                    android.content.ClipboardManager clipboard = (android.content.ClipboardManager) panel.activity.getSystemService(Context.CLIPBOARD_SERVICE);
-                    clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Jobs", preview.getText()));
-                    return true;
-                });
-                menu.show();
+            PopupMenu menu = new PopupMenu(panel.activity, preview);
+            panel.cleanup(menu::dismiss);
+            menu.getMenu().add(panel.t("复制"));
+            menu.setOnMenuItemClickListener(item -> {
+                JobsClipboard.copy(panel.activity, "Jobs", preview.getText());
+                return true;
             });
+            preview.setOnClickListener(view -> menu.show());
             preview.setClickable(true);
         }
         if (id.equals("UILabelScrollingDemoVC") || id.equals("JobsLabelBehaviorDemoVC")) {
@@ -234,7 +235,8 @@ final class ParityLabs {
     }
 
     private static void textLayout(DemoPanel panel) {
-        EditText input = panel.field("输入文本", "Jobs Android Java · 粗体 / 斜体\n对齐、段落与换行预览。");
+        EditText input = panel.field("输入文本", "Jobs Android Java · " + panel.t("粗体") + " / "
+                + panel.t("斜体") + "\n" + panel.t("对齐、段落与换行预览。"));
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         input.setMinLines(3);
         panel.add(input);
@@ -304,9 +306,10 @@ final class ParityLabs {
     private static void secureScreen(DemoPanel panel) {
         Window window = panel.activity.getWindow();
         int flag = WindowManager.LayoutParams.FLAG_SECURE;
-        boolean initial = (window.getAttributes().flags & flag) != 0;
-        boolean[] secure = {initial};
-        TextView output = panel.caption(initial ? "已启用截图保护" : "截图保护关闭");
+        boolean enabled = (window.getAttributes().flags & flag) != 0;
+        if (panel.themeState.initialSecure == null) panel.themeState.initialSecure = enabled;
+        boolean[] secure = {enabled};
+        TextView output = panel.caption(enabled ? "已启用截图保护" : "截图保护关闭");
         panel.action("切换截图保护", () -> {
             secure[0] = !secure[0];
             if (secure[0]) window.addFlags(flag);
@@ -314,6 +317,10 @@ final class ParityLabs {
             output.setText(panel.t(secure[0] ? "已启用截图保护" : "截图保护关闭"));
         });
         panel.add(output);
-        panel.cleanup(() -> { if (!initial) window.clearFlags(flag); else window.addFlags(flag); });
+        panel.cleanup(() -> {
+            if (panel.isRebuilding()) return;
+            if (panel.themeState.initialSecure) window.addFlags(flag);
+            else window.clearFlags(flag);
+        });
     }
 }

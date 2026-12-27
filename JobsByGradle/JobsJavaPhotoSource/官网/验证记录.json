@@ -1,0 +1,12 @@
+{
+  "module": "JobsJavaPhotoSource",
+  "aar": "JobsJavaPhotoSource-debug.aar",
+  "date": "2026-12-26",
+  "sha": "40d83dd6ade9e6ff3a10dd7d606a48617ff5141115cbcc08e63889e55d6be176",
+  "task": "connectedDebugAndroidTest",
+  "environment": "API 36 · arm64 模拟器",
+  "cases": [
+    "finishedHostDoesNotOpenOrInvokeActions",
+    "replacingPageClosesSheetWithoutSelectingSource"
+  ]
+}

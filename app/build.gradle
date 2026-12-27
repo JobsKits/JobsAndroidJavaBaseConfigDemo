@@ -15,6 +15,7 @@ android {
         minSdk = 26
         applicationId = 'com.jobs.androidjava'
         targetSdk = rootProject.ext.androidCompileSdkMajor
+        testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
         versionCode = 1
         versionName = '1.0.0'
     }
@@ -28,6 +29,8 @@ android {
 dependencies {
     implementation project(':shell')
     implementation project(':demos')
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'androidx.test:runner:1.7.0'
 }
 
 def catalogFile = project(':shell').file('src/main/assets/catalog.json')
@@ -39,7 +42,7 @@ def launchImages = ['jobs_logo.png', 'jobs_splash.jpg'].collect { name ->
 }
 
 def mobileDatabaseLibs = ['arm64-v8a', 'armeabi-v7a', 'x86_64'].collect { abi ->
-    project(':jobsmobiledb').file("src/main/jniLibs/$abi/libjmdb_jni.so")
+    project(':JobsJavaMobileDB').file("src/main/jniLibs/$abi/libjmdb_jni.so")
 }
 
 def verifyDemoInputs = tasks.register('verifyDemoInputs') {
@@ -61,17 +64,62 @@ def verifyDemoInputs = tasks.register('verifyDemoInputs') {
         if (!groups.find { it.id == 'database' }?.children?.any { it.id == 'JobsMobileDBDemo' }) {
             throw new GradleException('JobsMobileDBDemo must be in the database section.')
         }
-        def firstLevel = groups.collectMany { it.children }
-        def all = groups + firstLevel + firstLevel.collectMany { it.children ?: [] }
+        def all = []
+        def collectNodes
+        collectNodes = { nodes ->
+            nodes.each { node ->
+                all << node
+                if (node.children) collectNodes(node.children)
+            }
+        }
+        collectNodes(groups)
         def ids = all.collect { it.id }
         if (ids.any { !it } || ids.toSet().size() != ids.size() || all.any { !it.title }) {
             throw new GradleException('Demo routes require unique IDs and non-empty titles.')
         }
-        translations.each { dictionary ->
-            if (!(parser.parse(dictionary, 'UTF-8') instanceof Map)) {
-                throw new GradleException("Invalid translation object: $dictionary")
+        def titles = parser.parse(translations[0], 'UTF-8')
+        def labels = parser.parse(translations[1], 'UTF-8')
+        def languages = ['zh-Hans', 'zh-Hant', 'bo', 'en', 'ja', 'fr', 'es', 'de', 'ru', 'ko', 'tl']
+        def missing = []
+        def uiKeys = labels.values().findAll { it instanceof Map }.collectMany { it.keySet() }.toSet()
+        def argumentsOf = { text -> (text =~ /%\d*[sd@]/).findAll() }
+        languages.each { language ->
+            def names = titles[language]
+            def ui = labels[language]
+            if (!(names instanceof Map) || !(ui instanceof Map)) {
+                throw new GradleException("Missing language dictionary: $language")
+            }
+            def needsTranslation = { value ->
+                !(value instanceof String) || !value.trim() ||
+                        (!(language in ['zh-Hans', 'zh-Hant', 'ja']) && value =~ /[\u3400-\u9fff]/)
+            }
+            // Section names can also come from English or an original SDK name.
+            groups.each { group ->
+                if (needsTranslation(names[group.title])) missing << "$language/$group.id/group ($group.title)"
+            }
+            if (language != 'zh-Hans') {
+                all.each { node ->
+                    ['title', 'subtitle', 'navigationTitle', 'section'].each { field ->
+                        def key = node[field]
+                        if (key && (key =~ /[\u3400-\u9fff]/)) {
+                            def value = field == 'title' ? names[key] : (ui[key] ?: names[key])
+                            if (needsTranslation(value)) missing << "$language/${node.id}/$field ($key)"
+                        }
+                    }
+                }
+            }
+            // Include keys added to any locale, not just an arbitrary sample of buttons.
+            uiKeys.each { key ->
+                def value = ui[key]
+                if (needsTranslation(value) || argumentsOf(value) != argumentsOf(key)) {
+                    missing << "$language/ui ($key)"
+                }
             }
         }
+        if (missing) {
+            throw new GradleException("Missing or untranslated Demo text: " + missing.join(', '))
+        }
+        logger.lifecycle("Checked ${languages.size()} languages for ${all.size()} catalog nodes and ${uiKeys.size()} UI strings.")
         logger.lifecycle("Demo inputs verified: ${groups.size()} groups, ${all.size() - groups.size()} routes.")
     }
 }

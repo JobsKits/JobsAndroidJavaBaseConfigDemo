@@ -1,0 +1,25 @@
+{
+  "name": "JobsJavaRefresh",
+  "group": "界面基础",
+  "label": "四向边缘刷新",
+  "desc": "给现有滚动视图加入起点和末尾两种加载手势。横向、纵向分别控制，支持系统和双球指示器。",
+  "entry": "从 JobsSwiftRefresher 切换动画插件，分别拖动横向卡片和纵向列表。",
+  "limits": "重复刷新在结束前被忽略。成功、失败或取消时都要调用 finishRefresh。",
+  "flow": [
+    "到达滚动边缘",
+    "触发加载回调",
+    "阻止重复进入",
+    "结束并移除指示器"
+  ],
+  "example": "JobsEdgeRefreshLayout edge = new JobsEdgeRefreshLayout(scroll, style, false, onRefresh);\nedge.refresh(true);\n// 在加载回调完成后\nedge.finishRefresh();",
+  "checks": "重复触发、状态恢复与指示器切换",
+  "miss": "未在实体设备验证快速连续边缘手势。",
+  "actions": [
+    "下拉刷新",
+    "上拉加载",
+    "加载失败"
+  ],
+  "storage": "仅在内存中维护当前状态，组件不写业务数据库。",
+  "source": "demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/ControlLabs.java",
+  "language": "Java"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "JobsJavaMobileDB",
+  "group": "数据与网络",
+  "label": "离线消息数据库",
+  "desc": "在应用私有目录演练写入、重开、重复确认和回滚。自定义数据库接口按租约管理异步请求。",
+  "entry": "进入「数据库 → JobsMobileDB」，用模拟账号写入数据后重开并确认。",
+  "limits": "在工作线程使用独立测试目录。自定义业务初始化后先等 ready，再 call，最后 closeAsync。取消不代表事务回滚，按原操作标识核对。",
+  "flow": [
+    "写入待发消息",
+    "重开数据库",
+    "按操作标识确认",
+    "验证回执幂等"
+  ],
+  "example": "JSONObject reply = Demo.execute(directory, \"A\", \"seed\", 0);\nif (!reply.getBoolean(\"verified\")) throw new IllegalStateException(\"seed\");",
+  "checks": "实际 JNI 写入、发送、重开、确认及非法路径",
+  "miss": "仅在 arm64 模拟器运行，另两种 ABI 未运行。",
+  "actions": [
+    "离线发送",
+    "重开",
+    "重复确认"
+  ],
+  "storage": "JobsJavaMobileDB 封装 JobsMobileDB 0.1.0-dev，SQLite 3.53.0。数据保存在应用私有目录，账号隔离。内核版本依据原随包验证记录，非系统 SQLite。",
+  "source": "demos/src/main/java/com/jobs/androidjava/demos/Sections/database/MobileDatabaseLab.java",
+  "language": "Java"
+}

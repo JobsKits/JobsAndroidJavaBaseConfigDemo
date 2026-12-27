@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-page="JobsJavaTimer">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JobsJavaTimer</title><meta name="description" content="从单调时钟计算经过时间，提供秒表、倒计时、防抖、节流和可取消的周期任务。">
+<script>let mode='auto';try{const value=localStorage.getItem('jobs.gradle.theme');if(['dark','light'].includes(value))mode=value}catch{}document.documentElement.dataset.theme=mode</script>
+<link rel="stylesheet" href="../../官网/Site.css">
+<script defer src="../../官网/Three.js"></script>
+<script defer src="../../官网/Scene.js"></script>
+<script defer src="../../官网/Mermaid.js"></script>
+<script defer src="../../官网/Site.js"></script>
+<script defer src="../../官网/LanguageData.js"></script>
+<script defer src="../../官网/Language.js"></script>
+</head>
+<body id="top"><header><div class="wrap bar"><a class="brand" href="../../官网/index.html"><i></i>JobsJavaTimer</a>
+<nav><a href="#env">适用环境</a><a href="#use">接入示例</a><a href="#flow">架构与流程</a><a href="#storage">数据库与版本</a><a href="#quality">工程评分</a></nav>
+<select id="theme" aria-label="主题"><option value="auto">跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select></div></header>
+<main class="wrap"><div class="hero"><div><a class="back" href="../../官网/index.html">← Android Java/JobsByGradle</a>
+<h1>JobsJavaTimer</h1><h3>计时与防抖</h3><p>从单调时钟计算经过时间，提供秒表、倒计时、防抖、节流和可取消的周期任务。</p><p class="small">打开验证码倒计时，开始 7 秒计时后离开页面。</p>
+<a href="https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/blob/main/demos/src/main/java/com/jobs/androidjava/demos/Sections/timers/TimerLabs.java" class="source" target="_blank" rel="noopener noreferrer">查看 Java 调用<span aria-hidden="true"> ↗</span></a></div>
+<div class="interactive"><div class="stage"><canvas aria-label="计时与防抖交互演示"></canvas></div>
+<div class="actions"><button>开始</button><button>暂停</button><button>重置</button></div><output aria-live="polite"></output><small>网页演示 · 不调用设备服务</small></div></div>
+<section id="env"><h2>适用环境</h2><div class="stats"><div><b>26</b>最低 API</div><div><b>37.2</b>编译平台</div><div><b>17</b>JVM</div><div><b>0</b>直接依赖</div></div>
+<p>最低 API 26，编译平台 37.2，Build Tools 37.0.0，JVM 17。验证使用 AGP 9.5.3、Gradle 9.8.2、JDK 25。</p><div class="deps">无额外 Gradle 运行依赖。</div></section>
+<section id="use"><h2>接入示例</h2><p>复制 JobsJavaTimer 到宿主 JobsByGradle 目录，在根构建脚本声明同版本 com.android.library，保留 Google 与 Maven Central。示例参数由实际页面提供。</p><div class="code"><details open><summary>Gradle</summary><pre><code>// settings.gradle
+include ':JobsJavaTimer'
+project(':JobsJavaTimer').projectDir = file('JobsByGradle/JobsJavaTimer')
+
+// app/build.gradle
+dependencies {
+    implementation project(':JobsJavaTimer')
+}</code></pre></details><button class="copy">复制</button></div><div class="code"><details open><summary>Java</summary><pre><code>JobsTimer.Countdown timer = new JobsTimer.Countdown(7000L);
+timer.start();
+long remaining = timer.remaining();</code></pre></details><button class="copy">复制</button></div><p>参数以毫秒计，周期必须为正。主线程调度，宿主离页取消任务。保留各自示例的时长配置。</p></section>
+<section id="flow"><h2>架构与流程</h2><h3>模块依赖</h3><div class="graph"><div class="tools"><button aria-label="放大">＋</button><button aria-label="缩小">−</button><button>复位</button></div><div class="viewport"><div class="mermaid">flowchart LR
+    A[&quot;Java 宿主&quot;] --&gt; B[&quot;JobsJavaTimer&quot;]
+    B --&gt; C[&quot;Android SDK&quot;]</div></div></div><div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart LR
+    A[&quot;Java 宿主&quot;] --&gt; B[&quot;JobsJavaTimer&quot;]
+    B --&gt; C[&quot;Android SDK&quot;]</code></pre></details><button class="copy">复制</button></div><h3>调用顺序</h3><div class="graph"><div class="tools"><button aria-label="放大">＋</button><button aria-label="缩小">−</button><button>复位</button></div><div class="viewport"><div class="mermaid">flowchart TD
+    P0[&quot;开始或恢复&quot;] --&gt; P1[&quot;读取单调时钟&quot;] --&gt; P2[&quot;更新剩余时间&quot;] --&gt; P3[&quot;取消或到期&quot;]</div></div></div><div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart TD
+    P0[&quot;开始或恢复&quot;] --&gt; P1[&quot;读取单调时钟&quot;] --&gt; P2[&quot;更新剩余时间&quot;] --&gt; P3[&quot;取消或到期&quot;]</code></pre></details><button class="copy">复制</button></div></section>
+<section id="storage"><h2>数据库与版本</h2><p>仅在内存中维护当前状态，组件不写业务数据库。 <span>官网仅在浏览器本地保存主题和语言。</span></p></section>
+<section id="quality"><h2>工程评分</h2><strong class="score">87<small> / 100</small></strong><p>工程自评。库构建 30/30，已生成 JobsJavaTimer-debug.aar。宿主接入 25/25，主工程及最小宿主完成构建。计时和取消 27/30，已验证暂停恢复、节流边界、防抖替换与取消。运行环境 5/15，已覆盖JBR 25 · JUnit 4。</p><mark><span>使用可控时钟测试，未实测深度休眠和负载抖动。</span> <span>尚未进行真机验证。</span></mark>
+<p><span>2026-12-26 · </span><span>JBR 25 · JUnit 4</span><span> · 6 项通过。暂停恢复、节流边界、防抖替换与取消。</span></p><ul class="tests"><li>countdownResumesClampsAndResets</li><li>debounceReplacesPendingActionAndCancels</li><li>rejectsInvalidDuration</li><li>stopwatchExcludesPausedTimeAndIgnoresRepeatedStart</li><li>throttleAcceptsBoundary</li><li>tickCanBeCancelledFromItsOwnCallback</li></ul><div class="code"><details open><summary>复验命令</summary><pre><code>./gradlew :JobsJavaTimer:assembleDebug :JobsJavaTimer:testDebugUnitTest</code></pre></details><button class="copy">复制</button></div></section></main>
+<footer id="end"><div class="wrap">Android Java/JobsByGradle · <a href="https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/tree/main/JobsByGradle" class="" target="_blank" rel="noopener noreferrer">查看源码<span aria-hidden="true"> ↗</span></a> · Three.js r180 · Mermaid 11.17.2</div></footer>
+<aside aria-label="页首与页尾"><button aria-label="回到页首">↑</button><button aria-label="去页尾">↓</button></aside>
+</body></html>

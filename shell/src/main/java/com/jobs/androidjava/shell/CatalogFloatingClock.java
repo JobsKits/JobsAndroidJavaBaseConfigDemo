@@ -28,7 +28,7 @@ public final class CatalogFloatingClock extends TextView {
     private boolean dragging;
     private boolean tracking;
 
-    public CatalogFloatingClock(FrameLayout host, Position position, String label, Locale locale,
+    public CatalogFloatingClock(FrameLayout host, Position position, String label, Locale locale, ShellColors colors,
                                 Runnable open, Runnable hide) {
         super(host.getContext());
         this.host = host;
@@ -36,10 +36,10 @@ public final class CatalogFloatingClock extends TextView {
         inset = dp(8);
         touchSlop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
         GradientDrawable plate = new GradientDrawable();
-        plate.setColor(0xff1565c0);
+        plate.setColor(colors.accent);
         plate.setCornerRadius(dp(10));
         setBackground(plate);
-        setTextColor(0xffffffff);
+        setTextColor(colors.onAccent);
         setTextSize(17);
         setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         setGravity(Gravity.CENTER);

@@ -1,0 +1,14 @@
+<resources>
+    <style name="ExampleTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/surface</item>
+    </style>
+    <color name="surface">#fafbfc</color>
+    <color name="ink">#182030</color>
+    <color name="muted">#455366</color>
+    <color name="outline">#abb6c4</color>
+    <color name="accent">#155bb7</color>
+    <color name="on_accent">#ffffff</color>
+    <color name="danger">#ac2334</color>
+</resources>

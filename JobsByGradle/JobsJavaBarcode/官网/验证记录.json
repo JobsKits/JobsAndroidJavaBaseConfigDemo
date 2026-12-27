@@ -1,0 +1,14 @@
+{
+  "module": "JobsJavaBarcode",
+  "aar": "JobsJavaBarcode-debug.aar",
+  "date": "2026-12-26",
+  "sha": "e5087d307fd5df696832431433ce83af42c55b62cc66a7c9a3f3bcb23fa89529",
+  "task": "testDebugUnitTest",
+  "environment": "JBR 25 · JUnit 4",
+  "cases": [
+    "code128RoundTrips",
+    "markedQrToleratesCoveredCenter",
+    "qrRoundTripsUtf8",
+    "rejectsInvalidValues"
+  ]
+}

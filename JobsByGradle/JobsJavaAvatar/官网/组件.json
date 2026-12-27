@@ -1,0 +1,25 @@
+{
+  "name": "JobsJavaAvatar",
+  "group": "媒体",
+  "label": "头像历史轮播",
+  "desc": "组合图片、视频和照片来源面板。下拉展开历史，有视频时停止自动翻页，离开页面时停止播放。",
+  "entry": "打开「下拉头像为轮播图」，展开后左右滑动，点头像选择来源。",
+  "limits": "默认折叠、视频静音，纯图片多项时允许轮播。将页面活动状态传给 setActive。",
+  "flow": [
+    "提供媒体列表",
+    "折叠或展开",
+    "选择照片或播放视频",
+    "离页停止"
+  ],
+  "example": "JobsAvatarHistoryView avatar = new JobsAvatarHistoryView(activity, style);\navatar.setMedia(items);\navatar.setActive(true);",
+  "checks": "初始折叠、自动翻页开关和含视频时禁用自动翻页",
+  "miss": "未验证实体设备解码及相机返回。",
+  "actions": [
+    "展开头像",
+    "切到视频",
+    "收起"
+  ],
+  "storage": "媒体由宿主提供，选择状态不跨进程保存。",
+  "source": "demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java",
+  "language": "Java"
+}

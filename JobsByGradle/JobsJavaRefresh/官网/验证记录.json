@@ -1,0 +1,12 @@
+{
+  "module": "JobsJavaRefresh",
+  "aar": "JobsJavaRefresh-debug.aar",
+  "date": "2026-12-26",
+  "sha": "f4703c441013b6fe662a5a61971bca89a608e9347020f6e10478bd0ddd24ecd8",
+  "task": "connectedDebugAndroidTest",
+  "environment": "API 36 · arm64 模拟器",
+  "cases": [
+    "ignoresDuplicateRefreshUntilComplete",
+    "switchesAnimationWithoutRecreatingList"
+  ]
+}

@@ -30,9 +30,15 @@ final class MediaGridLab {
         new MediaGridLab(panel).show(id.equals("media-grid-moments"));
     }
 
+    static final class State {
+        final List<File> drafts = new ArrayList<>();
+        List<JobsMediaItem> items;
+        boolean editing;
+    }
+
     private final DemoPanel panel;
     private final JobsMediaGrid grid;
-    private final List<File> drafts = new ArrayList<>();
+    private final State state;
     private List<JobsMediaItem> items;
     private Switch editing;
     private boolean liked;
@@ -40,14 +46,24 @@ final class MediaGridLab {
 
     private MediaGridLab(DemoPanel panel) {
         this.panel = panel;
-        this.grid = new JobsMediaGrid(panel.activity);
+        if (panel.themeState.mediaGrid == null) panel.themeState.mediaGrid = new State();
+        state = panel.themeState.mediaGrid;
+        this.grid = new JobsMediaGrid(panel.activity, panel::t);
         grid.style(panel.ui.surface, panel.ui.text, panel.ui.border, panel.t("添加媒体"), panel.t("拖动到此处进行删除"));
         items = java.util.Arrays.asList(
                 media(R.drawable.jobs_avatar_first, "照片", false),
                 media(R.raw.welcome_video, "开屏视频", true),
                 media(R.raw.jobs_grid_animated, "动图", false),
                 media(R.drawable.jobs_avatar_second, "照片", false));
-        panel.cleanup(() -> drafts.forEach(File::delete));
+        if (state.items != null) {
+            // Refresh localized labels without changing the user's selection or order.
+            List<JobsMediaItem> restored = new ArrayList<>();
+            for (JobsMediaItem item : state.items) {
+                restored.add(items.stream().filter(sample -> sample.id.equals(item.id)).findFirst()
+                        .orElseGet(() -> JobsMediaItem.local(item.source, panel.t(item.video ? "视频" : "照片"), item.video)));
+            }
+            items = restored;
+        }
     }
 
     private JobsMediaItem media(int resource, String label, boolean video) {
@@ -63,7 +79,16 @@ final class MediaGridLab {
         editing = new Switch(panel.activity);
         editing.setText(panel.t("编辑模式"));
         editing.setTextColor(panel.ui.text);
+        editing.setChecked(state.editing);
         editing.setOnCheckedChangeListener((button, checked) -> renderGrid());
+        panel.cleanup(() -> {
+            if (panel.isRebuilding()) {
+                state.items = items;
+                state.editing = editing.isChecked();
+            } else {
+                state.drafts.forEach(File::delete);
+            }
+        });
         panel.add(editing);
         panel.add(grid);
         renderGrid();
@@ -112,7 +137,7 @@ final class MediaGridLab {
             Bitmap image = (Bitmap) data.getExtras().get("data");
             try {
                 File file = File.createTempFile("grid-camera-", ".jpg", panel.activity.getCacheDir());
-                drafts.add(file);
+                state.drafts.add(file);
                 try (FileOutputStream output = new FileOutputStream(file)) {
                     image.compress(Bitmap.CompressFormat.JPEG, 90, output);
                 }
@@ -125,7 +150,7 @@ final class MediaGridLab {
     }
 
     private void showMoments() {
-        panel.add(panel.ui.heading("林  林晴", 17));
+        panel.add(panel.ui.heading(panel.t("林  林晴"), 17));
         String content = panel.t("周末见了很久没见的朋友。吃过饭沿着河边散步，看见街灯倒映在水面上。我们拍了几张照片，也录了一段视频。临别的时候聊起了以前没能一起去的地方，约好了等下一次有空再去走走。");
         TextView body = panel.text(content);
         panel.add(body);
@@ -158,7 +183,7 @@ final class MediaGridLab {
         more.setOnClickListener(v -> {
             if (popup != null) popup.dismiss();
             popup = MomentsInteractions.showMenu(more, panel.ui.surface, panel.ui.text, panel.ui.border,
-                    panel.t(liked ? "取消" : "点赞"), panel.t("评论"), () -> {
+                    panel.t(liked ? "取消点赞" : "点赞"), panel.t("评论"), () -> {
                         liked = !liked;
                         more.setText(liked ? "♥ 1  ⋯" : "⋯");
                     }, () -> {

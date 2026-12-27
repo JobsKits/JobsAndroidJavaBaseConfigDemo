@@ -1,0 +1,11 @@
+{
+  "module": "JobsJavaPDF",
+  "aar": "JobsJavaPDF-debug.aar",
+  "date": "2026-12-26",
+  "sha": "d292182cb9182792636774f51f312e20dec8adb204c315e9be5bbbac6db0f671",
+  "task": "connectedDebugAndroidTest",
+  "environment": "API 36 · arm64 模拟器",
+  "cases": [
+    "rendersBothPagesRejectsInvalidIndex"
+  ]
+}

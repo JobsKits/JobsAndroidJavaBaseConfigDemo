@@ -1,0 +1,16 @@
+{
+  "module": "JobsJavaTimer",
+  "aar": "JobsJavaTimer-debug.aar",
+  "date": "2026-12-26",
+  "sha": "0829b52469cdd936a4f4c4eec54b9a10e024a757b847bfa76c191ae835924bba",
+  "task": "testDebugUnitTest",
+  "environment": "JBR 25 · JUnit 4",
+  "cases": [
+    "countdownResumesClampsAndResets",
+    "debounceReplacesPendingActionAndCancels",
+    "rejectsInvalidDuration",
+    "stopwatchExcludesPausedTimeAndIgnoresRepeatedStart",
+    "throttleAcceptsBoundary",
+    "tickCanBeCancelledFromItsOwnCallback"
+  ]
+}

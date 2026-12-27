@@ -1,0 +1,25 @@
+{
+  "name": "JobsJavaTimer",
+  "group": "计时器",
+  "label": "计时与防抖",
+  "desc": "从单调时钟计算经过时间，提供秒表、倒计时、防抖、节流和可取消的周期任务。",
+  "entry": "打开验证码倒计时，开始 7 秒计时后离开页面。",
+  "limits": "参数以毫秒计，周期必须为正。主线程调度，宿主离页取消任务。保留各自示例的时长配置。",
+  "flow": [
+    "开始或恢复",
+    "读取单调时钟",
+    "更新剩余时间",
+    "取消或到期"
+  ],
+  "example": "JobsTimer.Countdown timer = new JobsTimer.Countdown(7000L);\ntimer.start();\nlong remaining = timer.remaining();",
+  "checks": "暂停恢复、节流边界、防抖替换与取消",
+  "miss": "使用可控时钟测试，未实测深度休眠和负载抖动。",
+  "actions": [
+    "开始",
+    "暂停",
+    "重置"
+  ],
+  "storage": "仅在内存中维护当前状态，组件不写业务数据库。",
+  "source": "demos/src/main/java/com/jobs/androidjava/demos/Sections/timers/TimerLabs.java",
+  "language": "Java"
+}

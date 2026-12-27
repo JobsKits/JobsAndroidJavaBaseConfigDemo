@@ -1,0 +1,44 @@
+<resources>
+    <string-array name="labels">
+        <item>새로 고침 완료</item>
+        <item>로컬 주소</item>
+        <item>원격 주소</item>
+        <item>오프라인 예제</item>
+        <item>주소 복사</item>
+        <item>복사 완료</item>
+        <item>복사 실패</item>
+        <item>PDF 미리보기</item>
+        <item>미리보기 실패</item>
+        <item>데이터베이스 확인</item>
+        <item>더하기 버튼을 눌러 예제 아이콘을 선택하세요</item>
+        <item>미디어 추가</item>
+        <item>삭제</item>
+        <item>갤러리</item>
+        <item>카메라</item>
+        <item>취소</item>
+        <item>예제 양식입니다. 실제 비밀번호를 입력하지 마세요.</item>
+        <item>데이터베이스 열림</item>
+        <item>데이터베이스 열기 실패</item>
+        <item>사용자 이름</item>
+        <item>비밀번호</item>
+        <item>비밀번호 확인</item>
+        <item>비밀번호 저장</item>
+        <item>로그인</item>
+        <item>회원 가입</item>
+        <item>비밀번호 찾기</item>
+        <item>가입</item>
+        <item>로그인으로 돌아가기</item>
+        <item>지우기</item>
+        <item>비밀번호 표시</item>
+        <item>비밀번호 숨기기</item>
+        <item>비밀번호가 일치하지 않습니다</item>
+        <item>유효한 사용자 이름을 입력하세요</item>
+        <item>유효한 비밀번호를 입력하세요</item>
+        <item>프로필 사진 기록</item>
+        <item>이전</item>
+        <item>다음</item>
+        <item>프로필 사진 없음</item>
+        <item>음소거 해제</item>
+        <item>음소거</item>
+    </string-array>
+</resources>

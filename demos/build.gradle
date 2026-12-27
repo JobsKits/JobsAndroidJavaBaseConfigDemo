@@ -22,12 +22,18 @@ android {
 }
 
 dependencies {
-    implementation project(':jobsmobiledb')
     implementation project(':shell')
-    implementation project(':jobsui')
-    implementation project(':jobsmessages')
-    implementation project(':jobsmediagrid')
-    implementation project(':jobsphotosource')
-    implementation 'com.google.zxing:core:3.5.4'
-    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation project(':JobsJavaUI')
+    implementation project(':JobsJavaAuth')
+    implementation project(':JobsJavaAvatar')
+    implementation project(':JobsJavaRefresh')
+    implementation project(':JobsJavaPhotoSource')
+    implementation project(':JobsJavaMessages')
+    implementation project(':JobsJavaMediaGrid')
+    implementation project(':JobsJavaMobileDB')
+    implementation project(':JobsJavaBarcode')
+    implementation project(':JobsJavaTimer')
+    implementation project(':JobsJavaNetworking')
+    implementation project(':JobsJavaClipboard')
+    implementation project(':JobsJavaPDF')
 }

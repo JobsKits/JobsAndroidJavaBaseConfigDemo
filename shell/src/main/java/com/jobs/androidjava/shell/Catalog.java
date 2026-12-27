@@ -82,6 +82,17 @@ public final class Catalog {
         return Collections.unmodifiableList(result);
     }
 
+    // The error screen must also work when the catalog could not be loaded.
+    public static String loadError(Context context, String locale) {
+        String key = "无法读取内置目录";
+        try {
+            JSONObject strings = new JSONObject(asset(context, "ui-strings.json"));
+            return strings.getJSONObject(locale).getString(key);
+        } catch (IOException | JSONException missing) {
+            return locale.startsWith("zh") ? key : "Unable to load the catalog";
+        }
+    }
+
     public Entry find(String id) {
         return entries.get(id);
     }
@@ -108,7 +119,9 @@ public final class Catalog {
         List<Entry> result = new ArrayList<>();
         for (Entry entry : entries.values()) {
             String content = normalize(entry.id + " " + entry.title + " " + entry.swiftType + " "
-                    + entry.subtitle + " " + entry.section + " " + label(entry.section, locale) + " " + title(entry, locale) + " " + String.join(" ", entry.ancestors)
+                    + entry.subtitle + " " + label(entry.subtitle, locale) + " "
+                    + entry.navigationTitle + " " + label(entry.navigationTitle, locale) + " "
+                    + entry.section + " " + label(entry.section, locale) + " " + title(entry, locale) + " " + String.join(" ", entry.ancestors)
                     + " " + String.join(" ", entry.ancestors.stream().map(title -> title(title, locale)).toArray(String[]::new)));
             boolean matches = true;
             for (String token : tokens) {

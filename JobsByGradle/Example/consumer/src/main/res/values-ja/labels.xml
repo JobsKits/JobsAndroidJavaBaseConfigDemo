@@ -1,0 +1,44 @@
+<resources>
+    <string-array name="labels">
+        <item>更新しました</item>
+        <item>ローカルアドレス</item>
+        <item>リモートアドレス</item>
+        <item>オフラインの例</item>
+        <item>アドレスをコピー</item>
+        <item>コピーしました</item>
+        <item>コピーできません</item>
+        <item>PDF をプレビュー</item>
+        <item>プレビューできません</item>
+        <item>データベースを確認</item>
+        <item>＋をタップしてサンプルアイコンを選択</item>
+        <item>メディアを追加</item>
+        <item>削除</item>
+        <item>アルバム</item>
+        <item>カメラ</item>
+        <item>キャンセル</item>
+        <item>サンプルです。実際のパスワードを入力しないでください。</item>
+        <item>データベースを開きました</item>
+        <item>データベースを開けません</item>
+        <item>ユーザー名</item>
+        <item>パスワード</item>
+        <item>パスワードの確認</item>
+        <item>パスワードを保存</item>
+        <item>ログイン</item>
+        <item>新規登録</item>
+        <item>パスワードの再設定</item>
+        <item>登録</item>
+        <item>ログインに戻る</item>
+        <item>消去</item>
+        <item>パスワードを表示</item>
+        <item>パスワードを隠す</item>
+        <item>パスワードが一致しません</item>
+        <item>有効なユーザー名を入力してください</item>
+        <item>有効なパスワードを入力してください</item>
+        <item>プロフィール画像の履歴</item>
+        <item>前へ</item>
+        <item>次へ</item>
+        <item>画像なし</item>
+        <item>消音を解除</item>
+        <item>消音</item>
+    </string-array>
+</resources>

@@ -8,6 +8,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.text.InputFilter;
 import android.text.InputType;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -29,6 +30,10 @@ final class DatabaseLabs {
             this.name = name;
             this.age = age;
         }
+    }
+
+    private static final class MissingRecord extends IllegalStateException {
+        MissingRecord() { super("没有找到原记录"); }
     }
 
     private static final class Store extends SQLiteOpenHelper {
@@ -65,7 +70,7 @@ final class DatabaseLabs {
             if (previous == null) {
                 getWritableDatabase().insertOrThrow("users", null, values);
             } else if (getWritableDatabase().update("users", values, "_id = ?", new String[]{Long.toString(previous.id)}) != 1) {
-                throw new IllegalStateException("没有找到原记录");
+                throw new MissingRecord();
             }
         }
 
@@ -115,7 +120,7 @@ final class DatabaseLabs {
                 panel.add(rows, panel.ui.button(text, false, () -> edit(user)));
             }
         } catch (RuntimeException error) {
-            failure(error);
+            status.setText(failureText(error));
         }
     }
 
@@ -158,7 +163,7 @@ final class DatabaseLabs {
                     dialog.dismiss();
                     reload();
                 } catch (RuntimeException error) {
-                    age.setError(error.getMessage());
+                    age.setError(failureText(error));
                 }
             });
         });
@@ -173,12 +178,14 @@ final class DatabaseLabs {
                         store.delete(user);
                         reload();
                     } catch (RuntimeException error) {
-                        failure(error);
+                        status.setText(failureText(error));
                     }
                 }).show();
     }
 
-    private void failure(RuntimeException error) {
-        status.setText(panel.t("数据库操作失败") + "\n" + error.getMessage());
+    private String failureText(RuntimeException error) {
+        if (error instanceof MissingRecord) return panel.t("没有找到原记录");
+        Log.e("DatabaseLabs", "SQLite", error);
+        return panel.t("数据库操作失败");
     }
 }

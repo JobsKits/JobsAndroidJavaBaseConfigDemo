@@ -1,0 +1,11 @@
+plugins {
+    id 'com.android.application' version '9.5.3' apply false
+    id 'com.android.library' version '9.5.3' apply false
+}
+
+// 与正式宿主共用库源码，隔离各自的编译产物。
+subprojects { child ->
+    if (child.name != 'consumer') {
+        child.layout.buildDirectory.set(rootProject.layout.buildDirectory.dir("libraries/${child.name}"))
+    }
+}

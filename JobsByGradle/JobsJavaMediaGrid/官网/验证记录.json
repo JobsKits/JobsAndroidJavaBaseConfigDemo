@@ -1,0 +1,12 @@
+{
+  "module": "JobsJavaMediaGrid",
+  "aar": "JobsJavaMediaGrid-debug.aar",
+  "date": "2026-12-26",
+  "sha": "fe87ca8634ab08fc1314222da4481dfbe02ee74fcddd1eb61580edef23785f94",
+  "task": "connectedDebugAndroidTest",
+  "environment": "API 36 · arm64 模拟器",
+  "cases": [
+    "deduplicatesAndReservesLastSlot",
+    "emptySlotsDoNotStretchTheLastRow"
+  ]
+}

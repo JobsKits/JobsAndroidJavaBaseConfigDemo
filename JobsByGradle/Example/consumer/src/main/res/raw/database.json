@@ -1,0 +1,9 @@
+{
+  "scope": "jobs-example",
+  "migrations": [
+    ["CREATE TABLE link(id INTEGER PRIMARY KEY, address TEXT NOT NULL)"]
+  ],
+  "statements": {
+    "links": {"sql": "SELECT address FROM link ORDER BY id", "args": "", "cols": "t"}
+  }
+}
