@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-page="JobsJavaAvatar">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JobsJavaAvatar</title><meta name="description" content="组合图片、视频和照片来源面板。下拉展开历史，有视频时停止自动翻页，离开页面时停止播放。">
+<script>let mode='auto';try{const value=localStorage.getItem('jobs.gradle.theme');if(['dark','light'].includes(value))mode=value}catch{}document.documentElement.dataset.theme=mode</script>
+<link rel="stylesheet" href="../../.官网/Site.css">
+<script defer src="../../.官网/Three.js"></script>
+<script defer src="../../.官网/Scene.js"></script>
+<script defer src="../../.官网/Mermaid.js"></script>
+<script defer src="../../.官网/Site.js"></script>
+<script defer src="../../.官网/LanguageData.js"></script>
+<script defer src="../../.官网/Language.js"></script>
+</head>
+<body id="top"><header><div class="wrap bar"><a class="brand" href="../../.官网/index.html"><i></i>JobsJavaAvatar</a>
+<nav><a href="#env">适用环境</a><a href="#use">接入示例</a><a href="#flow">架构与流程</a><a href="#storage">数据库与版本</a><a href="#quality">工程评分</a></nav>
+<select id="theme" aria-label="主题"><option value="auto">跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select></div></header>
+<main class="wrap"><div class="hero"><div><a class="back" href="../../.官网/index.html">← Android Java/JobsByGradle</a>
+<h1>JobsJavaAvatar</h1><h3>头像历史轮播</h3><p>组合图片、视频和照片来源面板。下拉展开历史，有视频时停止自动翻页，离开页面时停止播放。</p><p class="small">打开「下拉头像为轮播图」，展开后左右滑动，点头像选择来源。</p>
+<a href="https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/blob/main/demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java" class="source" target="_blank" rel="noopener noreferrer">查看 Java 调用<span aria-hidden="true"> ↗</span></a></div>
+<div class="interactive"><div class="stage"><canvas aria-label="头像历史轮播交互演示"></canvas></div>
+<div class="actions"><button>展开头像</button><button>切到视频</button><button>收起</button></div><output aria-live="polite"></output><small>网页演示 · 不调用设备服务</small></div></div>
+<section id="env"><h2>适用环境</h2><div class="stats"><div><b>[26, +∞)</b>适用 API</div><div><b>37.2</b>编译平台</div><div><b>17</b>JVM</div><div><b>4</b>直接依赖</div></div>
+<p>适用 API [26, +∞)，编译平台 37.2，Build Tools 37.0.0，JVM 17。验证使用 AGP 9.5.3、Gradle 9.8.2、JDK 25。</p><div class="deps"><a href="../../JobsJavaUI/.官网/index.html" class="own" target="_blank" rel="noopener noreferrer">自建 · JobsJavaUI<span aria-hidden="true"> ↗</span></a> <a href="../../JobsJavaPhotoSource/.官网/index.html" class="own" target="_blank" rel="noopener noreferrer">自建 · JobsJavaPhotoSource<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/androidx/media" class="external" target="_blank" rel="noopener noreferrer">外援 · media3-exoplayer 1.9.1<span aria-hidden="true"> ↗</span></a> <a href="https://github.com/androidx/media" class="external" target="_blank" rel="noopener noreferrer">外援 · media3-ui 1.9.1<span aria-hidden="true"> ↗</span></a></div></section>
+<section id="use"><h2>接入示例</h2><p>复制 JobsJavaAvatar、JobsJavaUI、JobsJavaPhotoSource 到宿主 JobsByGradle 目录，在根构建脚本声明同版本 com.android.library，保留 Google 与 Maven Central。示例参数由实际页面提供。</p><div class="code"><details open><summary>Gradle</summary><pre><code>// settings.gradle
+include ':JobsJavaAvatar'
+project(':JobsJavaAvatar').projectDir = file('JobsByGradle/JobsJavaAvatar')
+include ':JobsJavaUI'
+project(':JobsJavaUI').projectDir = file('JobsByGradle/JobsJavaUI')
+include ':JobsJavaPhotoSource'
+project(':JobsJavaPhotoSource').projectDir = file('JobsByGradle/JobsJavaPhotoSource')
+
+// app/build.gradle
+dependencies {
+    implementation project(':JobsJavaAvatar')
+}</code></pre></details><button class="copy">复制</button></div><div class="code"><details open><summary>Java</summary><pre><code>JobsAvatarHistoryView avatar = new JobsAvatarHistoryView(activity, style);
+avatar.setMedia(items);
+avatar.setActive(true);</code></pre></details><button class="copy">复制</button></div><p>默认折叠、视频静音，纯图片多项时允许轮播。将页面活动状态传给 setActive。</p></section>
+<section id="flow"><h2>架构与流程</h2><h3>模块依赖</h3><div class="graph"><div class="tools"><button aria-label="放大">＋</button><button aria-label="缩小">−</button><button>复位</button></div><div class="viewport"><div class="mermaid">flowchart LR
+    A[&quot;Java 宿主&quot;] --&gt; B[&quot;JobsJavaAvatar&quot;]
+    B --&gt; C0[&quot;JobsJavaUI&quot;]
+    B --&gt; C1[&quot;JobsJavaPhotoSource&quot;]
+    B --&gt; C2[&quot;media3-exoplayer 1.9.1&quot;]
+    B --&gt; C3[&quot;media3-ui 1.9.1&quot;]</div></div></div><div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart LR
+    A[&quot;Java 宿主&quot;] --&gt; B[&quot;JobsJavaAvatar&quot;]
+    B --&gt; C0[&quot;JobsJavaUI&quot;]
+    B --&gt; C1[&quot;JobsJavaPhotoSource&quot;]
+    B --&gt; C2[&quot;media3-exoplayer 1.9.1&quot;]
+    B --&gt; C3[&quot;media3-ui 1.9.1&quot;]</code></pre></details><button class="copy">复制</button></div><h3>调用顺序</h3><div class="graph"><div class="tools"><button aria-label="放大">＋</button><button aria-label="缩小">−</button><button>复位</button></div><div class="viewport"><div class="mermaid">flowchart TD
+    P0[&quot;提供媒体列表&quot;] --&gt; P1[&quot;折叠或展开&quot;] --&gt; P2[&quot;选择照片或播放视频&quot;] --&gt; P3[&quot;离页停止&quot;]</div></div></div><div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart TD
+    P0[&quot;提供媒体列表&quot;] --&gt; P1[&quot;折叠或展开&quot;] --&gt; P2[&quot;选择照片或播放视频&quot;] --&gt; P3[&quot;离页停止&quot;]</code></pre></details><button class="copy">复制</button></div></section>
+<section id="storage"><h2>数据库与版本</h2><p>媒体由宿主提供，选择状态不跨进程保存。 <span>官网仅在浏览器本地保存主题和语言。</span></p></section>
+<section id="quality"><h2>工程评分</h2><strong class="score">83<small> / 100</small></strong><p>工程自评。库构建 30/30，已生成 JobsJavaAvatar-debug.aar。宿主接入 25/25，主工程及最小宿主完成构建。播放状态与手势 23/30，已验证初始折叠、自动翻页开关和含视频时禁用自动翻页。运行环境 5/15，已覆盖API 36 · arm64 模拟器。</p><mark><span>未验证实体设备解码及相机返回。</span> <span>尚未进行真机验证。</span></mark>
+<p><span>2026-12-26 · </span><span>API 36 · arm64 模拟器</span><span> · 1 项通过。初始折叠、自动翻页开关和含视频时禁用自动翻页。</span></p><ul class="tests"><li>videoSuspendsAutomaticPaging</li></ul><div class="code"><details open><summary>复验命令</summary><pre><code>./gradlew :JobsJavaAvatar:assembleDebug :JobsJavaAvatar:connectedDebugAndroidTest</code></pre></details><button class="copy">复制</button></div></section></main>
+<footer id="end"><div class="wrap">Android Java/JobsByGradle · <a href="https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/tree/main/JobsByGradle" class="" target="_blank" rel="noopener noreferrer">查看源码<span aria-hidden="true"> ↗</span></a> · Three.js r180 · Mermaid 11.17.2</div></footer>
+<aside aria-label="页首与页尾"><button aria-label="回到页首">↑</button><button aria-label="去页尾">↓</button></aside>
+</body></html>

@@ -1,0 +1,6 @@
+check	检查 JDK、SDK 和 Gradle Wrapper
+version	读取主应用版本名和版本号
+test	执行全工程 Debug JVM 单测，生成测试报告
+build	编译主应用，输出 Debug APK
+lint	检查主应用，生成 Debug Lint 报告
+verify	校验输入、组件、测试和主 APK

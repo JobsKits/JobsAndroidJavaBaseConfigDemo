@@ -35,10 +35,12 @@ const extensions = language === 'Java' ? ['.java', '.kt'] : ['.kt', '.java']
 const direct = read(join(root, 'demos/build.gradle'))
 const modules = list.map((name) => {
   const dir = join(library, name),
-    path = join(dir, '官网'),
+    path = join(dir, '.官网'),
     id = name
   const d = JSON.parse(read(join(path, '组件.json')))
   const gradle = read(join(dir, 'build.gradle'))
+  const minSdk = Number(gradle.match(/^\s*minSdk\s*=\s*(\d+)\s*$/m)?.[1])
+  if (!minSdk) throw Error(name + ' 缺少明确的 minSdk')
   const files = readdirSync(join(dir, 'src'), { recursive: true })
     .map((f) => f.replaceAll('\\', '/'))
     .sort()
@@ -59,7 +61,7 @@ const modules = list.map((name) => {
   const deps = [...gradle.matchAll(/(?:implementation|api) project\(':(\w+)'\)/g)].map((m) => {
     const n = list.find((t) => t === m[1])
     if (!n) throw Error('未知组件 ' + m[1])
-    return { name: n, url: '../../' + n + '/官网/index.html', own: true }
+    return { name: n, url: '../../' + n + '/.官网/index.html', own: true }
   })
   const projects = {
     'com.google.zxing': 'zxing/zxing',
@@ -140,7 +142,7 @@ const modules = list.map((name) => {
   const verified = JSON.parse(read(evidencePath))
   if (verified.module !== name || verified.aar !== name + '-debug.aar' || !verified.cases?.length || !verified.environment || verified.sha !== sha || verified.task !== task)
     throw Error(name + ' 实现或测试已变，请复验后执行 --record')
-  return { ...d, id, path, dir, src, deps, task, verified, jvm }
+  return { ...d, id, path, dir, src, deps, task, verified, jvm, minSdk }
 })
 if (!modules.length || new Set(list).size !== list.length) throw Error('清单为空或重复')
 const nav = '<a href="#前言">🔼</a> <a href="#🔚">🔽</a>'
@@ -164,10 +166,11 @@ const diagram = (title, s) =>
   `<h3>${title}</h3><div class="graph"><div class="tools"><button aria-label="放大">＋</button><button aria-label="缩小">−</button><button>复位</button></div><div class="viewport"><div class="mermaid">${html(s)}</div></div></div>${block('Mermaid 源码', s).replace('details open', 'details')}`
 const stats = (items) =>
   `<div class="stats">${items.map(([n, l]) => `<div><b>${n}</b>${l}</div>`).join('')}</div>`
+const apiRange = (minSdk) => `[${minSdk}, +∞)`
 const groupColors = ['#008278', '#4078df', '#a167ce', '#cf752e', '#597283']
 const groups = [...new Set(modules.map((m) => m.group))]
 const page = (name, body, sections, desc, isIndex = false) => {
-  const prefix = isIndex ? './' : '../../官网/'
+  const prefix = isIndex ? './' : '../../.官网/'
   return `<!DOCTYPE html>
 <html lang="zh-Hans" data-page="${name}">
 <head>
@@ -193,14 +196,14 @@ ${isIndex ? '' : `<script defer src="${prefix}Mermaid.js"></script>`}
 const table = modules
   .map(
     (d) =>
-      `| [${d.name}](./${d.name}/README.md) | ${d.group} | ${d.label} | [本地](./${d.name}/官网/index.html) · [Pages](${base}${d.name}/) |`,
+      `| [${d.name}](./${d.name}/README.md) | ${d.group} | ${d.label} | [本地](./${d.name}/.官网/index.html) · [Pages](${base}${d.name}/) |`,
   )
   .join('\n')
 save(
   join(library, 'README.md'),
   counted(
     header(title) +
-      `本目录包含 ${modules.length} 个原生 ${language} 组件。[本地官网](./官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](${base}) · [模块清单](./modules.gradle) · [独立示例](./Example/)。线上路径以部署结果为准。
+      `本目录包含 ${modules.length} 个原生 ${language} 组件。[本地官网](./.官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](${base}) · [模块清单](./modules.gradle) · [独立示例](./Example/)。线上路径以部署结果为准。
 
 ${section('一', '组件目录')}| 组件 | 分组 | 用途 | 官网 |
 | --- | --- | --- | --- |
@@ -228,15 +231,15 @@ const overview = `<div class="hero catalog"><div><h1>${title}</h1>
 ${stats([
   [modules.length, '自建组件'],
   [groups.length, '功能分组'],
-  ['26', '最低 API'],
+  [apiRange(Math.max(...modules.map((m) => m.minSdk))), '适用 API'],
   [language, '实现语言'],
 ])}
 <section id="catalog"><h2>组件目录</h2><div class="filters"><button data-filter="">全部</button><input type="search" aria-label="搜索组件" placeholder="搜索名称、用途、API"><output aria-live="polite"></output></div>
-<div class="links">${modules.map((m) => `<a data-group="${m.group}" href="../${m.name}/官网/index.html" target="_blank" rel="noopener noreferrer"><span style="color:${groupColors[groups.indexOf(m.group)]}">${m.group}</span><strong>${m.name}</strong><span>${m.label}</span><em>↗</em></a>`).join('')}</div></section>
+<div class="links">${modules.map((m) => `<a data-group="${m.group}" href="../${m.name}/.官网/index.html" target="_blank" rel="noopener noreferrer"><span style="color:${groupColors[groups.indexOf(m.group)]}">${m.group}</span><strong>${m.name}</strong><span>${m.label}</span><em>↗</em></a>`).join('')}</div></section>
 <section id="guide"><h2>独立接入</h2><p>选择组件后，按依赖清单一并引入所需源码。在项目根目录验证完整示例。</p>${block('Gradle', './gradlew -p JobsByGradle/Example :consumer:assembleDebug')}</section>
 <section id="storage"><h2>数据库与版本</h2><p>${modules.find((m) => m.name === modulePrefix + 'MobileDB').storage} <span>其余模块的存储边界见各组件页面。</span> <span>官网仅在浏览器本地保存主题和语言。</span></p></section>`
 save(
-  join(library, '官网/index.html'),
+  join(library, '.官网/index.html'),
   page(
     title,
     overview,
@@ -268,12 +271,12 @@ const categories = {
 const sharedRules =
   `- 每次改动同时检查原生 ${language} 入口、主工程和 [独立宿主](./Example/)。从实际调用追踪消费者。不要把页面、目录路由或登录服务依赖带入公共库。
 - 库的配置、调用或行为变化时，同轮同步真实示例、测试、组件官网、目录与说明。检查内容放在各自的 ` +
-  '`官网/组件.json`。保留上游许可和原生包，不编辑编译产物。'
+  '`.官网/组件.json`。保留上游许可和原生包，不编辑编译产物。'
 save(
   join(library, 'AGENTS.md'),
   counted(
     header(title + ' 维护规约') +
-      `本目录管理 [模块清单](./modules.gradle) 及 [组件官网](./官网/index.html)。每一项都应有独立的 [接入说明](./README.md)、源码、测试和规约。
+      `本目录管理 [模块清单](./modules.gradle) 及 [组件官网](./.官网/index.html)。每一项都应有独立的 [接入说明](./README.md)、源码、测试和规约。
 
 ${section('一', '语言与职责')}${sharedRules}
 - 新增模块使用 ${modulePrefix} 前缀，Gradle 项目、目录、AAR 基名和官网保持同名及大小写，独立命名空间。在清单与最小工程同步登记，明确 api 和 implementation。跨语言教学仅限另行标注的 Demo。
@@ -318,12 +321,12 @@ for (const d of modules) {
     ? d.deps
         .map(
           (dep) =>
-            `[${dep.name}](${dep.own ? '../' + dep.name + '/官网/index.html' : dep.url})（${dep.own ? '自建' : '外援'}）`,
+            `[${dep.name}](${dep.own ? '../' + dep.name + '/.官网/index.html' : dep.url})（${dep.own ? '自建' : '外援'}）`,
         )
         .join('、')
     : '无额外 Gradle 运行依赖。'
-  const env =
-    '最低 API 26，编译平台 37.2，Build Tools 37.0.0，JVM 17。验证使用 AGP 9.5.3、Gradle 9.8.2、JDK 25。'
+  const toolchain =
+    '编译平台 37.2，Build Tools 37.0.0，JVM 17。验证使用 AGP 9.5.3、Gradle 9.8.2、JDK 25。'
   const start =
     '复制 ' +
     setup.join('、') +
@@ -334,7 +337,7 @@ for (const d of modules) {
     header(name + ' · Android ' + language) +
     `${desc}
 
-[本地官网](./官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](${target}) · [目录](../README.md) · [真实调用](../../${source}) · [规约](./AGENTS.md)。线上状态以部署结果为准。
+[本地官网](./.官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](${target}) · [目录](../README.md) · [真实调用](../../${source}) · [规约](./AGENTS.md)。线上状态以部署结果为准。
 
 ${section('一', '使用与约束')}${entry}
 
@@ -342,7 +345,7 @@ ${limits}
 
 **数据库与版本**　${storage}
 
-${section('二', '环境与接入')}${env}
+${section('二', '环境与接入')}最低 API ${d.minSdk}，${toolchain}
 
 ${depText}
 
@@ -362,7 +365,7 @@ ${code('bash', commands)}
 
 **${score}/100**　${grade}
 
-${proof} [逐项记录](./官网/验证记录.json)
+${proof} [逐项记录](./.官网/验证记录.json)
 
 **待验**　${limitations}
 
@@ -376,7 +379,7 @@ ${extra}${end}`
 
 ${section('一', '组件边界')}维护 ${language} 实现。公开入口与配套源码见 [src/main](./src/main/)，核对 ${importNames.join('、')}。${limits} ${storage}
 
-${section('二', '变更与验证')}修改实现后联动宿主调用、独立示例、测试和[官网资料](./官网/组件.json)。保持 [README](./README.md) 与 [官网](./官网/index.html) 一致，更新流程、依赖、真实返回值、评分证据。核验 ${d.actions.join('、')} 的三维演示及降级交互。
+${section('二', '变更与验证')}修改实现后联动宿主调用、独立示例、测试和[官网资料](./.官网/组件.json)。保持 [README](./README.md) 与 [官网](./.官网/index.html) 一致，更新流程、依赖、真实返回值、评分证据。核验 ${d.actions.join('、')} 的三维演示及降级交互。
 
 在工程根执行以下命令，验证 ${d.checks}。变更涉及 ${area} 时补回归用例，检查失败和退出路径。${miss}
 
@@ -406,18 +409,18 @@ ${code('bash', commands)}
           })
           .join('')
       : ''
-  const body = `${samples}<div class="hero"><div><a class="back" href="../../官网/index.html">← ${title}</a>
+  const body = `${samples}<div class="hero"><div><a class="back" href="../../.官网/index.html">← ${title}</a>
 <h1>${name}</h1><h3>${label}</h3><p>${desc}</p><p class="small">${entry}</p>
 ${link(github.replace('/tree/', '/blob/') + source, '查看 ' + language + ' 调用', 'source')}</div>
 <div class="interactive"><div class="stage"><canvas aria-label="${label}交互演示"></canvas></div>
 <div class="actions">${d.actions.map((a) => `<button>${a}</button>`).join('')}</div><output aria-live="polite"></output><small>网页演示 · 不调用设备服务</small></div></div>
 <section id="env"><h2>适用环境</h2>${stats([
-    [26, '最低 API'],
+    [apiRange(d.minSdk), '适用 API'],
     ['37.2', '编译平台'],
     [17, 'JVM'],
     [d.deps.length, '直接依赖'],
   ])}
-<p>${env}</p><div class="deps">${deps || '无额外 Gradle 运行依赖。'}</div></section>
+<p>适用 API ${apiRange(d.minSdk)}，${toolchain}</p><div class="deps">${deps || '无额外 Gradle 运行依赖。'}</div></section>
 <section id="use"><h2>接入示例</h2><p>${start}</p>${block('Gradle', install)}${block(language, example)}<p>${limits}</p></section>
 <section id="flow"><h2>架构与流程</h2>${diagram('模块依赖', arch)}${diagram('调用顺序', flow)}</section>
 <section id="storage"><h2>数据库与版本</h2><p>${storage} <span>官网仅在浏览器本地保存主题和语言。</span></p>${feature === 'MobileDB' ? '<p>已附 arm64-v8a、armeabi-v7a、x86_64 三种原生库。安装、复核与许可见 ' + link(github + 'JobsByGradle/' + name, '原生库分发说明') + '</p>' : ''}</section>

@@ -37,7 +37,7 @@ tasks.register('verifyJobsSources') {
                     throw new GradleException("Missing $sourceSet sources in ${item.path}")
                 }
             }
-            ['AGENTS.md','README.md','官网/index.html','官网/组件.json','官网/验证记录.json'].each { relative ->
+            ['AGENTS.md','README.md','.官网/index.html','.官网/组件.json','.官网/验证记录.json'].each { relative ->
                 if (!item.file(relative).isFile() || item.file(relative).length() == 0) {
                     throw new GradleException("Missing ${item.path}/$relative")
                 }

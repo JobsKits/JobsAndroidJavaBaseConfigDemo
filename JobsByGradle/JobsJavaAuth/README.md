@@ -26,7 +26,7 @@
 
 同一张表单处理登录、注册和找回密码。校验输入后向宿主提交，宿主可以把错误返回到具体字段。
 
-[本地官网](./官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/JobsByGradle/JobsJavaAuth/) · [目录](../README.md) · [真实调用](../../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) · [规约](./AGENTS.md)。线上状态以部署结果为准。
+[本地官网](./.官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/JobsByGradle/JobsJavaAuth/) · [目录](../README.md) · [真实调用](../../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) · [规约](./AGENTS.md)。线上状态以部署结果为准。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、使用与约束 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
@@ -40,7 +40,7 @@
 
 最低 API 26，编译平台 37.2，Build Tools 37.0.0，JVM 17。验证使用 AGP 9.5.3、Gradle 9.8.2、JDK 25。
 
-[JobsJavaUI](../JobsJavaUI/官网/index.html)（自建）
+[JobsJavaUI](../JobsJavaUI/.官网/index.html)（自建）
 
 复制 JobsJavaAuth、JobsJavaUI 到宿主 JobsByGradle 目录，在根构建脚本声明同版本 com.android.library，保留 Google 与 Maven Central。示例参数由实际页面提供。
 
@@ -86,7 +86,7 @@ flowchart TD
 
 **85/100**　工程自评。库构建 30/30，已生成 JobsJavaAuth-debug.aar。宿主接入 25/25，主工程及最小宿主完成构建。表单与字段反馈 25/30，已验证三种模式的标题和切换期间不触发提交。运行环境 5/15，已覆盖API 36 · arm64 模拟器。
 
-2026-12-26 · API 36 · arm64 模拟器 · 1 项通过。三种模式的标题和切换期间不触发提交。 [逐项记录](./官网/验证记录.json)
+2026-12-26 · API 36 · arm64 模拟器 · 1 项通过。三种模式的标题和切换期间不触发提交。 [逐项记录](./.官网/验证记录.json)
 
 **待验**　未覆盖口令校验及登录成功回调。 尚未进行真机验证。
 

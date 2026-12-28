@@ -62,28 +62,34 @@ gradlew.bat text eol=crlf
 "/demos/src/main/java/com/jobs/androidjava/demos/Sections/system-ui/README.md" filter=jobs-markdown-toc
 "/demos/src/main/java/com/jobs/androidjava/demos/Sections/text/README.md" filter=jobs-markdown-toc
 "/demos/src/main/java/com/jobs/androidjava/demos/Sections/visual-effects/README.md" filter=jobs-markdown-toc
-"/官网/README.md" filter=jobs-markdown-toc
+"/.官网/README.md" filter=jobs-markdown-toc
+"/Scripts/fastlane/README.md" filter=jobs-markdown-toc
+"/Scripts/fastlane/\343\200\220MacOS\343\200\221\360\237\232\200Fastlane.command/README.md" filter=jobs-markdown-toc
+"/Scripts/fastlane/\343\200\220WindowsOS\343\200\221\360\237\232\200Fastlane.ps1/README.md" filter=jobs-markdown-toc
 # jobs-markdown-toc:end
 
 # jobs-pages:start
-"/官网/index.html" jobs-pages
-"/官网/style.css" jobs-pages
-"/官网/preferences.js" jobs-pages
-"/官网/scene.js" jobs-pages
-"/官网/explorer.js" jobs-pages
-"/官网/Dependencies/graph.json" jobs-pages
-"/官网/lab.js" jobs-pages
-"/官网/lab.css" jobs-pages
-"/官网/phone.js" jobs-pages
-"/官网/phone.css" jobs-pages
-"/官网/reel.js" jobs-pages
-"/官网/reel.css" jobs-pages
-"/官网/Phone/animation.gif" jobs-pages
-"/官网/Phone/first.png" jobs-pages
-"/官网/Phone/logo.png" jobs-pages
-"/官网/Phone/routes.js" jobs-pages
-"/官网/Phone/second.png" jobs-pages
-"/官网/Phone/splash.jpg" jobs-pages
-"/官网/Phone/welcome.mp4" jobs-pages
-"/官网/Reel/[1-6].jpg" jobs-pages
+"/.官网/index.html" jobs-pages
+"/.官网/style.css" jobs-pages
+"/.官网/preferences.js" jobs-pages
+"/.官网/scene.js" jobs-pages
+"/.官网/explorer.js" jobs-pages
+"/.官网/Dependencies/graph.json" jobs-pages
+"/.官网/lab.js" jobs-pages
+"/.官网/lab.css" jobs-pages
+"/.官网/phone.js" jobs-pages
+"/.官网/phone.css" jobs-pages
+"/.官网/Phone/animation.gif" jobs-pages
+"/.官网/Phone/first.png" jobs-pages
+"/.官网/Phone/logo.png" jobs-pages
+"/.官网/Phone/routes.js" jobs-pages
+"/.官网/Phone/second.png" jobs-pages
+"/.官网/Phone/splash.jpg" jobs-pages
+"/.官网/Phone/welcome.mp4" jobs-pages
 # jobs-pages:end
+
+# Fastlane Windows 入口保留 CRLF。逐字节核对的文件统一 LF。
+"/Scripts/fastlane/\343\200\220WindowsOS\343\200\221\360\237\232\200Fastlane.ps1/\343\200\220WindowsOS\343\200\221\360\237\232\200Fastlane.cmd" text eol=crlf
+"/Scripts/fastlane/\343\200\220WindowsOS\343\200\221\360\237\232\200Fastlane.ps1/\343\200\220WindowsOS\343\200\221\360\237\232\200Fastlane.ps1" text eol=crlf
+"/.\345\256\230\347\275\221/Dependencies/graph.json" text eol=lf
+"/.\345\256\230\347\275\221/Dependencies/offline.js" text eol=lf

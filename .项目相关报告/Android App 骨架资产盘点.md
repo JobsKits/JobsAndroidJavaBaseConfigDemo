@@ -26,7 +26,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：155（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：157（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 2026-11-29 依据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/.项目相关报告/App骨架功能盘点.md>) 核对。
 
@@ -36,8 +36,9 @@
 
 | 资产 | 行为、默认值及持久化 | 源码及差异 |
 | --- | --- | --- |
-| [工程官网首屏](../官网/index.html#overview)与[交互体验](../官网/index.html#lab) | 2026-12-27。两个 [**Three.js**](https://threejs.org/) 手机各自维护导航、搜索与示例状态。默认进入首页，首组展开、浮钟开启，主题和语言继承官网。浏览器允许时按手机分别保存设置、置顶、最近使用、搜索历史及本地消息计数。离页停止页面计时，重载清除示例输入 | [手机投影](../官网/lab.js) · [屏幕交互](../官网/phone.js) · [样式](../官网/phone.css) · [资源同步](../官网/Tools/phone.mjs)。依据[随包目录](../shell/src/main/assets/catalog.json)及路由表还原 19 组 173 条入口，其中 53 条保留宿主待移植说明。网页仅模拟原生行为，存储、外部网络和设备能力采用本地样本，未接入系统权限或真实服务。 |
-| 工程官网本地核验 | 在工程根执行 `node 官网/Tools/phone.mjs --check` 可对照目录、翻译、路由状态和资源。更新时去掉 `--check` 后重新生成 | 2026-12-27。离线浏览器逐条检查 173 条路由可打开、有内容并可返回。主站在 1360 与 320 像素宽度实测双机独立、浮钟、搜索、倒计时、九宫格预览、英文、黑夜与刷新后恢复浮钟偏好。另在隔离浏览器验证离线共享练习授权、消息确认、翻页、切号及演示账号注册、登录、退出。对已接入及部分实现的页面执行 350 次按钮触发，未观察到脚本异常。未逐项复验全部操作和多语言翻译，未做同屏像素比对、原生设备或线上验收。 |
+| [工程官网首屏](../.官网/index.html#overview)与[交互体验](../.官网/index.html#lab) | 2026-12-27。两个 [**Three.js**](https://threejs.org/) 手机各自维护导航、搜索与示例状态。默认进入首页，首组展开、浮钟开启，主题和语言继承官网。浏览器允许时按手机分别保存设置、置顶、最近使用、搜索历史及本地消息计数。离页停止页面计时，重载清除示例输入 | [手机投影](../.官网/lab.js) · [屏幕交互](../.官网/phone.js) · [样式](../.官网/phone.css) · [资源同步](../.官网/Tools/phone.mjs)。依据[随包目录](../shell/src/main/assets/catalog.json)及路由表还原 19 组 173 条入口，其中 53 条保留宿主待移植说明。网页仅模拟原生行为，存储、外部网络和设备能力采用本地样本，未接入系统权限或真实服务。 [交互布局](../.官网/lab.js)由中间手机决定桌面三栏高度。左右各自滚动，切换示例后详情回顶。首屏标题为完整工程名 `JobsAndroidJavaBaseConfigDemo`，名称前不加图标。下方手机在首页时，右栏按[页面](../.官网/index.html)中 `#demo-nearby` 的 `data-examples` 顺序列出五个快捷示例，点选仅在下方手机打开。点机内手势条回首页，点边框或按 Home 复位角度。面板滚动位置不跨刷新保存。 |
+| [官网机内搜索](../.官网/phone.js) | 右上角菜单 → 搜索 Demo。空输入显示历史或提示。按空格拆词，兼容全角输入。每个词都须命中标题、副标题、导航标题、区段、分组、上级标题、路由 ID 或类型名。父项命中时只列父项，点开查看子项。命中的置顶项单独列在前面。提交或点结果后按手机分别在浏览器本地去重保留 20 条，支持单删和确认清空。详情返回保留查询，取消回到原列表。 | 2026-12-28。按[检索规则](../shell/src/main/java/com/jobs/androidjava/shell/Catalog.java)和[首页](../app/src/main/java/com/jobs/androidjava/MainActivity.java)核对。离线浏览器按 1360、320 像素两档验证双机隔离、搜索、置顶、返回和历史恢复。按宿主目录及十种语言对照分组号、结果 ID 和顺序。未复测原生设备及线上站点。 |
+| 工程官网本地核验 | 在工程根执行 `node .官网/Tools/phone.mjs --check` 可对照目录、翻译、路由状态和资源。更新时去掉 `--check` 后重新生成 | 2026-12-27。离线浏览器逐条检查 173 条路由可打开、有内容并可返回。主站在 1360 与 320 像素宽度实测双机独立、浮钟、搜索、倒计时、九宫格预览、英文、黑夜与刷新后恢复浮钟偏好。另在隔离浏览器验证离线共享练习授权、消息确认、翻页、切号及演示账号注册、登录、退出。对已接入及部分实现的页面执行 350 次按钮触发，未观察到脚本异常。未逐项复验全部操作和多语言翻译，未做同屏像素比对、原生设备或线上验收。 |
 | 首页 → 直播项目相关 → [JobsRemoteKits](../demos/src/main/java/com/jobs/androidjava/demos/Sections/live-media/README.md) | 默认未共享。拒绝后继续观看，允许 30 秒内可点击练习画布，收回或过期后拒绝输入，停止时清屏。离页释放页面，授权与画面不持久化。仅在本地演示，未接入跨网会话、系统录屏或键鼠。 | [路由](../demos/src/main/java/com/jobs/androidjava/demos/DemoRegistry.java) · [JobsRemoteKitsLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/live-media/JobsRemoteKitsLab.java) · [内置资源](../demos/src/main/assets/jobsremote.html)。Debug APK 已在 API 36 模拟器验证搜索、拒绝、再申请、授权、点击、收回、拦截和停止清屏。真机待验。 [授权](./JobsRemoteKits/allowed.png) · [收回](./JobsRemoteKits/denied.png) |
 | 首页 → 数据库 → [**JobsMobileDB**](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/README.md) | 2026-12-15。默认 A，每页 50 条。账号独立持久化，切换和页码仅在当前页生效。后台执行读写，离页丢弃回调。重开、重复确认和回滚均核对数据。确认清空仅影响当前模拟账号，万条测速单独落库。 | [MobileDatabaseLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/MobileDatabaseLab.java) · [**JNI**](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/) · [本地模块](../JobsByGradle/JobsJavaMobileDB/README.md) · [验证记录](./JobsMobileDB/verification.json) · [逐步结果](./JobsMobileDB/ui.jsonl) · [实屏](./JobsMobileDB/reopen.png)。已在模拟器强停后重启，确认待发 1 条。重复确认后再重开，待发 0 条、已发送 1 条。另测翻页、回滚、切号、万条测速、清空和返回。本地构建和模拟器流程通过，真机待验。 |
 | 安装与启动 | Debug APK 的应用标识 `com.jobs.androidjava`。开屏默认启用，可跳过。标题栏避让系统栏及刘海 | [Activity](../app/src/main/java/com/jobs/androidjava/MainActivity.java)、[本地资源](../app/src/main/res/) |
@@ -114,12 +115,12 @@
 | 首页 → Demo 菜单 → 搜索 `QRCodeDemoVC` | 显示普通二维码、中心标记二维码及 Code 128。点按才复制，位图随页面释放 | Debug APK 冷启动并从首页进入，按界面截图回读 3 个图码，均与原文一致 |
 | [独立示例](../JobsByGradle/Example/consumer/src/main/java/com/jobs/example/MainActivity.java) | 单页离线，默认解析本地地址，生成二维码并计时。PDF 在缓存中创建并关闭。私有 `example.db` 跨启动保留，退出时异步关库 | 独立 APK 冷启动，预览 PDF 1/1，打开数据库成功。原图和 PDF 图码均回读成功 |
 | 示例加号、头像、下拉、登录 | 头像默认一张，自动播放关闭。媒体来源返回内置图标，刷新计数随页面重建归零。表单仅返回离线提示 | 选择照相回调后头像总数由 1 变 2，下拉显示第 1 次刷新。未操作真实拍照或系统剪贴板 |
-| [本地组件官网](../JobsByGradle/官网/index.html) | 顶栏并排选择主题和语言，均默认跟随系统，偏好保存在浏览器。交互使用本地样本，刷新重置演示数据 | 目录及 13 个子站在离线浏览器验证筛选、主题、页面操作、两类流程图及 320、390、768、1390 宽度。原站用 WebGL，导出站关闭 WebGL 验证二维交互。用替身检查复制内容，不触碰系统剪贴板 |
+| [本地组件官网](../JobsByGradle/.官网/index.html) | 顶栏并排选择主题和语言，均默认跟随系统，偏好保存在浏览器。交互使用本地样本，刷新重置演示数据 | 目录及 13 个子站在离线浏览器验证筛选、主题、页面操作、两类流程图及 320、390、768、1390 宽度。原站用 WebGL，导出站关闭 WebGL 验证二维交互。用替身检查复制内容，不触碰系统剪贴板 |
 
 | 检查 | 范围与结果 |
 | --- | --- |
 | 构建与静态检查 | JBR 25，Gradle 9.8.2，AGP 9.5.3，平台 37.2。`verifyJobsByGradle` 通过，13/13 个 Debug AAR。App 和 13 个库的 Lint 为 0 错误，原仓 6 条警告，干净副本 5 条警告，分类见验收清单 |
-| 自动化用例 | 3 库的 17 项 JVM 用例、10 库的 12 项设备用例与 App 的 1 项首页语言测试均通过，共 30 项。`verifyJobsOnDevice` 使用 API 36 arm64 模拟器。[组件记录示例](../JobsByGradle/JobsJavaMobileDB/官网/验证记录.json) |
+| 自动化用例 | 3 库的 17 项 JVM 用例、10 库的 12 项设备用例与 App 的 1 项首页语言测试均通过，共 30 项。`verifyJobsOnDevice` 使用 API 36 arm64 模拟器。[组件记录示例](../JobsByGradle/JobsJavaMobileDB/.官网/验证记录.json) |
 | APK | 干净副本主包 SHA-256 前 12 位 `d090d6207da6`，示例 `1743b999a768`。两次构建均通过签名和 ZIP 检查。示例和原仓逐字节一致。原仓主包 `d3bee5c85027` 的解包差异限于 `classes8.dex`。 |
 | 数据库分发 | [现有清单](./JobsMobileDB/SHA256SUMS)按本仓根路径校验，库目录的 [SHA256SUMS](../JobsByGradle/JobsJavaMobileDB/SHA256SUMS) 可单独校验。[2026-12-15 记录](./JobsMobileDB/verification.json)与[当时的摘要](./JobsMobileDB/SHA256SUMS.2026-12-15)保留旧路径作为历史证据 |
 | 验收边界 | 本表为此前的组件抽验。173 条路由的首屏另见[逐路由验收](#route-locales)。网络测试使用受控样本，未重新验证外部网络、实体机或其他 ABI。两份工作流仅本地静态核验，未推送，Pages 未发布 |
@@ -130,19 +131,19 @@
 
 | 组件说明 | 主工程调用 | Debug AAR | 已通过的测试 | 本地官网 |
 | --- | --- | --- | --- | --- |
-| [JobsJavaUI](../JobsByGradle/JobsJavaUI/README.md) | [样式与反馈](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaUI/官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaUI/官网/index.html) |
-| [JobsJavaAuth](../JobsByGradle/JobsJavaAuth/README.md) | [登录与注册](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaAuth/官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaAuth/官网/index.html) |
-| [JobsJavaAvatar](../JobsByGradle/JobsJavaAvatar/README.md) | [头像历史轮播](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaAvatar/官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaAvatar/官网/index.html) |
-| [JobsJavaRefresh](../JobsByGradle/JobsJavaRefresh/README.md) | [四向边缘刷新](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/ControlLabs.java) | 通过 | [设备 · 2 项](../JobsByGradle/JobsJavaRefresh/官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaRefresh/官网/index.html) |
-| [JobsJavaPhotoSource](../JobsByGradle/JobsJavaPhotoSource/README.md) | [照片来源选择](../demos/src/main/java/com/jobs/androidjava/demos/Sections/media-and-navigation/MediaGridLab.java) | 通过 | [设备 · 2 项](../JobsByGradle/JobsJavaPhotoSource/官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaPhotoSource/官网/index.html) |
-| [JobsJavaMessages](../JobsByGradle/JobsJavaMessages/README.md) | [消息列表与侧滑](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaMessages/官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaMessages/官网/index.html) |
-| [JobsJavaMediaGrid](../JobsByGradle/JobsJavaMediaGrid/README.md) | [九宫格与预览](../demos/src/main/java/com/jobs/androidjava/demos/Sections/media-and-navigation/MediaGridLab.java) | 通过 | [设备 · 2 项](../JobsByGradle/JobsJavaMediaGrid/官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaMediaGrid/官网/index.html) |
-| [JobsJavaMobileDB](../JobsByGradle/JobsJavaMobileDB/README.md) | [离线消息数据库](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/MobileDatabaseLab.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaMobileDB/官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaMobileDB/官网/index.html) |
-| [JobsJavaBarcode](../JobsByGradle/JobsJavaBarcode/README.md) | [二维码与条形码](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/ExtraLabs.java) | 通过 | [JVM · 4 项](../JobsByGradle/JobsJavaBarcode/官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaBarcode/官网/index.html) |
-| [JobsJavaTimer](../JobsByGradle/JobsJavaTimer/README.md) | [计时与防抖](../demos/src/main/java/com/jobs/androidjava/demos/Sections/timers/TimerLabs.java) | 通过 | [JVM · 6 项](../JobsByGradle/JobsJavaTimer/官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaTimer/官网/index.html) |
-| [JobsJavaNetworking](../JobsByGradle/JobsJavaNetworking/README.md) | [请求与实时通信](../demos/src/main/java/com/jobs/androidjava/demos/Sections/networking/NetworkLabs.java) | 通过 | [JVM · 7 项](../JobsByGradle/JobsJavaNetworking/官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaNetworking/官网/index.html) |
-| [JobsJavaClipboard](../JobsByGradle/JobsJavaClipboard/README.md) | [系统剪贴板](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/ToolLabs.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaClipboard/官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaClipboard/官网/index.html) |
-| [JobsJavaPDF](../JobsByGradle/JobsJavaPDF/README.md) | [PDF 生成与翻页](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/ExtraLabs.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaPDF/官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaPDF/官网/index.html) |
+| [JobsJavaUI](../JobsByGradle/JobsJavaUI/README.md) | [样式与反馈](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaUI/.官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaUI/.官网/index.html) |
+| [JobsJavaAuth](../JobsByGradle/JobsJavaAuth/README.md) | [登录与注册](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaAuth/.官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaAuth/.官网/index.html) |
+| [JobsJavaAvatar](../JobsByGradle/JobsJavaAvatar/README.md) | [头像历史轮播](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaAvatar/.官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaAvatar/.官网/index.html) |
+| [JobsJavaRefresh](../JobsByGradle/JobsJavaRefresh/README.md) | [四向边缘刷新](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/ControlLabs.java) | 通过 | [设备 · 2 项](../JobsByGradle/JobsJavaRefresh/.官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaRefresh/.官网/index.html) |
+| [JobsJavaPhotoSource](../JobsByGradle/JobsJavaPhotoSource/README.md) | [照片来源选择](../demos/src/main/java/com/jobs/androidjava/demos/Sections/media-and-navigation/MediaGridLab.java) | 通过 | [设备 · 2 项](../JobsByGradle/JobsJavaPhotoSource/.官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaPhotoSource/.官网/index.html) |
+| [JobsJavaMessages](../JobsByGradle/JobsJavaMessages/README.md) | [消息列表与侧滑](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaMessages/.官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaMessages/.官网/index.html) |
+| [JobsJavaMediaGrid](../JobsByGradle/JobsJavaMediaGrid/README.md) | [九宫格与预览](../demos/src/main/java/com/jobs/androidjava/demos/Sections/media-and-navigation/MediaGridLab.java) | 通过 | [设备 · 2 项](../JobsByGradle/JobsJavaMediaGrid/.官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaMediaGrid/.官网/index.html) |
+| [JobsJavaMobileDB](../JobsByGradle/JobsJavaMobileDB/README.md) | [离线消息数据库](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/MobileDatabaseLab.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaMobileDB/.官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaMobileDB/.官网/index.html) |
+| [JobsJavaBarcode](../JobsByGradle/JobsJavaBarcode/README.md) | [二维码与条形码](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/ExtraLabs.java) | 通过 | [JVM · 4 项](../JobsByGradle/JobsJavaBarcode/.官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaBarcode/.官网/index.html) |
+| [JobsJavaTimer](../JobsByGradle/JobsJavaTimer/README.md) | [计时与防抖](../demos/src/main/java/com/jobs/androidjava/demos/Sections/timers/TimerLabs.java) | 通过 | [JVM · 6 项](../JobsByGradle/JobsJavaTimer/.官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaTimer/.官网/index.html) |
+| [JobsJavaNetworking](../JobsByGradle/JobsJavaNetworking/README.md) | [请求与实时通信](../demos/src/main/java/com/jobs/androidjava/demos/Sections/networking/NetworkLabs.java) | 通过 | [JVM · 7 项](../JobsByGradle/JobsJavaNetworking/.官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaNetworking/.官网/index.html) |
+| [JobsJavaClipboard](../JobsByGradle/JobsJavaClipboard/README.md) | [系统剪贴板](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/ToolLabs.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaClipboard/.官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaClipboard/.官网/index.html) |
+| [JobsJavaPDF](../JobsByGradle/JobsJavaPDF/README.md) | [PDF 生成与翻页](../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/ExtraLabs.java) | 通过 | [设备 · 1 项](../JobsByGradle/JobsJavaPDF/.官网/验证记录.json) | [查看演示](../JobsByGradle/JobsJavaPDF/.官网/index.html) |
 
 ### 4.2、<span id="rebuild">组件命名与多语言回归</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -210,9 +211,10 @@ adb exec-out run-as com.jobs.androidjava tar -cf - -C files/route-audit en > bui
 - [逐页测试](../app/src/androidTest/java/com/jobs/androidjava/RouteThemeTest.java)在 540 × 960、210 dpi 窗口采集 270 × 480 JPEG。核对 4,132 组原生文本与背景色采样。扫描取最近的可识别不透明底色，九宫格和朋友圈的白色播放标记另有深色半透明背景。已结合截图复核这两处。记录用于定位疑点，不能据此认定所有图层都通过无障碍对比度测试。
 - 主工程、13 个组件 AAR、独立接入示例、17 项 JVM 测试、13 项组件设备测试和 3 项宿主设备测试通过。主应用与 13 个组件的 Lint 汇总为 0 错误、9 条警告。应用及测试包摘要与截图批次相符。离线浏览器逐一解码四组截图并检查路由锚点。部分首帧出现视频封面占位、随机验证码差异，或返水页签在布局后才滚动到选中内容。未穷举弹窗、每个滚动位置、实体设备、其他 Android 版本或全部语言与主题的组合。
 - 本地浏览器核对项目官网、组件目录与 13 个组件站点，在 390 像素宽度下切换三种模式、验证手动选择刷新后恢复、跟随系统时响应明暗变化。网页偏好保存在浏览器，独立于 App。
-- 2026-12-27 在[工程官网](../官网/index.html)与[本地组件目录](../JobsByGradle/官网/index.html)及 13 个子站逐页核对三种主题、十种语言与跟随系统。桌面 Chrome 断网实测 320 和 1360 像素、刷新恢复，工程首页另验 390、768 和 1080 像素。[工程偏好](../官网/preferences.js)使用 `JobsAndroidJavaBaseConfigDemo.main.` 前缀，[组件主题](../JobsByGradle/官网/Site.js)使用 `jobs.gradle.theme`，[语言控件](../JobsByGradle/官网/Language.js)使用 `jobs-component-language`。禁用存储时可在当前页切换。
-- 已核对[离线词典](../JobsByGradle/官网/LanguageData.js)和[生成、导出流程](../Scripts/组件官网.mjs/README.md)。目录搜索和筛选、示例选中项及源码在切换时保留。英文模式实测导出页中两类流程图、主要正文与演示反馈。部分语种的技术说明、图表和演示保留原文，未逐句审校或上线。
-- 2026-12-27 [组件目录分类环图](../JobsByGradle/官网/index.html)按全量组件清单显示各组数量和占比，百分比独立四舍五入到一位小数。圆心默认显示总数，点选扇区或图例后显示分类及数量并筛选列表，再次点击取消。筛选不改变占比分母，刷新后恢复全部分类，不保存选中项。[绘制与交互](../JobsByGradle/官网/Scene.js)及[布局](../JobsByGradle/官网/Site.css)已在 Chrome 离线验证源码和导出页，覆盖 320、390、768、1360 像素、三种主题、十种语言、五组点选、WebGL 和二维回退。见[桌面截图](./JobsByGradle/官网分类占比.png)及[窄屏截图](./JobsByGradle/官网分类占比-窄屏.png)，未做真机或线上验证。
+- 2026-12-27 在[工程官网](../.官网/index.html)与[本地组件目录](../JobsByGradle/.官网/index.html)及 13 个子站逐页核对三种主题、十种语言与跟随系统。桌面 Chrome 断网实测 320 和 1360 像素、刷新恢复，工程首页另验 390、768 和 1080 像素。[工程偏好](../.官网/preferences.js)使用 `JobsAndroidJavaBaseConfigDemo.main.` 前缀，[组件主题](../JobsByGradle/.官网/Site.js)使用 `jobs.gradle.theme`，[语言控件](../JobsByGradle/.官网/Language.js)使用 `jobs-component-language`。禁用存储时可在当前页切换。
+- 已核对[离线词典](../JobsByGradle/.官网/LanguageData.js)和[生成、导出流程](../Scripts/组件官网.mjs/README.md)。目录搜索和筛选、示例选中项及源码在切换时保留。英文模式实测导出页中两类流程图、主要正文与演示反馈。部分语种的技术说明、图表和演示保留原文，未逐句审校或上线。
+- 2026-12-28 官网版本区间　[生成器](../Scripts/组件官网.mjs/组件官网.mjs)按各库 `minSdk` 展示 API 区间，[目录](../JobsByGradle/.官网/index.html)取各库的交集。当前 13 个组件均为 `[26, +∞)`。区间随页面加载，无独立偏好或持久化。离线 [**Chrome**](https://www.google.com/chrome/) 核对 14 页，覆盖 320、375、1280 像素、十种语言切换、三种主题与刷新恢复。未发布。
+- 2026-12-27 [组件目录分类环图](../JobsByGradle/.官网/index.html)按全量组件清单显示各组数量和占比，百分比独立四舍五入到一位小数。圆心默认显示总数，点选扇区或图例后显示分类及数量并筛选列表，再次点击取消。筛选不改变占比分母，刷新后恢复全部分类，不保存选中项。[绘制与交互](../JobsByGradle/.官网/Scene.js)及[布局](../JobsByGradle/.官网/Site.css)已在 Chrome 离线验证源码和导出页，覆盖 320、390、768、1360 像素、三种主题、十种语言、五组点选、WebGL 和二维回退。见[桌面截图](./JobsByGradle/官网分类占比.png)及[窄屏截图](./JobsByGradle/官网分类占比-窄屏.png)，未做真机或线上验证。
 
 ### 6.1、<span id="repeat-route-themes">复验方法</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

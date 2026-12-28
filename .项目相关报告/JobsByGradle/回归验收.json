@@ -92,7 +92,7 @@
         "5bac521c1f625331129eef73ad4857f03b4d1ad3f541176776e0733211deec4e"
       ],
       "sourceChangesAfterRename": [],
-      "report": "JobsByGradle/JobsJavaUI/官网/验证记录.json"
+      "report": "JobsByGradle/JobsJavaUI/.官网/验证记录.json"
     },
     {
       "module": "JobsJavaAuth",
@@ -109,7 +109,7 @@
         "fc5a8b96896c3af3079f2147ee2d095b7f26bc8410cd4014133f4ffec3037954"
       ],
       "sourceChangesAfterRename": [],
-      "report": "JobsByGradle/JobsJavaAuth/官网/验证记录.json"
+      "report": "JobsByGradle/JobsJavaAuth/.官网/验证记录.json"
     },
     {
       "module": "JobsJavaAvatar",
@@ -126,7 +126,7 @@
         "4966ffd1759d5c7a328a1b9b94dbb4a412cbc6bd435c09a437a80f6205245152"
       ],
       "sourceChangesAfterRename": [],
-      "report": "JobsByGradle/JobsJavaAvatar/官网/验证记录.json"
+      "report": "JobsByGradle/JobsJavaAvatar/.官网/验证记录.json"
     },
     {
       "module": "JobsJavaRefresh",
@@ -144,7 +144,7 @@
         "b46ff84e5245283c34b493c2bd9947ec452431822dbb657d70d6589785ba4b09"
       ],
       "sourceChangesAfterRename": [],
-      "report": "JobsByGradle/JobsJavaRefresh/官网/验证记录.json"
+      "report": "JobsByGradle/JobsJavaRefresh/.官网/验证记录.json"
     },
     {
       "module": "JobsJavaPhotoSource",
@@ -161,7 +161,7 @@
         "e8fcda183beb8b3272b3a450612b83c29f90584e338ece0f8d635dfced0948fc"
       ],
       "sourceChangesAfterRename": [],
-      "report": "JobsByGradle/JobsJavaPhotoSource/官网/验证记录.json"
+      "report": "JobsByGradle/JobsJavaPhotoSource/.官网/验证记录.json"
     },
     {
       "module": "JobsJavaMessages",
@@ -178,7 +178,7 @@
         "3e303f2fa34a55ebf50168aaad3d2c1f1ab01577620e7cab631b84ad1cacdcd3"
       ],
       "sourceChangesAfterRename": [],
-      "report": "JobsByGradle/JobsJavaMessages/官网/验证记录.json"
+      "report": "JobsByGradle/JobsJavaMessages/.官网/验证记录.json"
     },
     {
       "module": "JobsJavaMediaGrid",
@@ -200,7 +200,7 @@
         "src/main/java/com/jobs/mediagrid/JobsMediaGrid.java",
         "src/main/java/com/jobs/mediagrid/JobsMediaPreview.java"
       ],
-      "report": "JobsByGradle/JobsJavaMediaGrid/官网/验证记录.json"
+      "report": "JobsByGradle/JobsJavaMediaGrid/.官网/验证记录.json"
     },
     {
       "module": "JobsJavaMobileDB",
@@ -217,7 +217,7 @@
         "55eeffdb43b04f683a51bbf1c5dd20cb0af398a7beb598dc8bf8038e5e7748c5"
       ],
       "sourceChangesAfterRename": [],
-      "report": "JobsByGradle/JobsJavaMobileDB/官网/验证记录.json"
+      "report": "JobsByGradle/JobsJavaMobileDB/.官网/验证记录.json"
     },
     {
       "module": "JobsJavaBarcode",
@@ -237,7 +237,7 @@
         "e8376632b137dacd266fc4ac379d99109a7f85b315d2ba67f83fa289fb248571"
       ],
       "sourceChangesAfterRename": [],
-      "report": "JobsByGradle/JobsJavaBarcode/官网/验证记录.json"
+      "report": "JobsByGradle/JobsJavaBarcode/.官网/验证记录.json"
     },
     {
       "module": "JobsJavaTimer",
@@ -259,7 +259,7 @@
         "2e0e13a199c23bad6e8379888836f6d3130e9adffe06a95339bbdc4bd3898a68"
       ],
       "sourceChangesAfterRename": [],
-      "report": "JobsByGradle/JobsJavaTimer/官网/验证记录.json"
+      "report": "JobsByGradle/JobsJavaTimer/.官网/验证记录.json"
     },
     {
       "module": "JobsJavaNetworking",
@@ -282,7 +282,7 @@
         "748018218292a1f512395fa1d869e69aef0112d85649854a83ce8aa7e5746035"
       ],
       "sourceChangesAfterRename": [],
-      "report": "JobsByGradle/JobsJavaNetworking/官网/验证记录.json"
+      "report": "JobsByGradle/JobsJavaNetworking/.官网/验证记录.json"
     },
     {
       "module": "JobsJavaClipboard",
@@ -299,7 +299,7 @@
         "b2f54380a613b336ada3da0c26e0971b2b55e3fd3cefd8e88e0d3fd839763742"
       ],
       "sourceChangesAfterRename": [],
-      "report": "JobsByGradle/JobsJavaClipboard/官网/验证记录.json"
+      "report": "JobsByGradle/JobsJavaClipboard/.官网/验证记录.json"
     },
     {
       "module": "JobsJavaPDF",
@@ -316,7 +316,7 @@
         "e770d6776cf61478b618293befa93e51eb1545df7189e3b42ed5e3f89164ce45"
       ],
       "sourceChangesAfterRename": [],
-      "report": "JobsByGradle/JobsJavaPDF/官网/验证记录.json"
+      "report": "JobsByGradle/JobsJavaPDF/.官网/验证记录.json"
     }
   ],
   "lint": [

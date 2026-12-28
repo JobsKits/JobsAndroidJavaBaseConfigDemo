@@ -48,6 +48,6 @@ adb -s "$ANDROID_SERIAL" shell am start -n com.jobs.example.java/com.jobs.exampl
 | 滚至顶部下拉 | JobsJavaRefresh 显示递增次数并结束刷新。计数只在当前页面有效 |
 | 填写模拟表单 | JobsJavaAuth 使用 8 位示例口令下限，提交后返回离线提示。禁止填入真实凭据 |
 
-[本页维护规约](./AGENTS.md) · [组件官网](../官网/index.html)
+[本页维护规约](./AGENTS.md) · [组件官网](../.官网/index.html)
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

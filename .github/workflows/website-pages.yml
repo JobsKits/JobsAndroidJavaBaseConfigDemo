@@ -27,16 +27,16 @@ jobs:
       - name: Verify project dependency data
         run: |
           node Scripts/dependency-graph.mjs --check
-          node 官网/Tools/site.mjs --check
+          node .官网/Tools/site.mjs --check
       - name: Check component docs and export the public site
         shell: bash
         run: |
-          node --check JobsByGradle/官网/Scene.js
-          node --check JobsByGradle/官网/Site.js
+          node --check JobsByGradle/.官网/Scene.js
+          node --check JobsByGradle/.官网/Site.js
           node Scripts/组件官网.mjs/组件官网.mjs --check
           node Scripts/组件官网.mjs/导出.mjs "$RUNNER_TEMP/site"
       - name: Merge the project site with its component directory
-        run: node 官网/Tools/site.mjs --export "$RUNNER_TEMP/site"
+        run: node .官网/Tools/site.mjs --export "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/site

@@ -23,11 +23,11 @@
 
 > 当前总行数：23（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[生成器](./组件官网.mjs) 读取[组件清单](../../JobsByGradle/modules.gradle)、Gradle 配置、同语言源码、真实调用、各库 `官网/组件.json` 与 `官网/验证记录.json`。生成组件目录、各库 README、规约和站点。使用 Node.js 24，无需安装 npm 依赖。
+[生成器](./组件官网.mjs) 读取[组件清单](../../JobsByGradle/modules.gradle)、Gradle 配置、同语言源码、真实调用、各库 `.官网/组件.json` 与 `.官网/验证记录.json`。生成组件目录、各库 README、规约和站点。使用 Node.js 24，无需安装 npm 依赖。
 
 ## 一、<span id="check">检查已保存的页面</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-从子仓根执行。`--check` 只读，能同时识别本机 Markdown 目录标记和仓库存储的展开目录。无参数运行会同步生成文件。官网正文或交互需要分别修改组件资料、[生成器](./组件官网.mjs)、[演示](../../JobsByGradle/官网/Scene.js)、[控制逻辑](../../JobsByGradle/官网/Site.js)或[样式](../../JobsByGradle/官网/Site.css)。数据库分发说明的源片段位于[模板](./原生库说明.md.inc)。
+从子仓根执行。`--check` 只读，能同时识别本机 Markdown 目录标记和仓库存储的展开目录。无参数运行会同步生成文件。官网正文或交互需要分别修改组件资料、[生成器](./组件官网.mjs)、[演示](../../JobsByGradle/.官网/Scene.js)、[控制逻辑](../../JobsByGradle/.官网/Site.js)或[样式](../../JobsByGradle/.官网/Site.css)。数据库分发说明的源片段位于[模板](./原生库说明.md.inc)。
 
 ```bash
 node Scripts/组件官网.mjs/组件官网.mjs --check
@@ -51,7 +51,7 @@ node Scripts/组件官网.mjs/组件官网.mjs --check
 
 ## 三、<span id="publish">本地预览和发布边界</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-直接打开[汇总页](../../JobsByGradle/官网/index.html)。顶栏并排提供主题与语言，均默认跟随系统。浏览器本地保存选择，禁用存储时只在当前页生效。更新界面与动态提示时同时核对[公共词典和选择器](../../JobsByGradle/官网/Language.js)与[组件文案](../../JobsByGradle/官网/LanguageData.js)，包名、接口和示例保留原文。逐站核对三种主题、十种语言与系统跟随、刷新恢复、手机宽度、目录过滤、三维操作、无 WebGL 时的二维降级、流程图缩放、代码复制和依赖链接。Three.js 与 Mermaid 随站加载，保留其许可。演示使用本地样本，实际 Android 行为以设备结果为准。
+直接打开[汇总页](../../JobsByGradle/.官网/index.html)。顶栏并排提供主题与语言，均默认跟随系统。浏览器本地保存选择，禁用存储时只在当前页生效。更新界面与动态提示时同时核对[公共词典和选择器](../../JobsByGradle/.官网/Language.js)与[组件文案](../../JobsByGradle/.官网/LanguageData.js)，包名、接口和示例保留原文。逐站核对三种主题、十种语言与系统跟随、刷新恢复、手机宽度、目录过滤、三维操作、无 WebGL 时的二维降级、流程图缩放、代码复制和依赖链接。Three.js 与 Mermaid 随站加载，保留其许可。演示使用本地样本，实际 Android 行为以设备结果为准。
 
 分类环图按组件清单计算各组数量和占比，百分比按当前语言显示一位小数。更新清单后，对照图例检查每个扇区。点选数字应按组筛选，再点一次恢复全部，分母始终为完整清单的组件总数。分别在三维模式和二维回退下复查，窄屏注意最小扇区的文字边距。
 

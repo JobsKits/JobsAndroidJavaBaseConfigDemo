@@ -26,7 +26,7 @@
 
 从单调时钟计算经过时间，提供秒表、倒计时、防抖、节流和可取消的周期任务。
 
-[本地官网](./官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/JobsByGradle/JobsJavaTimer/) · [目录](../README.md) · [真实调用](../../demos/src/main/java/com/jobs/androidjava/demos/Sections/timers/TimerLabs.java) · [规约](./AGENTS.md)。线上状态以部署结果为准。
+[本地官网](./.官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/JobsByGradle/JobsJavaTimer/) · [目录](../README.md) · [真实调用](../../demos/src/main/java/com/jobs/androidjava/demos/Sections/timers/TimerLabs.java) · [规约](./AGENTS.md)。线上状态以部署结果为准。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、使用与约束 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
@@ -84,7 +84,7 @@ flowchart TD
 
 **87/100**　工程自评。库构建 30/30，已生成 JobsJavaTimer-debug.aar。宿主接入 25/25，主工程及最小宿主完成构建。计时和取消 27/30，已验证暂停恢复、节流边界、防抖替换与取消。运行环境 5/15，已覆盖JBR 25 · JUnit 4。
 
-2026-12-26 · JBR 25 · JUnit 4 · 6 项通过。暂停恢复、节流边界、防抖替换与取消。 [逐项记录](./官网/验证记录.json)
+2026-12-26 · JBR 25 · JUnit 4 · 6 项通过。暂停恢复、节流边界、防抖替换与取消。 [逐项记录](./.官网/验证记录.json)
 
 **待验**　使用可控时钟测试，未实测深度休眠和负载抖动。 尚未进行真机验证。
 

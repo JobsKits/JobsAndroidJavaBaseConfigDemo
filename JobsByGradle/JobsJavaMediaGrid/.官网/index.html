@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-page="JobsJavaMediaGrid">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JobsJavaMediaGrid</title><meta name="description" content="按稳定 ID 去重，按三列呈现最多九项媒体。支持拖动换位、拖入删除区以及只读预览。">
+<script>let mode='auto';try{const value=localStorage.getItem('jobs.gradle.theme');if(['dark','light'].includes(value))mode=value}catch{}document.documentElement.dataset.theme=mode</script>
+<link rel="stylesheet" href="../../.官网/Site.css">
+<script defer src="../../.官网/Three.js"></script>
+<script defer src="../../.官网/Scene.js"></script>
+<script defer src="../../.官网/Mermaid.js"></script>
+<script defer src="../../.官网/Site.js"></script>
+<script defer src="../../.官网/LanguageData.js"></script>
+<script defer src="../../.官网/Language.js"></script>
+</head>
+<body id="top"><header><div class="wrap bar"><a class="brand" href="../../.官网/index.html"><i></i>JobsJavaMediaGrid</a>
+<nav><a href="#env">适用环境</a><a href="#use">接入示例</a><a href="#flow">架构与流程</a><a href="#storage">数据库与版本</a><a href="#quality">工程评分</a></nav>
+<select id="theme" aria-label="主题"><option value="auto">跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select></div></header>
+<main class="wrap"><div class="hero"><div><a class="back" href="../../.官网/index.html">← Android Java/JobsByGradle</a>
+<h1>JobsJavaMediaGrid</h1><h3>九宫格与预览</h3><p>按稳定 ID 去重，按三列呈现最多九项媒体。支持拖动换位、拖入删除区以及只读预览。</p><p class="small">打开九宫格，编辑模式点击末尾的添加格。只读模式点按或长按进入全屏。</p>
+<a href="https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/blob/main/demos/src/main/java/com/jobs/androidjava/demos/Sections/media-and-navigation/MediaGridLab.java" class="source" target="_blank" rel="noopener noreferrer">查看 Java 调用<span aria-hidden="true"> ↗</span></a></div>
+<div class="interactive"><div class="stage"><canvas aria-label="九宫格与预览交互演示"></canvas></div>
+<div class="actions"><button>添加一项</button><button>交换位置</button><button>删除一项</button></div><output aria-live="polite"></output><small>网页演示 · 不调用设备服务</small></div></div>
+<section id="env"><h2>适用环境</h2><div class="stats"><div><b>[26, +∞)</b>适用 API</div><div><b>37.2</b>编译平台</div><div><b>17</b>JVM</div><div><b>0</b>直接依赖</div></div>
+<p>适用 API [26, +∞)，编译平台 37.2，Build Tools 37.0.0，JVM 17。验证使用 AGP 9.5.3、Gradle 9.8.2、JDK 25。</p><div class="deps">无额外 Gradle 运行依赖。</div></section>
+<section id="use"><h2>接入示例</h2><p>复制 JobsJavaMediaGrid 到宿主 JobsByGradle 目录，在根构建脚本声明同版本 com.android.library，保留 Google 与 Maven Central。示例参数由实际页面提供。</p><div class="code"><details open><summary>Gradle</summary><pre><code>// settings.gradle
+include ':JobsJavaMediaGrid'
+project(':JobsJavaMediaGrid').projectDir = file('JobsByGradle/JobsJavaMediaGrid')
+
+// app/build.gradle
+dependencies {
+    implementation project(':JobsJavaMediaGrid')
+}</code></pre></details><button class="copy">复制</button></div><div class="code"><details open><summary>Java</summary><pre><code>JobsMediaGrid grid = new JobsMediaGrid(activity);
+grid.bind(items, true, onAdd, onChange, null);</code></pre></details><button class="copy">复制</button></div><p>本地项使用 Uri。远程预览由 PreviewResolver 提供，切页或退出时取消。Android 9 起可用系统动图解码，更低版本显示静态图。多语言宿主可用 new JobsMediaGrid(activity, panel::t) 传入译文查询函数，预览、音量和错误提示随页面语言更新。</p></section>
+<section id="flow"><h2>架构与流程</h2><h3>模块依赖</h3><div class="graph"><div class="tools"><button aria-label="放大">＋</button><button aria-label="缩小">−</button><button>复位</button></div><div class="viewport"><div class="mermaid">flowchart LR
+    A[&quot;Java 宿主&quot;] --&gt; B[&quot;JobsJavaMediaGrid&quot;]
+    B --&gt; C[&quot;Android SDK&quot;]</div></div></div><div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart LR
+    A[&quot;Java 宿主&quot;] --&gt; B[&quot;JobsJavaMediaGrid&quot;]
+    B --&gt; C[&quot;Android SDK&quot;]</code></pre></details><button class="copy">复制</button></div><h3>调用顺序</h3><div class="graph"><div class="tools"><button aria-label="放大">＋</button><button aria-label="缩小">−</button><button>复位</button></div><div class="viewport"><div class="mermaid">flowchart TD
+    P0[&quot;按 ID 去重并限九项&quot;] --&gt; P1[&quot;计算添加格&quot;] --&gt; P2[&quot;编辑或预览&quot;] --&gt; P3[&quot;回传新顺序&quot;]</div></div></div><div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart TD
+    P0[&quot;按 ID 去重并限九项&quot;] --&gt; P1[&quot;计算添加格&quot;] --&gt; P2[&quot;编辑或预览&quot;] --&gt; P3[&quot;回传新顺序&quot;]</code></pre></details><button class="copy">复制</button></div></section>
+<section id="storage"><h2>数据库与版本</h2><p>组件持有显示列表，文件和访问授权由宿主管理。 <span>官网仅在浏览器本地保存主题和语言。</span></p></section>
+<section id="quality"><h2>工程评分</h2><strong class="score">81<small> / 100</small></strong><p>工程自评。库构建 30/30，已生成 JobsJavaMediaGrid-debug.aar。宿主接入 25/25，主工程及最小宿主完成构建。网格与预览 21/30，已验证去重、添加格位置与只读清空，尾行空位不撑高网格。运行环境 5/15，已覆盖API 36 · arm64 模拟器。</p><mark><span>未验证真机拖拽触感与远程媒体授权。</span> <span>尚未进行真机验证。</span></mark>
+<p><span>2026-12-26 · </span><span>API 36 · arm64 模拟器</span><span> · 2 项通过。去重、添加格位置与只读清空，尾行空位不撑高网格。</span></p><ul class="tests"><li>deduplicatesAndReservesLastSlot</li><li>emptySlotsDoNotStretchTheLastRow</li></ul><div class="code"><details open><summary>复验命令</summary><pre><code>./gradlew :JobsJavaMediaGrid:assembleDebug :JobsJavaMediaGrid:connectedDebugAndroidTest</code></pre></details><button class="copy">复制</button></div></section></main>
+<footer id="end"><div class="wrap">Android Java/JobsByGradle · <a href="https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/tree/main/JobsByGradle" class="" target="_blank" rel="noopener noreferrer">查看源码<span aria-hidden="true"> ↗</span></a> · Three.js r180 · Mermaid 11.17.2</div></footer>
+<aside aria-label="页首与页尾"><button aria-label="回到页首">↑</button><button aria-label="去页尾">↓</button></aside>
+</body></html>

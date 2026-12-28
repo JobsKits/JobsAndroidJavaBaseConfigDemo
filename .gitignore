@@ -21,3 +21,7 @@ local.properties
 /.agents/skills/jobs-markdown-docs/
 /.agents/skills/jobs-macos-shell/
 /.agents/skills/jobs-gui/
+
+# Graphify 生成的图谱、报告和缓存只保留在本机。
+.graphify-out/
+graphify-out/

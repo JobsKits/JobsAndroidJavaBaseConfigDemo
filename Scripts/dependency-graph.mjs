@@ -125,7 +125,7 @@ function replace(path, output) {
 export function syncDependencyGraph(check = false) {
   const data = graph();
   const output = JSON.stringify(data, null, 2) + '\n';
-  const dir = join(root, '官网/Dependencies');
+  const dir = join(root, '.官网/Dependencies');
   for (const folder of [dirname(dir), dir]) {
     const stat = existing(folder);
     if (stat) assert(stat.isDirectory(), '图谱目录无效');

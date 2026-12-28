@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dir = mkdtempSync(join(tmpdir(), 'jobs graph '));
 const read = path => readFileSync(path, 'utf8');
-const graphFile = '官网/Dependencies/graph.json';
+const graphFile = '.官网/Dependencies/graph.json';
 const baseline = read(join(root, graphFile));
 const graph = JSON.parse(baseline);
 const output = join(dir, graphFile);

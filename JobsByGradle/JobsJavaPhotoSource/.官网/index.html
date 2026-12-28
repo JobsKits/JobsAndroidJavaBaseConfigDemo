@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-page="JobsJavaPhotoSource">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JobsJavaPhotoSource</title><meta name="description" content="从底部面板选择相册或相机。先收起面板，再向宿主回调，取消不会触发选择。">
+<script>let mode='auto';try{const value=localStorage.getItem('jobs.gradle.theme');if(['dark','light'].includes(value))mode=value}catch{}document.documentElement.dataset.theme=mode</script>
+<link rel="stylesheet" href="../../.官网/Site.css">
+<script defer src="../../.官网/Three.js"></script>
+<script defer src="../../.官网/Scene.js"></script>
+<script defer src="../../.官网/Mermaid.js"></script>
+<script defer src="../../.官网/Site.js"></script>
+<script defer src="../../.官网/LanguageData.js"></script>
+<script defer src="../../.官网/Language.js"></script>
+</head>
+<body id="top"><header><div class="wrap bar"><a class="brand" href="../../.官网/index.html"><i></i>JobsJavaPhotoSource</a>
+<nav><a href="#env">适用环境</a><a href="#use">接入示例</a><a href="#flow">架构与流程</a><a href="#storage">数据库与版本</a><a href="#quality">工程评分</a></nav>
+<select id="theme" aria-label="主题"><option value="auto">跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select></div></header>
+<main class="wrap"><div class="hero"><div><a class="back" href="../../.官网/index.html">← Android Java/JobsByGradle</a>
+<h1>JobsJavaPhotoSource</h1><h3>照片来源选择</h3><p>从底部面板选择相册或相机。先收起面板，再向宿主回调，取消不会触发选择。</p><p class="small">九宫格进入编辑状态，点击添加格。</p>
+<a href="https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/blob/main/demos/src/main/java/com/jobs/androidjava/demos/Sections/media-and-navigation/MediaGridLab.java" class="source" target="_blank" rel="noopener noreferrer">查看 Java 调用<span aria-hidden="true"> ↗</span></a></div>
+<div class="interactive"><div class="stage"><canvas aria-label="照片来源选择交互演示"></canvas></div>
+<div class="actions"><button>相册</button><button>照相</button><button>取消</button></div><output aria-live="polite"></output><small>网页演示 · 不调用设备服务</small></div></div>
+<section id="env"><h2>适用环境</h2><div class="stats"><div><b>[26, +∞)</b>适用 API</div><div><b>37.2</b>编译平台</div><div><b>17</b>JVM</div><div><b>0</b>直接依赖</div></div>
+<p>适用 API [26, +∞)，编译平台 37.2，Build Tools 37.0.0，JVM 17。验证使用 AGP 9.5.3、Gradle 9.8.2、JDK 25。</p><div class="deps">无额外 Gradle 运行依赖。</div></section>
+<section id="use"><h2>接入示例</h2><p>复制 JobsJavaPhotoSource 到宿主 JobsByGradle 目录，在根构建脚本声明同版本 com.android.library，保留 Google 与 Maven Central。示例参数由实际页面提供。</p><div class="code"><details open><summary>Gradle</summary><pre><code>// settings.gradle
+include ':JobsJavaPhotoSource'
+project(':JobsJavaPhotoSource').projectDir = file('JobsByGradle/JobsJavaPhotoSource')
+
+// app/build.gradle
+dependencies {
+    implementation project(':JobsJavaPhotoSource')
+}</code></pre></details><button class="copy">复制</button></div><div class="code"><details open><summary>Java</summary><pre><code>JobsPhotoSourceSheet.show(activity, style.surface, style.foreground,
+        &quot;相册&quot;, &quot;相机&quot;, &quot;取消&quot;, onAlbum, onCamera);</code></pre></details><button class="copy">复制</button></div><p>组件不申请权限，不启动系统相机。宿主已结束时不打开面板。主题变化导致页面根视图被替换时，面板自动关闭且不派发选择。再次打开时由宿主传入当前主题的背景和文字颜色。</p></section>
+<section id="flow"><h2>架构与流程</h2><h3>模块依赖</h3><div class="graph"><div class="tools"><button aria-label="放大">＋</button><button aria-label="缩小">−</button><button>复位</button></div><div class="viewport"><div class="mermaid">flowchart LR
+    A[&quot;Java 宿主&quot;] --&gt; B[&quot;JobsJavaPhotoSource&quot;]
+    B --&gt; C[&quot;Android SDK&quot;]</div></div></div><div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart LR
+    A[&quot;Java 宿主&quot;] --&gt; B[&quot;JobsJavaPhotoSource&quot;]
+    B --&gt; C[&quot;Android SDK&quot;]</code></pre></details><button class="copy">复制</button></div><h3>调用顺序</h3><div class="graph"><div class="tools"><button aria-label="放大">＋</button><button aria-label="缩小">−</button><button>复位</button></div><div class="viewport"><div class="mermaid">flowchart TD
+    P0[&quot;检查 Activity&quot;] --&gt; P1[&quot;按宿主配色展示来源面板&quot;] --&gt; P2[&quot;关闭面板&quot;] --&gt; P3[&quot;仅主动选择时派发回调&quot;]</div></div></div><div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart TD
+    P0[&quot;检查 Activity&quot;] --&gt; P1[&quot;按宿主配色展示来源面板&quot;] --&gt; P2[&quot;关闭面板&quot;] --&gt; P3[&quot;仅主动选择时派发回调&quot;]</code></pre></details><button class="copy">复制</button></div></section>
+<section id="storage"><h2>数据库与版本</h2><p>仅在内存中维护当前状态，组件不写业务数据库。 <span>官网仅在浏览器本地保存主题和语言。</span></p></section>
+<section id="quality"><h2>工程评分</h2><strong class="score">80<small> / 100</small></strong><p>工程自评。库构建 30/30，已生成 JobsJavaPhotoSource-debug.aar。宿主接入 25/25，主工程及最小宿主完成构建。宿主退出及选择回调 20/30，已验证宿主已结束时安全返回，明暗页面替换后面板关闭且不触发选择。运行环境 5/15，已覆盖API 36 · arm64 模拟器。</p><mark><span>未覆盖实体相机授权和取消返回。</span> <span>尚未进行真机验证。</span></mark>
+<p><span>2026-12-26 · </span><span>API 36 · arm64 模拟器</span><span> · 2 项通过。宿主已结束时安全返回，明暗页面替换后面板关闭且不触发选择。</span></p><ul class="tests"><li>finishedHostDoesNotOpenOrInvokeActions</li><li>replacingPageClosesSheetWithoutSelectingSource</li></ul><div class="code"><details open><summary>复验命令</summary><pre><code>./gradlew :JobsJavaPhotoSource:assembleDebug :JobsJavaPhotoSource:connectedDebugAndroidTest</code></pre></details><button class="copy">复制</button></div></section></main>
+<footer id="end"><div class="wrap">Android Java/JobsByGradle · <a href="https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/tree/main/JobsByGradle" class="" target="_blank" rel="noopener noreferrer">查看源码<span aria-hidden="true"> ↗</span></a> · Three.js r180 · Mermaid 11.17.2</div></footer>
+<aside aria-label="页首与页尾"><button aria-label="回到页首">↑</button><button aria-label="去页尾">↓</button></aside>
+</body></html>

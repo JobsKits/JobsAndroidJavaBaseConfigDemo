@@ -26,7 +26,7 @@
 
 用一个入口生成普通二维码、带中心标记的二维码及 Code 128 条码。调用方只接收 Bitmap。
 
-[本地官网](./官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/JobsByGradle/JobsJavaBarcode/) · [目录](../README.md) · [真实调用](../../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/ExtraLabs.java) · [规约](./AGENTS.md)。线上状态以部署结果为准。
+[本地官网](./.官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/JobsByGradle/JobsJavaBarcode/) · [目录](../README.md) · [真实调用](../../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/ExtraLabs.java) · [规约](./AGENTS.md)。线上状态以部署结果为准。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、使用与约束 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
@@ -83,7 +83,7 @@ flowchart TD
 
 **86/100**　工程自评。库构建 30/30，已生成 JobsJavaBarcode-debug.aar。宿主接入 25/25，主工程及最小宿主完成构建。码制与回读 26/30，已验证中文回读、中心遮挡、Code 128 与非法输入。运行环境 5/15，已覆盖JBR 25 · JUnit 4。
 
-2026-12-26 · JBR 25 · JUnit 4 · 4 项通过。中文回读、中心遮挡、Code 128 与非法输入。 [逐项记录](./官网/验证记录.json)
+2026-12-26 · JBR 25 · JUnit 4 · 4 项通过。中文回读、中心遮挡、Code 128 与非法输入。 [逐项记录](./.官网/验证记录.json)
 
 **待验**　未实测实体相机的远距离读码率。 尚未进行真机验证。
 

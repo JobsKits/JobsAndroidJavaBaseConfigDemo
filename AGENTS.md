@@ -58,8 +58,8 @@ node .jobs-markdown-toc/MarkdownToc.mjs verify
 ## 四、<span id="website-sync">按差异同步官网</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 每次项目代码有变更，同轮对照 [**Git**](https://git-scm.com/) 的 `git status --short`、`git diff --name-status` 与 `git diff --cached --name-status`，覆盖未跟踪、移动和删除。已提交的区间用明确的基线和目标核对。只检查并更新受影响的入口、行为与说明，无可见影响时记录判断依据，保留其他改动。
-- [项目官网](./官网/index.html)使用完整名称 `JobsAndroidJavaBaseConfigDemo`。组件 API、接入或验证变化同步该包说明、示例、单包官网、[JobsByGradle 目录](./JobsByGradle/官网/index.html)与对应项目入口。路由、交互和资源变化复验站内展示，区分网页模拟和设备实测。工程流程、脚本或测试结果变化更新对应说明及证据。
-- settings.gradle、JobsByGradle/modules.gradle、主工程与独立示例的 build.gradle 改变时，按[脚本说明](./Scripts/README.md#dependency-graph)更新[依赖底稿](./官网/Dependencies/graph.json)。人从项目官网查上下游，AI 读同一份文件，禁止手改生成数据或另存长报告。代码、发布资源、脚本及 `.项目相关报告/` 分开管理，排除密钥、机器路径、缓存和厂商源码。
+- [项目官网](./.官网/index.html)使用完整名称 `JobsAndroidJavaBaseConfigDemo`。组件 API、接入或验证变化同步该包说明、示例、单包官网、[JobsByGradle 目录](./JobsByGradle/.官网/index.html)与对应项目入口。路由、交互和资源变化复验站内展示，区分网页模拟和设备实测。工程流程、脚本或测试结果变化更新对应说明及证据。
+- settings.gradle、JobsByGradle/modules.gradle、主工程与独立示例的 build.gradle 改变时，按[脚本说明](./Scripts/README.md#dependency-graph)更新[依赖底稿](./.官网/Dependencies/graph.json)。人从项目官网查上下游，AI 读同一份文件，禁止手改生成数据或另存长报告。代码、发布资源、脚本及 `.项目相关报告/` 分开管理，排除密钥、机器路径、缓存和厂商源码。
 - 交付前执行 `node Scripts/dependency-graph.mjs --check` 和 `node --test Scripts/dependency-graph.test.mjs`，在项目官网核对受影响的入口、关系和版本。使用 [**GitHub Pages**](https://pages.github.com/) 前确认发布白名单、部署分支和交互页面。提交与推送需要明确授权，不联动父仓或其他平台。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

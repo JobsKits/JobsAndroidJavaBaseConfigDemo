@@ -26,7 +26,7 @@
 
 通过稳定标识配置标题、摘要、置顶和侧滑动作。支持自定义行、选择控件和删除确认。
 
-[本地官网](./官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/JobsByGradle/JobsJavaMessages/) · [目录](../README.md) · [真实调用](../../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) · [规约](./AGENTS.md)。线上状态以部署结果为准。
+[本地官网](./.官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/JobsByGradle/JobsJavaMessages/) · [目录](../README.md) · [真实调用](../../demos/src/main/java/com/jobs/androidjava/demos/Sections/shared/BusinessLabs.java) · [规约](./AGENTS.md)。线上状态以部署结果为准。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、使用与约束 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
@@ -84,7 +84,7 @@ flowchart TD
 
 **82/100**　工程自评。库构建 30/30，已生成 JobsJavaMessages-debug.aar。宿主接入 25/25，主工程及最小宿主完成构建。操作配置与侧滑 22/30，已验证侧滑动作列表快照、空动作列表和回调置顶。运行环境 5/15，已覆盖API 36 · arm64 模拟器。
 
-2026-12-26 · API 36 · arm64 模拟器 · 1 项通过。侧滑动作列表快照、空动作列表和回调置顶。 [逐项记录](./官网/验证记录.json)
+2026-12-26 · API 36 · arm64 模拟器 · 1 项通过。侧滑动作列表快照、空动作列表和回调置顶。 [逐项记录](./.官网/验证记录.json)
 
 **待验**　未验证无障碍服务下的整组多选。 尚未进行真机验证。
 

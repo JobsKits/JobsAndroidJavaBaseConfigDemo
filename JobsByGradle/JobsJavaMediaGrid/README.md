@@ -26,7 +26,7 @@
 
 按稳定 ID 去重，按三列呈现最多九项媒体。支持拖动换位、拖入删除区以及只读预览。
 
-[本地官网](./官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/JobsByGradle/JobsJavaMediaGrid/) · [目录](../README.md) · [真实调用](../../demos/src/main/java/com/jobs/androidjava/demos/Sections/media-and-navigation/MediaGridLab.java) · [规约](./AGENTS.md)。线上状态以部署结果为准。
+[本地官网](./.官网/index.html)和各子站顶栏可切换三种主题与十种语言，默认跟随系统。浏览器保存选择，示例代码保留原文。 [Pages 发布路径](https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/JobsByGradle/JobsJavaMediaGrid/) · [目录](../README.md) · [真实调用](../../demos/src/main/java/com/jobs/androidjava/demos/Sections/media-and-navigation/MediaGridLab.java) · [规约](./AGENTS.md)。线上状态以部署结果为准。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、使用与约束 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
@@ -83,7 +83,7 @@ flowchart TD
 
 **81/100**　工程自评。库构建 30/30，已生成 JobsJavaMediaGrid-debug.aar。宿主接入 25/25，主工程及最小宿主完成构建。网格与预览 21/30，已验证去重、添加格位置与只读清空，尾行空位不撑高网格。运行环境 5/15，已覆盖API 36 · arm64 模拟器。
 
-2026-12-26 · API 36 · arm64 模拟器 · 2 项通过。去重、添加格位置与只读清空，尾行空位不撑高网格。 [逐项记录](./官网/验证记录.json)
+2026-12-26 · API 36 · arm64 模拟器 · 2 项通过。去重、添加格位置与只读清空，尾行空位不撑高网格。 [逐项记录](./.官网/验证记录.json)
 
 **待验**　未验证真机拖拽触感与远程媒体授权。 尚未进行真机验证。
 
