@@ -26,7 +26,7 @@
 
 | 已接入 | 部分实现 | 子目录 | 待移植 | 总计 |
 | --- | --- | --- | --- | --- |
-| 108 | 6 | 6 | 53 | 173 |
+| 108 | 8 | 6 | 51 | 173 |
 
 「已接入」对应可执行的本地实现或平台适配。「部分实现」对应具体行为受平台接口或演示环境限制。源码接通与运行回归见资产盘点。 [路由注册](../demos/src/main/java/com/jobs/androidjava/demos/DemoRegistry.java)
 
@@ -129,8 +129,8 @@
 | 网络请求 | ↔️ WebSocket 双向通信 | `JobsWebSocketDemoVC` | 已接入 | [LanChatLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/networking/LanChatLab.java) · [JobsJavaNetworking](../JobsByGradle/JobsJavaNetworking/) | 可编辑局域网地址、双向文本 |
 | 网络请求 | 🛜 Moya网络请求框架 | `MoyaDemoVC` | 已接入 | [NetworkLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/networking/NetworkLabs.java) | — |
 | 网络请求 | 🛜 Alamofire网络请求框架 | `AFDemoVC` | 已接入 | [NetworkLabs.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/networking/NetworkLabs.java) | — |
-| 设备适配 | 🚀 Unity | `UnityDemoVC` | 待移植 | — | — |
-| 设备适配 | 🐦 Swift ➤ Flutter | `FlutterDemoVC` | 待移植 | — | — |
+| 设备适配 | 🚀 Unity | `UnityDemoVC` | 部分实现 | [EngineBridgeLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/device-integrations/EngineBridgeLab.java) | — |
+| 设备适配 | 🐦 Swift ➤ Flutter | `FlutterDemoVC` | 部分实现 | [EngineBridgeLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/device-integrations/EngineBridgeLab.java) | — |
 | 直播项目相关 | JobsRemoteKits | `JobsRemoteKitsDemo` | 已接入 | [JobsRemoteKitsLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/live-media/JobsRemoteKitsLab.java) | — |
 | 直播项目相关 | ⏺️ 本地录制到系统相册 | `HKLocalRecordVC` | 待移植 | — | — |
 | 直播项目相关 | 🌘 直播间@滚动留言 | `LiveCommentDemoVC` | 待移植 | — | — |

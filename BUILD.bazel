@@ -1,0 +1,44 @@
+load("//:Bazel/build.bzl", "jobs_build", "jobs_command", "jobs_test")
+
+# Keep the Gradle registry authoritative. Its verification task checks this inventory.
+LIBRARIES = glob(["JobsByGradle/Jobs*/build.gradle"], allow_empty = False)
+
+SOURCES = LIBRARIES + glob(
+    [
+        "*.gradle",
+        "gradle.properties",
+        "gradlew",
+        "gradle/**",
+        "Scripts/dependency-graph.gradle",
+        "Scripts/dependency-graph.mjs",
+        "app/build.gradle",
+        "app/src/**",
+        "demos/build.gradle",
+        "demos/src/**",
+        "shell/build.gradle",
+        "shell/src/**",
+        "JobsByGradle/*.gradle",
+        "JobsByGradle/Jobs*/src/**",
+        "JobsByGradle/Jobs*/*.md",
+        "JobsByGradle/Jobs*/.官网/*.json",
+        "JobsByGradle/Jobs*/.官网/index.html",
+        "JobsByGradle/Example/*.gradle",
+        "JobsByGradle/Example/gradle.properties",
+        "JobsByGradle/Example/consumer/build.gradle",
+        "JobsByGradle/Example/consumer/src/**",
+    ],
+    exclude = ["**/.DS_Store"],
+)
+
+jobs_command(name = "prepare")
+jobs_command(name = "verify")
+jobs_test(name = "tests", srcs = SOURCES, timeout = "long")
+
+jobs_build(name = "assemble", srcs = SOURCES)
+jobs_build(name = "checked", mode = "verify", srcs = SOURCES, tags = ["manual"])
+jobs_build(name = "example", srcs = SOURCES, tags = ["manual"])
+
+[
+    jobs_build(name = path.split("/")[1], srcs = SOURCES, tags = ["manual"])
+    for path in LIBRARIES
+]

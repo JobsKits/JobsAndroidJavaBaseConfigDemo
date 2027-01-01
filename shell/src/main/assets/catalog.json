@@ -803,7 +803,7 @@
     "children": [
       {
         "id": "UnityDemoVC",
-        "title": "🚀 Unity",
+        "title": "🚀 Unity WebGL",
         "subtitle": "UnityDemoVC",
         "swiftType": "UnityDemoVC",
         "icon": "cube",
@@ -812,7 +812,7 @@
       },
       {
         "id": "FlutterDemoVC",
-        "title": "🐦 Swift ➤ Flutter",
+        "title": "🐦 Flutter Web",
         "subtitle": "FlutterDemoVC",
         "swiftType": "FlutterDemoVC",
         "icon": "arrow.left.arrow.right",

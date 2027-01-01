@@ -120,6 +120,7 @@ dt{font-weight:650}
 dd{color:var(--light);min-width:0}
 #notes{font-size:14px;margin-top:6px}
 code{font-size:13px;color:var(--ink)}
+#bazel code{display:block;line-height:1.8;user-select:all}
 footer{justify-content:space-between;font-size:13px;color:var(--light);padding:0 0 32px;overflow-wrap:anywhere}
 #jump{position:fixed;z-index:6;bottom:18px;right:10px;box-shadow:0 3px 15px #12384f18;border-radius:14px;border:1px solid var(--border);overflow:hidden}
 #jump button{display:block}
@@ -146,7 +147,7 @@ footer{justify-content:space-between;font-size:13px;color:var(--light);padding:0
  h2{font-size:18px}
  .tabs button{font-size:13px;padding:3px 9px}
  #stats{grid-column:1/-1;margin:0}
- #sources .heading{height:54px;grid-template-rows:54px}
+ #bazel .heading,#sources .heading{height:54px;grid-template-rows:54px}
  .workbench{display:block}
  .browser{padding:10px 12px;border:0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
  #results{grid-column:1/-1;min-height:0;height:auto;max-height:115px;display:flex;align-items:stretch;gap:7px;flex-wrap:wrap}
@@ -188,7 +189,7 @@ footer{justify-content:space-between;font-size:13px;color:var(--light);padding:0
 @media(max-width:360px){
  .heading{height:auto;min-height:var(--head);grid-template:auto auto auto/1fr;gap:4px;padding-block:8px}
  .tabs{justify-self:start}
- #sources .heading{grid-template:54px/1fr auto;min-height:0;padding:0}
+ #bazel .heading,#sources .heading{grid-template:54px/1fr auto;min-height:0;padding:0}
  .bar nav{gap:14px}
 }
 @media(min-width:761px){

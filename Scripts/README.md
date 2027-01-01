@@ -8,7 +8,7 @@
 
 - [Fastlane 本地任务](./fastlane/README.md) · [macOS](./fastlane/【MacOS】🚀Fastlane.command/README.md) 与 [Windows](./fastlane/【WindowsOS】🚀Fastlane.ps1/README.md) 均可检查 SDK、运行 JVM 单测或构建 Debug APK。
 - [项目级 Skills 安装](./ScriptsByAI.command/README.md) 使用 Node.js、npx 和 Skills CLI 安装并更新本工程需要的规则。
-- [应用启动巡检](./【MacOS】🧪设备巡检.command/README.md) 使用 macOS 的 zsh 和 Android SDK 的 ADB，在指定真机或模拟器启动本工程并保存界面树、截图和结果。
+- [应用启动巡检](./【MacOS】🧪设备巡检.command/README.md) 使用 macOS 的 zsh 和 Android SDK 的 ADB，在指定真机或模拟器启动本工程并保存界面树、截图和结果。 [平板选机与窗口复核](./【MacOS】🧪设备巡检.command/README.md#tablet-check)
 - [组件官网](./组件官网.mjs/README.md) 同步组件说明与页面，核对真实调用和测试记录，导出公开站点。
 
 Gradle Wrapper 继续从工程根目录启动，Windows 使用 `gradlew.bat`。

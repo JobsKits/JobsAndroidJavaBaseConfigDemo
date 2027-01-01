@@ -70,7 +70,8 @@ function bind(entry) {
 groups.forEach(group => group.children.forEach(bind))
 assert.equal(ids.size, table.size)
 const remote = read((android ? 'demos/src/main/assets/' : files) + 'jobsremote.html')
-const data = { project, groups, dictionaries, remote }
+const bridge = read((android ? 'demos/src/main/assets/' : files) + 'jobs_bridge.html')
+const data = { project, groups, dictionaries, remote, bridge }
 if (android) {
   // 图码固定为手机端三条样本。使用本仓验证图的原始像素，不调用在线服务。
   data.barcodes = 'data:image/png;base64,' + readFileSync(resolve(root, '.项目相关报告/JobsByGradle/主工程图码.png')).toString('base64')

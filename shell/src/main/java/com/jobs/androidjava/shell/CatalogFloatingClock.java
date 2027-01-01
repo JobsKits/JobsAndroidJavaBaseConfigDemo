@@ -44,7 +44,6 @@ public final class CatalogFloatingClock extends TextView {
         setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         setGravity(Gravity.CENTER);
         setPadding(dp(15), dp(7), dp(15), dp(7));
-        setMaxWidth(Math.round(getResources().getDisplayMetrics().widthPixels * .68f));
         setFocusable(true);
         setOnClickListener(view -> open.run());
         setOnLongClickListener(view -> {
@@ -65,6 +64,11 @@ public final class CatalogFloatingClock extends TextView {
         };
         addOnLayoutChangeListener(hostLayoutListener);
         host.addView(this, new FrameLayout.LayoutParams(-2, -2));
+    }
+
+    @Override protected void onMeasure(int widthSpec, int heightSpec) {
+        int limit = Math.round(MeasureSpec.getSize(widthSpec) * .68f);
+        super.onMeasure(MeasureSpec.makeMeasureSpec(limit, MeasureSpec.AT_MOST), heightSpec);
     }
 
     @Override protected void onAttachedToWindow() {

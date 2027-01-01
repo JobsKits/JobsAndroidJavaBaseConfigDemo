@@ -55,6 +55,7 @@
 .phone-app .jp-body,.phone-app .jp-sheet,.phone-app .jp-dialog,.phone-app .jp-drawer { overflow:auto; overscroll-behavior:contain; scrollbar-width:none; touch-action:pan-y }
 .phone-app .jp-body { flex:1; min-height:0; padding:12px 15px 36px; position:relative }
 .phone-app .jp-body.jp-list { padding:8px 25px 32px }
+.phone-app .jp-body.jp-list:has(~ .jp-clock) { padding-top:68px }
 .phone-app:not([data-system="android"]) .jp-body.jp-list { padding-bottom:86px }
 .phone-app .jp-card,.phone-app .jp-panel { border-radius:14px; margin-bottom:12px; background:var(--jp-card); overflow:hidden }
 .phone-app:not([data-system="android"]) .jp-card { margin-bottom:16px }

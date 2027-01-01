@@ -52,18 +52,21 @@ jobs:
             printf "Android SDK root: %s\n" "$ANDROID_HOME"
             sdkmanager --version
             sdkmanager --channel=0 --install --package_file=gradle/android-sdk-packages.txt
+            ruby --version
+            ./bazelw --version
             ./gradlew --version
           } 2>&1 | tee "$RUNNER_TEMP/android-demo-logs/toolchain.log"
 
-      - name: Verify startup inputs, build and lint
+      - name: Verify startup inputs, build and lint with Bazel
         run: |
-          ./gradlew :app:verifyDemoInputs verifyJobsByGradle \
-            --no-daemon --console=plain --max-workers=3 2>&1 | tee "$RUNNER_TEMP/android-demo-logs/build.log"
+          ./bazelw build //:checked 2>&1 | tee "$RUNNER_TEMP/android-demo-logs/build.log"
 
       - name: Build standalone component example
         run: |
-          ./gradlew -p JobsByGradle/Example :consumer:assembleDebug --no-daemon --console=plain --max-workers=2 2>&1 | tee "$RUNNER_TEMP/android-demo-logs/example.log"
-          test -s JobsByGradle/Example/consumer/build/outputs/apk/debug/consumer-debug.apk
+          ./bazelw build //:example 2>&1 | tee "$RUNNER_TEMP/android-demo-logs/example.log"
+          example=JobsByGradle/Example/consumer/build/outputs/apk/debug/consumer-debug.apk
+          test -s "$example"
+          cmp "$example" "$(./bazelw info bazel-bin)/example.products/consumer-debug.apk"
 
       - name: Verify Android manifest and APK archive
         env:
@@ -75,6 +78,13 @@ jobs:
           build_tools="$(sed -n 's/^build-tools;//p' "$sdk_packages")"
           aapt="$ANDROID_HOME/build-tools/$build_tools/aapt"
           test -s "$apk"
+          products="$(./bazelw info bazel-bin)/checked.products"
+          cmp "$apk" "$products/app-debug.apk"
+          for library in JobsByGradle/Jobs*/build.gradle; do
+            module="${library%/build.gradle}"
+            aar="${module##*/}-debug.aar"
+            cmp "$module/build/outputs/aar/$aar" "$products/$aar"
+          done
           unzip -tq "$apk"
           unzip -Z1 "$apk" > "$RUNNER_TEMP/android-demo-logs/apk-entries.txt"
           grep -Fx 'assets/catalog.json' "$RUNNER_TEMP/android-demo-logs/apk-entries.txt"

@@ -1,6 +1,6 @@
 # **Android**@[**Java**](https://dev.java/)<font color=red>靶场项目</font>蓝皮书📘
 
-[![Android · Java](https://img.shields.io/badge/Android-Java-14765d?logo=android&logoColor=white)](./app/build.gradle) [![minSdk](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsAndroidJavaBaseConfigDemo/main/app/build.gradle&search=minSdk%5Cs*%3D%5Cs*%28%5B0-9%5D%2B%29&replace=%241&label=minSdk&color=0369a1)](./app/build.gradle) [![compileSdk](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsAndroidJavaBaseConfigDemo/main/gradle/android-sdk-packages.txt&search=platforms%3Bandroid-%28%5B0-9.%5D%2B%29&replace=%241&label=compileSdk&color=0f766e)](./gradle/android-sdk-packages.txt) [![Gradle](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsAndroidJavaBaseConfigDemo/main/gradle/wrapper/gradle-wrapper.properties&search=gradle-%28%5B0-9.%5D%2B%29-&replace=%241&label=Gradle&color=19586b&logo=gradle&logoColor=white)](./gradle/wrapper/gradle-wrapper.properties) [![Android Gradle Plugin](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsAndroidJavaBaseConfigDemo/main/build.gradle&search=com%5B.%5Dandroid%5B.%5Dapplication%27%20version%20%27%28%5B0-9.%5D%2B%29%27&replace=%241&label=AGP&color=6554b9)](./build.gradle) [![APK · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsAndroidJavaBaseConfigDemo/native-android-build.yml?branch=main&label=APK&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/actions/workflows/native-android-build.yml?query=branch%3Amain) [![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsAndroidJavaBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo) [![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsAndroidJavaBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/forks) [![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsAndroidJavaBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/issues) [![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsAndroidJavaBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/pulls) [![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsAndroidJavaBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/commits/main/) [![GitHub 按代码字节统计的主要语言占比](https://img.shields.io/github/languages/top/JobsKits/JobsAndroidJavaBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo) [![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsAndroidJavaBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/tree/main)
+[![Bazel 支持](https://img.shields.io/badge/Bazel-%E6%94%AF%E6%8C%81-39843C?logo=bazel&logoColor=white)](#bazel) [![Android · Java](https://img.shields.io/badge/Android-Java-14765d?logo=android&logoColor=white)](./app/build.gradle) [![minSdk](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsAndroidJavaBaseConfigDemo/main/app/build.gradle&search=minSdk%5Cs*%3D%5Cs*%28%5B0-9%5D%2B%29&replace=%241&label=minSdk&color=0369a1)](./app/build.gradle) [![compileSdk](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsAndroidJavaBaseConfigDemo/main/gradle/android-sdk-packages.txt&search=platforms%3Bandroid-%28%5B0-9.%5D%2B%29&replace=%241&label=compileSdk&color=0f766e)](./gradle/android-sdk-packages.txt) [![Gradle](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsAndroidJavaBaseConfigDemo/main/gradle/wrapper/gradle-wrapper.properties&search=gradle-%28%5B0-9.%5D%2B%29-&replace=%241&label=Gradle&color=19586b&logo=gradle&logoColor=white)](./gradle/wrapper/gradle-wrapper.properties) [![Android Gradle Plugin](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsAndroidJavaBaseConfigDemo/main/build.gradle&search=com%5B.%5Dandroid%5B.%5Dapplication%27%20version%20%27%28%5B0-9.%5D%2B%29%27&replace=%241&label=AGP&color=6554b9)](./build.gradle) [![APK · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsAndroidJavaBaseConfigDemo/native-android-build.yml?branch=main&label=APK&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/actions/workflows/native-android-build.yml?query=branch%3Amain) [![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsAndroidJavaBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo) [![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsAndroidJavaBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/forks) [![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsAndroidJavaBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/issues) [![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsAndroidJavaBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/pulls) [![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsAndroidJavaBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/commits/main/) [![GitHub 按代码字节统计的主要语言占比](https://img.shields.io/github/languages/top/JobsKits/JobsAndroidJavaBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo) [![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsAndroidJavaBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsAndroidJavaBaseConfigDemo/tree/main)
 
 ![Jobs出品，必属精品](./.github/assets/JobsAndroidJavaBaseConfigDemo.gif)
 
@@ -11,6 +11,7 @@
 
 - [🔥 前言](#%E5%89%8D%E8%A8%80)
 - [一、构建和运行](#build)
+  - [1.1、用 Bazel 构建 APK 和 AAR](#bazel)
 - [二、模块依赖与页面分发](#architecture)
   - [2.1、应用与本地库](#modules)
   - [2.2、从搜索到页面](#routing)
@@ -22,8 +23,8 @@
   - [3.5、数据库与离线消息](#database)
 - [四、WebSocket 局域网联调](#websocket-chat)
 - [五、自动巡检与工程脚本](#automated-inspection)
-  - [【MacOS】🧪设备巡检.command](#jobs-toc-heading-14)
-  - [ScriptsByAI.command](#jobs-toc-heading-15)
+  - [【MacOS】🧪设备巡检.command](#jobs-toc-heading-15)
+  - [ScriptsByAI.command](#jobs-toc-heading-16)
 - [六、持续集成 GitHub Actions](#github-actions)
 - [七、依赖与项目统计](#scale)
   - [7.1、工具链与直接依赖](#dependencies)
@@ -37,7 +38,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：155（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：172（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 [项目官网](./.官网/index.html) · [交互体验](./.官网/index.html#lab) · [依赖数据](./.官网/Dependencies/graph.json) · [更新及校验](./.官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsAndroidJavaBaseConfigDemo/) · [Fastlane 本地任务](./Scripts/fastlane/README.md) · [Windows 任务菜单](./Scripts/fastlane/【WindowsOS】🚀Fastlane.ps1/README.md)
 
@@ -73,6 +74,32 @@ Windows 使用 `gradlew.bat`。Wrapper 校验固定的 Gradle 发行包摘要，
 如果 Gradle 提示找不到 SDK，先核对 `ANDROID_HOME` 或本机 `local.properties` 的 `sdk.dir`。若输入校验失败，按[校验任务](./app/build.gradle)检查重复 ID、空标题、翻译字典和开屏文件，再核对 [JNI 库](./JobsByGradle/JobsJavaMobileDB/src/main/jniLibs/)是否包含 `arm64-v8a`、`armeabi-v7a` 和 `x86_64`。
 
 日常练习使用 Debug 构建。网络示例既有随包数据，也有实际 HTTPS 请求。离线时可以先打开「JobsNetworking 本地模拟数据」，切换到上传示例时只选择测试文件。
+
+### 1.1、<span id="bazel">用 Bazel 构建 APK 和 AAR</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+在本仓根目录执行。MacOS 和 Linux 使用 [bazelw](./bazelw)，需有 [**Ruby**](https://www.ruby-lang.org/) 和 curl。首次运行会下载并校验[锁定版本](./.bazelversion)的 [**Bazel**](https://bazel.build/)。先按上文准备 JDK 25、Android SDK 和 unzip。
+
+```bash
+./bazelw run //:prepare
+./bazelw build //:assemble
+./bazelw test //:tests
+ls "$(./bazelw info bazel-bin)/assemble.products/"
+```
+
+[构建目标](./BUILD.bazel)调用本仓 [Gradle Wrapper](./gradlew)。`prepare` 校验启动资源与库源码，`assemble` 导出 `app-debug.apk` 和 13 个调试 AAR。`./bazelw build //:JobsJavaUI` 只导出对应组件，`./bazelw build //:example` 单独构建示例的 `consumer-debug.apk`。
+
+`./bazelw run //:verify` 与 `//:tests` 执行同一组 Gradle 检查，覆盖 JVM 测试、Lint、主包和设备测试包编译。需要同时导出产物时，使用 `./bazelw build //:checked`。设备上运行测试仍用 `./gradlew --no-parallel verifyJobsOnDevice`。
+
+```mermaid
+flowchart LR
+    A["bazelw"] --> B["//:assemble"]
+    B --> C["Gradle Wrapper"]
+    C --> D["app-debug.apk 和 13 个 AAR"]
+    A --> E["//:tests"]
+    E --> F["输入检查、JVM 单测和 Lint"]
+```
+
+[本地规则](./Bazel/build.bzl)在当前工作区调用[项目工具链](./Bazel/project.rb)，保留工具自身的增量构建能力。依赖和 SDK 来自本机，构建和测试不复用 Bazel 的执行结果。查看[官网入口](./.官网/index.html#bazel)或用 `./bazelw query //:all` 列出目标。
 
 ## 二、<span id="architecture">模块依赖与页面分发</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -153,6 +180,10 @@ flowchart TD
 
 首次打开可以跳过开屏，首页默认展开首组。右上菜单可以搜索、全部展开或收缩、进入设置。按标题、翻译、组名或控制器 ID 搜索，取消后回到原来的滚动位置。长按条目可以置顶，左上抽屉可查看最近使用。
 
+<span id="tablet-window">**Android 平板**</span>　手机和平板共用入口。旋转、分屏或改变浮窗宽度时，首页、搜索和设置按窗口安全区重新测量。内容列居中，最宽 840 dp。侧栏占可用宽度的一半，最宽 360 dp，窗口较矮时可滚动。[窗口声明](./app/src/main/AndroidManifest.xml) · [页面实现](./app/src/main/java/com/jobs/androidjava/MainActivity.java) · [平板验收](<./.项目相关报告/Android App 骨架资产盘点.md#tablet-window>)
+
+Pixel Tablet 模拟器已验横竖屏、窄窗与两个应用并排运行。[官网手机预览](./.官网/README.md#tablet-preview)用于浏览示例。平板上的窗口变化可按[巡检说明](./Scripts/【MacOS】🧪设备巡检.command/README.md#tablet-check)复核。
+
 搜索历史最多保留 20 条，最近使用最多保留 30 条。两者和置顶记录都会在重启后恢复。主题和语言默认跟随系统。设置支持白天、黑夜和 11 种语言。首页分组、示例标题与副标题、按钮、输入提示、动态反馈和内置网页使用应用语言。英文下搜索 `Media Grid` 或 `GIFs` 均可进入九宫格，原文和路由 ID 也可搜索。文件路径、品牌名、接口标识、外部响应和用户输入保留原文。点击悬浮时间打开世界时钟，长按原地松手关闭，可从设置重新开启。
 
 [逐页对照明暗主题](./.项目相关报告/主题验收/index.html)　设置 → 主题切换，按跟随系统、白天、黑夜循环，重启保留选择。2026-12-27 在 API 36 模拟器上检查 173 条路由，记录 692 个窗口。每页可对比手动与跟随系统的浅色、深色，53 条待移植路由只显示说明。详见[范围与复验步骤](<./.项目相关报告/Android App 骨架资产盘点.md#route-themes>)。
@@ -163,6 +194,7 @@ flowchart TD
 
 | 分组 | 建议操作 | 对应实现或限制 |
 | --- | --- | --- |
+| [Unity WebGL · Web · Flutter Web](./demos/src/main/java/com/jobs/androidjava/demos/Sections/device-integrations/README.md) | 搜索 Unity 或 Flutter。点「演练 +1」看宿主回包，切到 Web 可直接发送。接入真实引擎时填写支持示例协议的构建地址 | [宿主](./demos/src/main/java/com/jobs/androidjava/demos/Sections/device-integrations/EngineBridgeLab.java) · [官网试用](./.官网/index.html#lab/UnityDemoVC)。离线练习仅验证消息通道 |
 | [微应用与容器](./demos/src/main/java/com/jobs/androidjava/demos/Sections/micro-apps/README.md) | 在 A 账号增加计数，切到 B 再读。换回 A，检查两个会话的数据 | [ContainerLabs.java](./demos/src/main/java/com/jobs/androidjava/demos/Sections/micro-apps/ContainerLabs.java) 管理 WebView 桥接、双会话与沙箱。mPaaS 和 PWA 只覆盖部分行为 |
 | [计时器与动画](./demos/src/main/java/com/jobs/androidjava/demos/Sections/timers/README.md) | 开始验证码倒计时，再切到多计时器页面 | [TimerLabs.java](./demos/src/main/java/com/jobs/androidjava/demos/Sections/timers/TimerLabs.java) 调用 [JobsJavaTimer](./JobsByGradle/JobsJavaTimer/) 管理秒表、倒计时和防抖，离页清理。可配合[数字标签](./demos/src/main/java/com/jobs/androidjava/demos/Sections/labels/README.md)观察文字变化 |
 | [系统控件](./demos/src/main/java/com/jobs/androidjava/demos/Sections/system-ui/README.md) | 拖动联系人右侧字母条，观察列表定位和当前字母 | [ContactIndexLab.java](./demos/src/main/java/com/jobs/androidjava/demos/Sections/system-ui/ContactIndexLab.java) 按字母分段，缺图头像按姓名取色 |
@@ -202,7 +234,7 @@ Android 17 上首次连接局域网时，按系统提示授予应用局域网权
 
 [工程脚本](./Scripts/README.md)提供设备巡检和开发工具的使用说明。
 
-### <span id="jobs-toc-heading-14" data-jobs-toc="v2">[【MacOS】🧪设备巡检.command](./Scripts/【MacOS】🧪设备巡检.command/【MacOS】🧪设备巡检.command)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-15" data-jobs-toc="v2">[【MacOS】🧪设备巡检.command](./Scripts/【MacOS】🧪设备巡检.command/【MacOS】🧪设备巡检.command)</span><!-- jobs-toc:heading-end -->
 
 > **目的**　确认已安装的应用能启动并绘制界面。
 
@@ -215,7 +247,7 @@ Android 17 上首次连接局域网时，按系统提示授予应用局域网权
 ./Scripts/【MacOS】🧪设备巡检.command/【MacOS】🧪设备巡检.command
 ```
 
-### <span id="jobs-toc-heading-15" data-jobs-toc="v2">[ScriptsByAI.command](./Scripts/ScriptsByAI.command/ScriptsByAI.command)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-16" data-jobs-toc="v2">[ScriptsByAI.command](./Scripts/ScriptsByAI.command/ScriptsByAI.command)</span><!-- jobs-toc:heading-end -->
 
 > **目的**　为当前工程同步开发规则。构建应用可以跳过这一步。
 
@@ -234,7 +266,7 @@ Android 17 上首次连接局域网时，按系统提示授予应用局域网权
 | 阶段 | 做什么 |
 | --- | --- |
 | 工具链 | 校验 Wrapper JAR 的 SHA-256，按 [SDK 清单](./gradle/android-sdk-packages.txt)安装平台和 Build Tools |
-| 编译和静态检查 | `:app:verifyDemoInputs` 和 `verifyJobsByGradle` 校验输入、模块边界、13 个 AAR、JVM 单测、设备测试包编译、Lint 和主 APK。独立示例单独构建 |
+| 编译和静态检查 | `//:checked` 调用 `:app:verifyDemoInputs` 和 `verifyJobsByGradle` 校验输入、模块边界、13 个 AAR、JVM 单测、设备测试包编译、Lint 和主 APK。`//:example` 构建独立示例。逐个比对 Gradle 和 Bazel 的导出文件 |
 | 检查调试包 | 校验 ZIP，逐字节比对 `assets/catalog.json`，再用 `aapt` 核对包名 `com.jobs.androidjava`、启动页 `MainActivity`、最低和目标 API |
 | 下载 | `jobs-native-android-Java-debug` 提供 APK，`jobs-native-android-Java-logs` 汇总工具链、构建、包清单及可用的 Lint 报告 |
 
@@ -244,7 +276,7 @@ Android 17 上首次连接局域网时，按系统提示授予应用局域网权
 
 ## 七、<span id="scale">依赖与项目统计</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-截至 2026-12-26，[逐路由对照](<./.项目相关报告/Android 路由对照表.md>)与[随包目录](./shell/src/main/assets/catalog.json)含 19 组、173 个路由 ID（148 个一级入口、25 个二级入口），包括 6 个子目录。108 项已接入，6 项提供部分功能，53 项待移植。
+截至 2026-12-31，[逐路由对照](<./.项目相关报告/Android 路由对照表.md>)与[随包目录](./shell/src/main/assets/catalog.json)含 19 组、173 个路由 ID（148 个一级入口、25 个二级入口），包括 6 个子目录。108 项已接入，8 项提供部分功能，51 项待移植。
 
 ### 7.1、<span id="dependencies">工具链与直接依赖</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

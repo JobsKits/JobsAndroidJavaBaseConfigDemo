@@ -1,0 +1,37 @@
+#!/usr/bin/env ruby
+# Keep the same pinned Bazel release on macOS and Linux without a system install.
+require 'digest'
+require 'fileutils'
+require 'tempfile'
+require 'securerandom'
+
+Dir.chdir(File.dirname(File.realpath(__FILE__)))
+version = File.read('.bazelversion').strip
+checksums = {
+  '8.5.0-darwin-arm64' => 'a89f446641ab1cce603691cb7030865d1fb014e260ee5710615516e3cacd2414',
+  '8.5.0-darwin-x86_64' => '84e1b822b6d076151a9a5b7a962e8230f565a17207196056bfe35303077b8147',
+  '8.5.0-linux-arm64' => '0c455abf42814ac53539ddd8147249a11b9e05c7dc83dbd6c8dfac1aec243d85',
+  '8.5.0-linux-x86_64' => '18255229d933b8da10151bdef223a302744296b09af8af1988c93faa1ea3c71f'
+}
+os = `uname -s`.strip.downcase
+arch = `uname -m`.strip.sub(/\Aaarch64\z/, 'arm64')
+platform = "#{version}-#{os}-#{arch}"
+sha = checksums.fetch(platform) { abort "Unsupported Bazel version or platform: #{platform}" }
+filename = "bazel-#{platform}"
+base = os == 'darwin' ? File.join(Dir.home, 'Library', 'Caches') : ENV.fetch('XDG_CACHE_HOME', File.join(Dir.home, '.cache'))
+cache = File.join(base, 'JobsBazel')
+FileUtils.mkdir_p(cache)
+binary = File.join(cache, filename)
+unless File.executable?(binary) && Digest::SHA256.file(binary).hexdigest == sha
+  Tempfile.create(filename, cache) do |download|
+    url = "https://releases.bazel.build/#{version}/release/#{filename}"
+    abort "Cannot download #{url}" unless system('curl', '-fsSL', '--retry', '3', '-o', download.path, url)
+    abort "Checksum mismatch for #{filename}" unless Digest::SHA256.file(download.path).hexdigest == sha
+    download.chmod(0755)
+    download.close
+    File.rename(download.path, binary)
+  end
+end
+# The local workspace and installed SDKs can change without a new Bazel input.
+ENV['JOBS_BUILD_INVOCATION'] = SecureRandom.uuid
+exec binary, *ARGV

@@ -26,7 +26,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：157（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：163（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 2026-11-29 依据 [Swift UIKit App 骨架资产盘点](<../../JobsBaseConfig@JobsSwiftBaseConfigDemo/.项目相关报告/App骨架功能盘点.md>) 核对。
 
@@ -36,16 +36,20 @@
 
 | 资产 | 行为、默认值及持久化 | 源码及差异 |
 | --- | --- | --- |
+| [Bazel 8.5.0](../README.md#bazel) | 在子仓根目录运行 `./bazelw build //:assemble`，由本仓 Gradle Wrapper 导出 Debug APK 和 13 个 AAR。保留原工具链。构建不改变 App 默认值、持久化或页面生命周期。 | [目标](../BUILD.bazel) · [实现](../Bazel/project.rb)。单库、独立示例和全量检查见[验收](#bazel-build) |
 | [工程官网首屏](../.官网/index.html#overview)与[交互体验](../.官网/index.html#lab) | 2026-12-27。两个 [**Three.js**](https://threejs.org/) 手机各自维护导航、搜索与示例状态。默认进入首页，首组展开、浮钟开启，主题和语言继承官网。浏览器允许时按手机分别保存设置、置顶、最近使用、搜索历史及本地消息计数。离页停止页面计时，重载清除示例输入 | [手机投影](../.官网/lab.js) · [屏幕交互](../.官网/phone.js) · [样式](../.官网/phone.css) · [资源同步](../.官网/Tools/phone.mjs)。依据[随包目录](../shell/src/main/assets/catalog.json)及路由表还原 19 组 173 条入口，其中 53 条保留宿主待移植说明。网页仅模拟原生行为，存储、外部网络和设备能力采用本地样本，未接入系统权限或真实服务。 [交互布局](../.官网/lab.js)由中间手机决定桌面三栏高度。左右各自滚动，切换示例后详情回顶。首屏标题为完整工程名 `JobsAndroidJavaBaseConfigDemo`，名称前不加图标。下方手机在首页时，右栏按[页面](../.官网/index.html)中 `#demo-nearby` 的 `data-examples` 顺序列出五个快捷示例，点选仅在下方手机打开。点机内手势条回首页，点边框或按 Home 复位角度。面板滚动位置不跨刷新保存。 |
 | [官网机内搜索](../.官网/phone.js) | 右上角菜单 → 搜索 Demo。空输入显示历史或提示。按空格拆词，兼容全角输入。每个词都须命中标题、副标题、导航标题、区段、分组、上级标题、路由 ID 或类型名。父项命中时只列父项，点开查看子项。命中的置顶项单独列在前面。提交或点结果后按手机分别在浏览器本地去重保留 20 条，支持单删和确认清空。详情返回保留查询，取消回到原列表。 | 2026-12-28。按[检索规则](../shell/src/main/java/com/jobs/androidjava/shell/Catalog.java)和[首页](../app/src/main/java/com/jobs/androidjava/MainActivity.java)核对。离线浏览器按 1360、320 像素两档验证双机隔离、搜索、置顶、返回和历史恢复。按宿主目录及十种语言对照分组号、结果 ID 和顺序。未复测原生设备及线上站点。 |
 | 工程官网本地核验 | 在工程根执行 `node .官网/Tools/phone.mjs --check` 可对照目录、翻译、路由状态和资源。更新时去掉 `--check` 后重新生成 | 2026-12-27。离线浏览器逐条检查 173 条路由可打开、有内容并可返回。主站在 1360 与 320 像素宽度实测双机独立、浮钟、搜索、倒计时、九宫格预览、英文、黑夜与刷新后恢复浮钟偏好。另在隔离浏览器验证离线共享练习授权、消息确认、翻页、切号及演示账号注册、登录、退出。对已接入及部分实现的页面执行 350 次按钮触发，未观察到脚本异常。未逐项复验全部操作和多语言翻译，未做同屏像素比对、原生设备或线上验收。 |
+| 首页 → 设备适配 → [Unity WebGL](../.官网/index.html#lab/UnityDemoVC) 或 [Flutter Web](../.官网/index.html#lab/FlutterDemoVC) | 默认选中对应标签，离线练习不启动引擎。Web 点击或外部示例回包经 WebMessagePort 校验后回显宿主累计条数。初值 0，地址和日志仅当前页有效，切换标签断开引擎，退出释放通道。 | [宿主](../demos/src/main/java/com/jobs/androidjava/demos/Sections/device-integrations/EngineBridgeLab.java) · [随包页](../demos/src/main/assets/jobs_bridge.html)。2026-12-31。JDK 25 编译 Debug APK 和 AndroidTest APK，11 种语言目录检查通过。官网手机在 Chrome 以 1350 和 360 像素宽度实点两个入口，网页回包、拒绝非回环明文地址、切换语言和主题保留计数、返回移除页面通过。连接实际 Flutter Web 示例，Dart 返回 1、2。浏览器阻止子页自动聚焦，点击有效。原生设备与 Unity 实例待验。 |
 | 首页 → 直播项目相关 → [JobsRemoteKits](../demos/src/main/java/com/jobs/androidjava/demos/Sections/live-media/README.md) | 默认未共享。拒绝后继续观看，允许 30 秒内可点击练习画布，收回或过期后拒绝输入，停止时清屏。离页释放页面，授权与画面不持久化。仅在本地演示，未接入跨网会话、系统录屏或键鼠。 | [路由](../demos/src/main/java/com/jobs/androidjava/demos/DemoRegistry.java) · [JobsRemoteKitsLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/live-media/JobsRemoteKitsLab.java) · [内置资源](../demos/src/main/assets/jobsremote.html)。Debug APK 已在 API 36 模拟器验证搜索、拒绝、再申请、授权、点击、收回、拦截和停止清屏。真机待验。 [授权](./JobsRemoteKits/allowed.png) · [收回](./JobsRemoteKits/denied.png) |
 | 首页 → 数据库 → [**JobsMobileDB**](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/README.md) | 2026-12-15。默认 A，每页 50 条。账号独立持久化，切换和页码仅在当前页生效。后台执行读写，离页丢弃回调。重开、重复确认和回滚均核对数据。确认清空仅影响当前模拟账号，万条测速单独落库。 | [MobileDatabaseLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/database/MobileDatabaseLab.java) · [**JNI**](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/) · [本地模块](../JobsByGradle/JobsJavaMobileDB/README.md) · [验证记录](./JobsMobileDB/verification.json) · [逐步结果](./JobsMobileDB/ui.jsonl) · [实屏](./JobsMobileDB/reopen.png)。已在模拟器强停后重启，确认待发 1 条。重复确认后再重开，待发 0 条、已发送 1 条。另测翻页、回滚、切号、万条测速、清空和返回。本地构建和模拟器流程通过，真机待验。 |
 | 安装与启动 | Debug APK 的应用标识 `com.jobs.androidjava`。开屏默认启用，可跳过。标题栏避让系统栏及刘海 | [Activity](../app/src/main/java/com/jobs/androidjava/MainActivity.java)、[本地资源](../app/src/main/res/) |
+| <span id="tablet-window">平板窗口</span> | 按当前窗口安全区重排目录和设置，内容列最大宽度 840 dp。开屏和独立 Demo 仍用可用窗口宽度。首组按浮钟高度留位，关闭后收回间距。调整窗口不主动重建页面，拖动吸边保持在当前首页实例，沿用显隐偏好。 | [窗口声明](../app/src/main/AndroidManifest.xml) · [页面](../app/src/main/java/com/jobs/androidjava/MainActivity.java) · [浮钟](../shell/src/main/java/com/jobs/androidjava/shell/CatalogFloatingClock.java) · [宽度断言](../app/src/androidTest/java/com/jobs/androidjava/RouteThemeTest.java) |
+| 平板验收 · 2026-12-31 | Debug APK 和测试包构建通过。Pixel Tablet API 37 模拟器已实测横竖屏、400 dp 窄窗、打开抽屉后旋转、点遮罩关闭与功能菜单。两套 App 并排运行并调整为 440／770 dp，浮层跟随各自窗口。主题状态、明暗切换与首页语言共 3 项仪器测试通过。实体平板待验。 [官网手机预览](../.官网/phone.css)在 320、834 和 1360 px 下均核对两部手机的浮钟与首组间距。 | [工程说明](../README.md) |
 | 首页与目录 | 默认展开首组。右上功能菜单包含搜索、全部展开或收缩、设置。分组卡内显示原始序号、数量、状态和带图标的条目。条目显示本地化标题和业务副标题，隐藏与路由 ID 或类型名相同的副标题，长按支持置顶。折叠、滚动连续性和分组排序沿用宿主状态，置顶保存在应用偏好。 | [目录壳](../app/src/main/java/com/jobs/androidjava/MainActivity.java) · [目录数据](../shell/src/main/assets/catalog.json) |
 | 搜索和最近 | 菜单打开独立搜索并聚焦输入。支持原文、本地化标题与副标题、导航标题、区段、分组和控制器 ID，结果沿用原分组序号和行配置。网络示例显示操作名，原始 Swift 文件标题仍可搜索。搜索前的首页滚动和展开状态在取消后恢复。历史最多 20 条，支持图标单删及清空确认。最近从抽屉进入，记录最多 30 条，按最近打开时间排序。历史与最近均保存在应用偏好。 | [搜索和最近](../app/src/main/java/com/jobs/androidjava/MainActivity.java) |
 | 主题和语言 | 主题和语言默认跟随系统，设置页保存变更，重启后恢复。[主题切换](#route-themes)按跟随系统、白天、黑夜循环，保留当前路由。可选择系统语言或 11 种具体语言。19 个分组、标题、导航和区段使用本地词典，切换后重建页面。示例、输入框、读屏提示、操作状态与内置网页共用应用词典。原始数据与本地化检查范围见[逐路由验收](#route-locales)。 | [标题](../shell/src/main/assets/titles.json) · [界面文案](../shell/src/main/assets/ui-strings.json) |
-| 设置和侧栏 | 首页左上打开半屏抽屉。抽屉显示应用图标、安装时间、最近及设置。设置页右上留空，主题整行循环，语言可展开。返回回顶部及收缩默认开启，应用偏好持久化。 | [目录壳](../app/src/main/java/com/jobs/androidjava/MainActivity.java) |
+| 设置和侧栏 | 首页左上打开抽屉，宽度取安全区的一半，最多 360 dp。短窗可滚动。抽屉显示应用图标、安装时间、最近及设置。设置页右上留空，主题整行循环，语言可展开。返回回顶部及收缩默认开启，应用偏好持久化。 | [目录壳](../app/src/main/java/com/jobs/androidjava/MainActivity.java) |
 | 构建输入 | Gradle `preBuild` 自动检查目录唯一性、文案字典和启动资源。SDK Platform 37.2，目标 API 37，最低 API 26。包清单同时供 SDK Manager、Gradle 与 CI 使用。AGP 9.5.3 与 Wrapper 9.8.2 支持 Studio 的 JDK 25 | [SDK 包清单](../gradle/android-sdk-packages.txt)、[App 配置](../app/build.gradle)、[Wrapper](../gradle/wrapper/gradle-wrapper.properties) |
 | 本地复用 | `app` 依赖 `shell` 和 `demos`。示例通过本地 Gradle project 接入 13 个 Java 库。认证、头像与刷新分开构建，共用 [JobsJavaUI](../JobsByGradle/JobsJavaUI/) 的样式和触感反馈。头像依赖照片来源面板，播放视频使用 Media3。 | [组件清单](../JobsByGradle/modules.gradle) · [本地设置](../settings.gradle)、[演示注册](../demos/src/main/java/com/jobs/androidjava/demos/DemoRegistry.java) |
 | 计时与交互 | 秒表、倒计时、节流和防抖由组件管理。验证码按钮倒计时从 7 秒开始，示例在离页时取消定时任务。 | [JobsJavaTimer](../JobsByGradle/JobsJavaTimer/src/main/java/com/jobs/timer/JobsTimer.java) · [示例](../demos/src/main/java/com/jobs/androidjava/demos/Sections/timers/TimerLabs.java) |
@@ -75,9 +79,13 @@
 
 「首页联动」子目录的第一条保留页签说明，第二条只显示标题。返水示例接入页签点按、横滑切页及左侧菜单联动，另一条入口支持三种分栏。Swift 的返佣下拉刷新和页签渐变仍待对齐。 [HomeLinkageLab.java](../demos/src/main/java/com/jobs/androidjava/demos/Sections/feature-pages/HomeLinkageLab.java)
 
-截至 2026-12-26，目录登记 108 条接入、6 条部分实现、6 条二级目录、53 条待移植，具体 ID 见[逐路由对照](<./Android 路由对照表.md>)。平台专属 Swift SDK 的等价能力、各页滚动、弹窗与交互后的外观、设置的可选 TabBar 与开屏媒体、侧栏诊断及左右浮控仍需核验或实现。
+截至 2026-12-31，目录登记 108 条接入、8 条部分实现、6 条二级目录、51 条待移植，具体 ID 见[逐路由对照](<./Android 路由对照表.md>)。平台专属 Swift SDK 的等价能力、各页滚动、弹窗与交互后的外观、设置的可选 TabBar 与开屏媒体、侧栏诊断及左右浮控仍需核验或实现。
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、验证记录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+<span id="bazel-build">**2026-12-31 · Bazel 本机验收**</span>　原工作区与不含 `local.properties` 的临时源码副本均可独立构建。连续两次构建及测试均实际调用 Gradle。实测 `prepare`、`assemble`、单库 `JobsJavaUI`、`example`、`verify` 和 `tests` 通过。隔离副本复跑 CI 的 `checked` 与示例构建。主包、13 个 AAR 和独立示例均已核对，JVM 测试 17 项通过，主包签名检查通过。只编译设备测试包，未执行设备巡检。
+
+[构建工作流](../.github/workflows/native-android-build.yml)通过 actionlint。[官网说明](../.官网/index.html#bazel)已核对本地与导出版本。未推送，远端执行和发布待验。
 
 2026-12-12 主题配色。shell 模块的 ShellColors.java 统一表面、文字、按压反馈、搜索高亮及页面强调色。Ui 沿用原字段名，现有设置与系统配置决定 dark 状态。已在隔离工作副本构建 Debug APK。
 

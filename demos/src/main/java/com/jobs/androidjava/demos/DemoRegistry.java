@@ -23,6 +23,7 @@ public final class DemoRegistry {
         add(NetworkLabs.IDS, NetworkLabs::render);
         add(ToolLabs.IDS, ToolLabs::render);
         add(ContainerLabs.IDS, ContainerLabs::render);
+        add(EngineBridgeLab.IDS, EngineBridgeLab::render);
         add(ParityLabs.IDS, ParityLabs::render);
         add(BusinessLabs.IDS, BusinessLabs::render);
         add(ExtraLabs.IDS, ExtraLabs::render);
@@ -43,7 +44,8 @@ public final class DemoRegistry {
     }
 
     public static boolean isStandalone(String id) {
-        return JobsRemoteKitsLab.ID.equals(id) || ContactIndexLab.ID.equals(id) || HomeLinkageLab.supports(id);
+        return java.util.Arrays.asList(EngineBridgeLab.IDS).contains(id) || JobsRemoteKitsLab.ID.equals(id) ||
+                ContactIndexLab.ID.equals(id) || HomeLinkageLab.supports(id);
     }
 
     public static boolean render(DemoPanel panel, String id) {

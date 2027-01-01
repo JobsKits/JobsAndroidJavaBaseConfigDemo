@@ -258,8 +258,19 @@ public final class MainActivity extends Activity {
         drawer = null;
         scroll = null;
         homeRendered = false;
-        windowRoot = new FrameLayout(this);
         String active = pages.get(pages.size() - 1);
+        boolean constrainColumn = !showingSplash && active.startsWith("@");
+        LinearLayout content = ui.column();
+        layout = content;
+        windowRoot = new FrameLayout(this) {
+            @Override protected void onMeasure(int widthSpec, int heightSpec) {
+                if (constrainColumn && content.getParent() == this) {
+                    int available = MeasureSpec.getSize(widthSpec) - getPaddingLeft() - getPaddingRight();
+                    content.getLayoutParams().width = Math.max(0, Math.min(available, ui.dp(840)));
+                }
+                super.onMeasure(widthSpec, heightSpec);
+            }
+        };
         Catalog.Entry containerGroup = catalog.find("micro-apps");
         boolean lesson = containerGroup != null && containerGroup.children.contains(catalog.find(active));
         boolean plainPage = HOME.equals(active) || SEARCH.equals(active) || lesson;
@@ -271,8 +282,7 @@ public final class MainActivity extends Activity {
             splash();
             return;
         }
-        layout = ui.column();
-        windowRoot.addView(layout, new FrameLayout.LayoutParams(-1, -1));
+        windowRoot.addView(layout, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER_HORIZONTAL));
         String current = pages.get(pages.size() - 1);
         switch (current) {
             case HOME -> home();
@@ -418,8 +428,14 @@ public final class MainActivity extends Activity {
         if (homeRendered && preferences.showClock()) {
             FrameLayout directory = new FrameLayout(this);
             directory.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
-            new CatalogFloatingClock(directory, clockPosition, t("当前时间"), Locale.forLanguageTag(locale), ui,
-                    () -> go(CLOCK), () -> preferences.showClock(false));
+            CatalogFloatingClock clock = new CatalogFloatingClock(directory, clockPosition, t("当前时间"),
+                    Locale.forLanguageTag(locale), ui, () -> go(CLOCK), () -> {
+                        preferences.showClock(false);
+                        ui.pad(body, 26, 8);
+                    });
+            // 只给首组留位，滚动时列表仍可从浮钟下方经过。
+            clock.addOnLayoutChangeListener((view, l, t, r, b, oldL, oldT, oldR, oldB) ->
+                    body.setPadding(body.getPaddingLeft(), b - t + ui.dp(8), body.getPaddingRight(), body.getPaddingBottom()));
             layout.addView(directory, new LinearLayout.LayoutParams(-1, 0, 1));
         } else layout.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         return body;
@@ -878,13 +894,20 @@ public final class MainActivity extends Activity {
         if (selected >= 0) menu.setSelection(selected);
     }
 
+    private int drawerWidth(int available) {
+        return Math.min(available / 2, ui.dp(360));
+    }
+
     private void showDrawer() {
         if (drawer != null) return;
         LinearLayout menu = ui.column();
+        ScrollView panel = new ScrollView(this);
+        panel.setFillViewport(true);
+        panel.addView(menu);
         // During a theme rebuild the new window root has not been laid out yet.
         drawer = new FrameLayout(this) {
             @Override protected void onMeasure(int widthSpec, int heightSpec) {
-                menu.getLayoutParams().width = MeasureSpec.getSize(widthSpec) / 2;
+                panel.getLayoutParams().width = drawerWidth(MeasureSpec.getSize(widthSpec));
                 super.onMeasure(widthSpec, heightSpec);
             }
         };
@@ -921,12 +944,12 @@ public final class MainActivity extends Activity {
         menu.addView(header, new LinearLayout.LayoutParams(-1, ui.dp(110)));
         drawerRow(menu, t("最近浏览"), R.drawable.jobs_nav_recent, () -> go(RECENT));
         drawerRow(menu, t("设置"), R.drawable.jobs_nav_setting, () -> go(SETTINGS));
-        int width = (windowRoot.getWidth() - windowRoot.getPaddingLeft() - windowRoot.getPaddingRight()) / 2;
-        drawer.addView(menu, new FrameLayout.LayoutParams(0, -1, Gravity.START));
+        int width = drawerWidth(windowRoot.getWidth() - windowRoot.getPaddingLeft() - windowRoot.getPaddingRight());
+        drawer.addView(panel, new FrameLayout.LayoutParams(0, -1, Gravity.START));
         windowRoot.addView(drawer, new FrameLayout.LayoutParams(-1, -1));
         if (width > 0) {
-            menu.setTranslationX(-width);
-            menu.animate().translationX(0).setDuration(210).start();
+            panel.setTranslationX(-width);
+            panel.animate().translationX(0).setDuration(210).start();
         }
     }
 

@@ -1,7 +1,7 @@
 // 两个手机分别拥有导航栈、输入和偏好。所有文字节点都用 textContent，样例不访问设备接口。
 (() => {
   'use strict'
-  const { project, groups, dictionaries, remote } = window.JobsMobileCatalog
+  const { project, groups, dictionaries, remote, bridge } = window.JobsMobileCatalog
   const android = project.includes('Android')
   const ark = project.includes('ArkTS')
   const cj = project.includes('Cangjie')
@@ -10,6 +10,7 @@
     auto: '跟随系统', 'zh-Hans': '🇨🇳 简体中文', 'zh-Hant': '🇨🇳 繁體中文', bo: '🇨🇳 བོད་ཡིག', en: '🇺🇸 English',
     ja: '🇯🇵 日本語', fr: '🇫🇷 Français', es: '🇪🇸 Español', de: '🇩🇪 Deutsch', ru: '🇷🇺 Русский', ko: '🇰🇷 한국어', tl: '🇵🇭 Filipino'
   }
+  const bridgeTabs = { UnityDemoVC: 'unity', FlutterDemoVC: 'flutter' }
   const entries = new Map()
   function register(row, group) {
     entries.set(row.id, { ...row, group })
@@ -175,6 +176,17 @@
       lang = next.lang
       dark = next.dark
       if (locale === language() && night === isNight()) return
+      if (current().refreshBridge) {
+        locale = language()
+        night = isNight()
+        root.lang = locale
+        root.dataset.night = String(night)
+        screen.querySelector('.jp-bar').remove()
+        toolbar(current())
+        screen.prepend(screen.lastElementChild)
+        current().refreshBridge()
+        return
+      }
       const fields = [...root.querySelectorAll('input,textarea')]
       const index = fields.indexOf(document.activeElement)
       const caret = fields[index]?.selectionStart
@@ -599,7 +611,7 @@
       case '@inbox': inbox(); break
       default: {
         const entry = entries.get(page.id)
-        if (cj && entry.subtitle) div(content, 'copy', t(entry.subtitle))
+        if (cj && entry.subtitle && !bridgeTabs[page.id]) div(content, 'copy', t(entry.subtitle))
         if (entry.children?.length) entry.children.forEach(child => row(content, child))
         else if (entry.pending) {
           div(content, 'note', t(cj ? '此 Demo 的仓颉交互待移植' : '此 Demo 待移植'))
@@ -662,6 +674,35 @@
       const mutate = fn => () => { fn(); refresh() }
       const toggle = key => mutate(() => { page[key] = !page[key] })
       const local = session[id] ??= {}
+      if (bridgeTabs[id]) {
+        const frame = node(content, 'iframe', 'remote')
+        frame.title = 'Unity · Web · Flutter'
+        const target = location.protocol === 'file:' ? '*' : location.origin
+        let count = 0
+        function receive(event) {
+          if (event.source !== frame.contentWindow || typeof event.data !== 'string' ||
+              (target !== '*' && event.origin !== target)) return
+          const match = /^jobs:([1-9][0-9]{0,8}):(web|unity|flutter):(click|reply)$/.exec(event.data)
+          if (!match) return
+          frame.contentWindow.postMessage('jobs:ack:' + match[1] + ':' + (++count), target)
+        }
+        window.addEventListener('message', receive)
+        page.refreshBridge = () => {
+          frame.contentWindow.postMessage('jobs:appearance:' + locale + ':' + (night ? 'dark' : 'light'), target)
+        }
+        cleanups.push(() => {
+          window.removeEventListener('message', receive)
+          delete page.refreshBridge
+        })
+        frame.onload = () => {
+          if (!frame.isConnected) return
+          page.refreshBridge()
+          frame.contentWindow.postMessage('jobs:select:' + bridgeTabs[id], target)
+        }
+        // Only the packaged page runs here. Its own sandboxed iframe contains the optional engine build.
+        frame.srcdoc = bridge
+        return
+      }
       if (id === 'JobsRemoteKitsDemo') {
         // 复用本仓内置练习及其沙箱。只注入本仓词典、语言和色表。
         const frame = node(content, 'iframe', 'remote')

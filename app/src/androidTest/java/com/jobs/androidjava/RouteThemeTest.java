@@ -162,7 +162,10 @@ public class RouteThemeTest {
         scenario.onActivity(activity -> {
             ViewGroup drawer = (ViewGroup) described(activity, "关闭侧滑菜单");
             assertTrue(drawer.getWidth() > 0);
-            assertEquals(drawer.getWidth() / 2, drawer.getChildAt(0).getWidth());
+            float density = drawer.getResources().getDisplayMetrics().density;
+            assertEquals(Math.min(drawer.getWidth() / 2, Math.round(360 * density)), drawer.getChildAt(0).getWidth());
+            ViewGroup stage = (ViewGroup) drawer.getParent();
+            assertEquals(Math.min(drawer.getWidth(), Math.round(840 * density)), stage.getChildAt(0).getWidth());
             drawer.performClick();
         });
         switchSystem(scenario, false);
